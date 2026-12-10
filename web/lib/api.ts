@@ -1,0 +1,200 @@
+// Typed wrappers around the database functions in supabase/migrations/0002.
+// Each call is one RPC. The database enforces the rules, so the client only displays results.
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+export type Result<T> = { ok: true; data: T } | { ok: false; error: string };
+
+async function call<T>(
+  sb: SupabaseClient,
+  fn: string,
+  args?: Record<string, unknown>
+): Promise<Result<T>> {
+  const { data, error } = await sb.rpc(fn, args ?? {});
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, data: data as T };
+}
+
+export const api = {
+  myProfile: (sb: SupabaseClient) => call<Profile | null>(sb, "my_profile"),
+  register: (sb: SupabaseClient, input: RegisterInput) =>
+    call<null>(sb, "register_profile", {
+      p_role: input.role,
+      p_full_name: input.fullName,
+      p_company: input.company,
+      p_phone: input.phone,
+      p_house_no: input.houseNo,
+      p_street: input.street,
+      p_consent: input.consent,
+    }),
+  setOnline: (sb: SupabaseClient, online: boolean) =>
+    call<null>(sb, "set_online", { p_online: online }),
+  requestOrder: (sb: SupabaseClient, input: RequestInput) =>
+    call<string>(sb, "request_order", {
+      p_bags: input.bags,
+      p_landmark: input.landmark,
+      p_access_note: input.accessNote ?? "",
+      p_lat: input.lat ?? null,
+      p_lng: input.lng ?? null,
+    }),
+  customerStatus: (sb: SupabaseClient) => call<CustomerStatus>(sb, "customer_status"),
+  cancelOrder: (sb: SupabaseClient, orderId: string, reason: string) =>
+    call<null>(sb, "cancel_order", { p_order: orderId, p_reason: reason }),
+  regeneratePin: (sb: SupabaseClient, orderId: string) =>
+    call<null>(sb, "regenerate_pin", { p_order: orderId }),
+  confirmBags: (sb: SupabaseClient, orderId: string, bags: number) =>
+    call<null>(sb, "confirm_bags", { p_order: orderId, p_bags: bags }),
+  rateOrder: (sb: SupabaseClient, orderId: string, stars: number, tag?: string) =>
+    call<null>(sb, "rate_order", { p_order: orderId, p_stars: stars, p_tag: tag ?? null }),
+  dismissOrder: (sb: SupabaseClient, orderId: string) =>
+    call<null>(sb, "dismiss_order", { p_order: orderId }),
+  supplierBoard: (sb: SupabaseClient, lat?: number, lng?: number) =>
+    call<SupplierBoard>(sb, "supplier_board", { p_lat: lat ?? null, p_lng: lng ?? null }),
+  acceptOrder: (sb: SupabaseClient, orderId: string) =>
+    call<null>(sb, "accept_order", { p_order: orderId }),
+  startTrip: (sb: SupabaseClient, orderId: string) =>
+    call<null>(sb, "start_trip", { p_order: orderId }),
+  markArrived: (sb: SupabaseClient, orderId: string) =>
+    call<null>(sb, "mark_arrived", { p_order: orderId }),
+  verifyPin: (sb: SupabaseClient, orderId: string, pin: string) =>
+    call<{ ok: boolean; error?: string }>(sb, "verify_pin", { p_order: orderId, p_pin: pin }),
+  adminSummary: (sb: SupabaseClient) => call<AdminSummary>(sb, "admin_summary"),
+  adminUnlockPin: (sb: SupabaseClient, orderId: string, reason: string) =>
+    call<null>(sb, "admin_unlock_pin", { p_order: orderId, p_reason: reason }),
+  adminComplete: (sb: SupabaseClient, orderId: string, reason: string) =>
+    call<null>(sb, "admin_complete", { p_order: orderId, p_reason: reason }),
+  adminCancel: (sb: SupabaseClient, orderId: string, reason: string) =>
+    call<null>(sb, "admin_cancel", { p_order: orderId, p_reason: reason }),
+};
+
+export type AdminOrder = {
+  id: string;
+  status: string;
+  bags: number;
+  price: number;
+  createdAt: number;
+  flags: string[];
+  address: string;
+  landmark: string;
+  customerPhone: string | null;
+  supplier: string | null;
+  supplierPhone: string | null;
+  reason: string | null;
+  log: LogEntry[];
+};
+
+export type AdminSummary = {
+  metrics: {
+    total: number;
+    acceptedPct: number | null;
+    deliveredPct: number | null;
+    medianDeliveryMin: number | null;
+    cancelled: number;
+    expired: number;
+    avgRating: number | null;
+    flagged: number;
+    cancelReasons: Record<string, number>;
+  };
+  orders: AdminOrder[];
+};
+
+export type RegisterInput = {
+  role: "customer" | "supplier";
+  fullName: string;
+  company: string;
+  phone: string;
+  houseNo: string;
+  street: string;
+  consent: boolean;
+};
+
+export type RequestInput = {
+  bags: number;
+  landmark: string;
+  accessNote?: string;
+  lat?: number | null;
+  lng?: number | null;
+};
+
+export type Profile = {
+  role: "customer" | "supplier" | "admin";
+  fullName: string;
+  company: string;
+  phone: string;
+  houseNo: string;
+  street: string;
+  online: boolean;
+};
+
+export type LogEntry = { at: number; actor: string; event: string };
+
+export type CustomerOrder = {
+  id: string;
+  bags: number;
+  price: number;
+  status: string;
+  address: string;
+  landmark: string;
+  accessNote: string;
+  createdAt: number;
+  acceptDeadline: number | null;
+  supplyDeadline: number | null;
+  bufferDeadline: number | null;
+  bufferExpired: boolean;
+  reason: string | null;
+  bagsConfirmed: number | null;
+  pin: string | null;
+  pinLocked: boolean;
+  canRegen: boolean;
+  triesLeft: number;
+  cancelReasons: { key: string; label: string }[];
+  supplier: {
+    fullName: string;
+    company: string;
+    phone?: string | null;
+    rating: { avg: number | null; count: number };
+  } | null;
+  rated: boolean;
+  log: LogEntry[];
+};
+
+export type CustomerStatus = {
+  order: CustomerOrder | null;
+  history: unknown[];
+  profile: { address: string; fullName: string };
+};
+
+export type SupplierJob = {
+  id: string;
+  bags: number;
+  price: number;
+  status: string;
+  landmark: string;
+  address: string;
+  customerName: string | null;
+  phone: string | null;
+  accessNote: string;
+  lat: number | null;
+  lng: number | null;
+  supplyDeadline: number | null;
+  bufferDeadline: number | null;
+  bufferExpired: boolean;
+  pinLocked: boolean;
+  triesLeft: number;
+  cancelReasons: { key: string; label: string }[];
+  log: LogEntry[];
+};
+
+export type SupplierBoard = {
+  online: boolean;
+  stats: { deliveredToday: number; valueToday: number; avg: number | null; count: number };
+  open: {
+    id: string;
+    bags: number;
+    price: number;
+    street: string;
+    landmark: string;
+    acceptDeadline: number;
+    distanceKm: number | null;
+  }[];
+  jobs: SupplierJob[];
+};

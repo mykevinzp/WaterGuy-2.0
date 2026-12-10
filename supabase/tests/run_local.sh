@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Rebuilds a scratch database from the migrations and runs the RPC tests.
+# Needs a local PostgreSQL 16 server. Set PGHOST, PGUSER if not using the defaults.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+H=${PGHOST:-/var/tmp}
+U=${PGUSER:-postgres}
+DB=${DB:-wg_test}
+
+dropdb --if-exists -h "$H" -U "$U" "$DB"
+createdb -h "$H" -U "$U" "$DB"
+
+for f in tests/00_local_stub.sql migrations/0001_schema.sql migrations/0002_rls_and_functions.sql migrations/0003_cron.sql migrations/0004_admin.sql tests/rpc_test.sql tests/admin_test.sql; do
+  echo "== $f"
+  psql -q -v ON_ERROR_STOP=1 -h "$H" -U "$U" -d "$DB" -f "$f"
+done

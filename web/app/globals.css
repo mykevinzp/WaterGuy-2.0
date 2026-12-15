@@ -167,9 +167,9 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-intro-top { height: 56px; display: flex; justify-content: flex-end; align-items: center; }
 .wg-intro-skip { background: none; border: 0; min-height: 44px; padding: 0 4px; font-size: 16px; font-weight: 700; color: var(--ink-lime); }
 .wg-intro-slide { flex: 1; display: grid; place-items: center; }
-.wg-appicon { width: 220px; height: 220px; object-fit: contain; filter: drop-shadow(0 14px 22px rgba(4, 30, 60, .35)); }
+.wg-appicon { width: min(220px, 34vh); height: min(220px, 34vh); object-fit: contain; filter: drop-shadow(0 14px 22px rgba(4, 30, 60, .35)); }
 .wg-intro-head { margin: 0; font-size: 56px; line-height: .95; font-weight: 900; letter-spacing: -0.035em; text-align: center; color: var(--ink-lime); }
-.wg-intro-foot { display: grid; gap: 12px; }
+.wg-intro-foot { display: grid; gap: 12px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
 .wg-dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 8px; }
 .wg-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .4); transition: width .35s ease, background-color .35s ease; }
 .wg-dots .on { width: 24px; border-radius: 6px; background: var(--ink-lime); }
@@ -341,3 +341,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 /* Install prompt under the sheet */
 .wg-install { margin-top: 18px; width: 100%; }
 .wg-install-note { text-align: center; margin-top: 18px; }
+
+/* Intro: fit short screens and browser toolbars; headline scales with the phone width */
+.wg-intro { min-height: 100dvh; }
+.wg-intro-head { font-size: clamp(40px, 12vw, 56px); }

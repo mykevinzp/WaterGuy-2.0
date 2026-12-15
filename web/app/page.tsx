@@ -15,6 +15,7 @@ export default function IntroPage() {
   const { state } = useAccount();
   const [step, setStep] = useState(0);
   const [leaving, setLeaving] = useState(false);
+  const [paused, setPaused] = useState(false); // set once the visitor taps, so they stay in control
   const last = step === 1;
   const settled = state.status !== "loading" && state.status !== "ready";
 
@@ -25,13 +26,13 @@ export default function IntroPage() {
 
   // Auto-advance: icon -> words -> slide out. Waits until we know the visitor is signed out.
   useEffect(() => {
-    if (!settled || leaving) return;
+    if (!settled || leaving || paused) return;
     const t = setTimeout(() => {
       if (step === 0) setStep(1);
       else setLeaving(true);
     }, SLIDE_MS);
     return () => clearTimeout(t);
-  }, [step, leaving, settled]);
+  }, [step, leaving, settled, paused]);
 
   // After the slide-out finishes, go to sign-up.
   useEffect(() => {
@@ -41,7 +42,7 @@ export default function IntroPage() {
   }, [leaving, router]);
 
   return (
-    <div className={leaving ? "wg-intro is-leaving" : "wg-intro"}>
+    <div className={leaving ? "wg-intro is-leaving" : "wg-intro"} onPointerDown={() => setPaused(true)}>
       <div className="wg-intro-top">
         <ThemeToggle />
         {!last && <button className="wg-intro-skip" onClick={() => setStep(1)}>Skip</button>}

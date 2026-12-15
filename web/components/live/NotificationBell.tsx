@@ -49,6 +49,12 @@ export default function NotificationBell() {
       </button>
       {open && (
         <div className="wg-panel wg-bell-list">
+          <div className="wg-bell-head">
+            <strong>Alerts</strong>
+            <button className="wg-bell-close" aria-label="Close alerts" onClick={() => setOpen(false)}>
+              ×
+            </button>
+          </div>
           {items.length === 0 && <p className="wg-muted">No alerts yet.</p>}
           {items.map((n) => (
             <div key={n.id} className="wg-bell-item">

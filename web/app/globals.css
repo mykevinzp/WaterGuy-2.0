@@ -441,6 +441,8 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-bell-dot { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--wg-blue); color: #fff; font-size: 11px; line-height: 18px; font-weight: 700; text-align: center; }
 .wg-badge { display: inline-block; margin-left: 6px; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--wg-blue); color: #fff; font-size: 12px; line-height: 20px; text-align: center; }
 /* Pinned inside the phone width, so it never runs off the left or right edge. */
-.wg-bell-list { position: fixed; top: 76px; left: 0; right: 0; margin: 0 auto; width: calc(100% - 32px); max-width: 358px; max-height: 60vh; overflow: auto; z-index: 40; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); }
+.wg-bell-list { position: fixed; top: 128px; left: 0; right: 0; margin: 0 auto; width: calc(100% - 32px); max-width: 358px; max-height: 60vh; overflow: auto; z-index: 40; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); }
+.wg-bell-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 6px; border-bottom: 1px solid var(--wg-line); margin-bottom: 4px; }
+.wg-bell-close { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--wg-line); background: var(--wg-surface); color: var(--wg-blue); font-size: 22px; line-height: 1; cursor: pointer; }
 .wg-bell-item { padding: 10px 0; border-bottom: 1px solid var(--wg-line); }
 .wg-bell-item:last-child { border-bottom: 0; }

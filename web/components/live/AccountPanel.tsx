@@ -5,14 +5,10 @@ import { api } from "@/lib/api";
 import { passphraseProblem } from "@/lib/password";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
-const HOURS = [2, 3, 4, 6, 12];
-
-// Account settings: drink-water reminders (customers) and account deletion (customers and suppliers).
-export default function AccountPanel({ role, hydrationHours }: { role: "customer" | "supplier"; hydrationHours?: number | null }) {
+// Account settings in the side menu: recovery passphrase and account deletion (customers and suppliers).
+export default function AccountPanel() {
   const router = useRouter();
   const sb = useMemo(() => createSupabaseBrowserClient(), []);
-  const [hours, setHours] = useState<string>(hydrationHours ? String(hydrationHours) : "off");
-  const [saved, setSaved] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
   const [typed, setTyped] = useState("");
@@ -32,15 +28,6 @@ export default function AccountPanel({ role, hydrationHours }: { role: "customer
     } else setError(r.error);
   }
 
-  async function saveHydration(value: string) {
-    setHours(value);
-    setError(null);
-    setSaved(null);
-    const r = await api.setHydrationReminder(sb, value === "off" ? null : Number(value));
-    if (r.ok) setSaved(value === "off" ? "Drink-water reminders are off." : `We will remind you every ${value} hours.`);
-    else setError(r.error);
-  }
-
   async function deleteAccount() {
     setBusy(true);
     setError(null);
@@ -55,19 +42,7 @@ export default function AccountPanel({ role, hydrationHours }: { role: "customer
 
   return (
     <section className="wg-panel">
-      <h2 className="wg-section">Account</h2>
-      {role === "customer" && (
-        <>
-          <label htmlFor="hydration">Drink-water reminders</label>
-          <select id="hydration" value={hours} onChange={(e) => saveHydration(e.target.value)}>
-            <option value="off">Off</option>
-            {HOURS.map((h) => <option key={h} value={h}>Every {h} hours</option>)}
-          </select>
-          {saved && <p className="wg-muted">{saved}</p>}
-        </>
-      )}
-
-      <div style={{ marginTop: 16 }}>
+      <div>
         <label htmlFor="new-passphrase">Recovery passphrase (4+ words, 20+ characters)</label>
         <input id="new-passphrase" type="password" autoComplete="off" value={passphrase}
                onChange={(e) => setPassphrase(e.target.value)} />

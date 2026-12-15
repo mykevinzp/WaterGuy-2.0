@@ -9,7 +9,8 @@ import { api, type CustomerOrder, type CustomerStatus, type Result } from "@/lib
 import { fmtNaira } from "@/lib/mock";
 import { useAccount } from "@/lib/useAccount";
 import { usePricing } from "@/lib/usePricing";
-import AccountPanel from "@/components/live/AccountPanel";
+import AppMenu from "@/components/live/AppMenu";
+import HydrationReminder from "@/components/live/HydrationReminder";
 
 // Customer ordering screens, driven by the database. Polls the server every 5 seconds.
 export default function CustomerLive({ address, onSignOut, hydrationHours }: { address?: string; onSignOut: () => void; hydrationHours?: number | null }) {
@@ -62,9 +63,10 @@ export default function CustomerLive({ address, onSignOut, hydrationHours }: { a
         <div className="wg-head-actions">
           <NotificationBell />
           <ThemeToggle />
-          <button className="wg-signout" onClick={onSignOut}>Sign out</button>
+          <AppMenu onSignOut={onSignOut} />
         </div>
       </header>
+      <HydrationReminder hydrationHours={hydrationHours} />
 
       {!order && (
         <OrderForm
@@ -156,7 +158,6 @@ export default function CustomerLive({ address, onSignOut, hydrationHours }: { a
         </section>
       )}
       <Dashboard role="customer" />
-      <AccountPanel role="customer" hydrationHours={hydrationHours} />
     </>
   );
 }

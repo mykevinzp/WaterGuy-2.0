@@ -437,6 +437,20 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 
 /* Notifications bell (header) */
 .wg-bell { position: relative; }
+.wg-reminder { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.wg-reminder label { margin: 0; }
+.wg-reminder select { flex: 1; min-width: 160px; }
+.wg-reminder p { width: 100%; margin: 0; }
+.wg-drawer-scrim { position: fixed; inset: 0; background: rgba(12, 43, 78, .35); z-index: 49; }
+.wg-drawer { position: fixed; top: 0; bottom: 0; left: 0; width: min(320px, 86vw); z-index: 50; display: flex; flex-direction: column; background: var(--wg-surface); box-shadow: 6px 0 24px rgba(12, 43, 78, .18); transform: translateX(-104%); visibility: hidden; transition: transform .25s ease, visibility .25s; }
+.wg-drawer-open { transform: none; visibility: visible; }
+.wg-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--wg-line); }
+.wg-drawer-body { flex: 1; overflow-y: auto; padding: 8px 20px 16px; }
+.wg-drawer-body .wg-panel { margin-top: 12px; }
+.wg-drawer-list { display: flex; flex-direction: column; }
+.wg-drawer-list a, .wg-drawer-list button { display: block; width: 100%; text-align: left; padding: 16px 0; background: none; border: 0; border-bottom: 1px solid var(--wg-line); color: var(--wg-ink); font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.wg-drawer-foot { padding: 16px 20px; border-top: 1px solid var(--wg-line); }
+.wg-drawer-foot .wg-ghost { margin-top: 0; }
 .wg-bell-btn { position: relative; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--wg-line); background: var(--wg-surface); color: var(--wg-blue); cursor: pointer; }
 .wg-bell-dot { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--wg-blue); color: #fff; font-size: 11px; line-height: 18px; font-weight: 700; text-align: center; }
 .wg-badge { display: inline-block; margin-left: 6px; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--wg-blue); color: #fff; font-size: 12px; line-height: 20px; text-align: center; }

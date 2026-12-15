@@ -363,3 +363,6 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
   .wg-sheet { padding: 28px 18px 24px; }
   .wg-metric { padding: 10px 12px; }
 }
+
+/* Supplier board: the online/offline switch stays in reach while the request list scrolls */
+.wg-sticky-status { position: sticky; top: 0; z-index: 5; background: var(--wg-bg); padding: 8px 0; }

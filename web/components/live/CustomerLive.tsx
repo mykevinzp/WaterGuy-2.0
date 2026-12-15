@@ -173,6 +173,8 @@ function OrderForm({
   const [landmark, setLandmark] = useState("");
   const [accessNote, setAccessNote] = useState("");
   const [localError, setLocalError] = useState<string | null>(null);
+  // Two short steps: how many bags, then where to bring them.
+  const [step, setStep] = useState<1 | 2>(1);
 
   async function submit() {
     if (!landmark.trim()) return setLocalError("Add a landmark so the supplier can find your gate.");
@@ -180,22 +182,32 @@ function OrderForm({
     await onRequest(bags, landmark.trim(), accessNote.trim());
   }
 
+  if (step === 1) {
+    return (
+      <>
+        <h1 className="wg-title">How many bags?</h1>
+        <section className="wg-panel">
+          <p className="wg-muted">Delivering to</p>
+          <p className="wg-strong">{address || "Add your address in your profile"}</p>
+        </section>
+        <section className="wg-panel">
+          <div className="wg-row">
+            <span className="wg-strong">Bags</span>
+            <span className="wg-muted">{fmtNaira(PRICE_PER_BAG)} a bag</span>
+          </div>
+          <BagStepper value={bags} onChange={setBags} min={MIN_BAGS} max={MAX_BAGS} />
+          <p className="wg-muted">Minimum {MIN_BAGS} bags. Total {fmtNaira(bags * PRICE_PER_BAG)}, paid in cash at handover.</p>
+        </section>
+        <button className="wg-primary" onClick={() => setStep(2)}>Next</button>
+      </>
+    );
+  }
+
   return (
     <>
-      <h1 className="wg-title">Get water to your gate</h1>
+      <h1 className="wg-title">Where do we bring it?</h1>
       <section className="wg-panel">
-        <p className="wg-muted">Delivering to</p>
-        <p className="wg-strong">{address || "Add your address in your profile"}</p>
-      </section>
-      <section className="wg-panel">
-        <div className="wg-row">
-          <span className="wg-strong">Bags</span>
-          <span className="wg-muted">{fmtNaira(PRICE_PER_BAG)} a bag</span>
-        </div>
-        <BagStepper value={bags} onChange={setBags} min={MIN_BAGS} max={MAX_BAGS} />
-        <p className="wg-muted">Minimum {MIN_BAGS} bags. Total {fmtNaira(bags * PRICE_PER_BAG)}, paid in cash at handover.</p>
-      </section>
-      <section className="wg-panel">
+        <p className="wg-muted">{bags} bags · {fmtNaira(bags * PRICE_PER_BAG)} cash at handover</p>
         <label htmlFor="landmark">Nearest landmark</label>
         <input id="landmark" value={landmark} onChange={(e) => setLandmark(e.target.value)} placeholder="e.g. opposite the blue gate" />
         <label htmlFor="access">Access note (optional)</label>
@@ -206,6 +218,7 @@ function OrderForm({
       <button className="wg-primary" disabled={busy} onClick={submit}>
         {busy ? "Sending…" : `Request ${bags} bags`}
       </button>
+      <button type="button" className="wg-ghost" onClick={() => { setStep(1); setLocalError(null); }}>Back</button>
     </>
   );
 }

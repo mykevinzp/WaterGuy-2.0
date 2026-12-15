@@ -83,6 +83,7 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
         <span className="wg-h2">{fmtNaira(board.stats.valueToday)}</span>
       </section>
 
+      <div className="wg-sticky-status">
       <button
         className={board.online ? "wg-status wg-status-on" : "wg-status"}
         aria-pressed={board.online}
@@ -91,6 +92,7 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
       >
         {board.online ? "You are online. Tap to go offline." : "You are offline. Tap to go online."}
       </button>
+      </div>
       {err}
 
       {jobs.map((job) => (

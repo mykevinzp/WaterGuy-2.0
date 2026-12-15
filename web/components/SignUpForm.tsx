@@ -9,12 +9,13 @@ import { homeFor, useAccount } from "@/lib/useAccount";
 
 type Role = "customer" | "supplier";
 
-// One sign-up form per role. The role is fixed by the page that renders it.
+// One sign-up path per role, in three short steps: account, about you, terms. The role is fixed by the page that renders it.
 export default function SignUpForm({ role }: { role: Role }) {
   const router = useRouter();
   const { sb } = useAccount();
   const isSupplier = role === "supplier";
   const [phase, setPhase] = useState<"form" | "code">("form");
+  const [step, setStep] = useState<1 | 2 | 3>(1);
   const [hasSession, setHasSession] = useState(false);
   const [sessionEmail, setSessionEmail] = useState<string | null>(null);
   const [email, setEmail] = useState("");
@@ -34,6 +35,8 @@ export default function SignUpForm({ role }: { role: Role }) {
     sb.auth.getSession().then(({ data }) => {
       setHasSession(!!data.session);
       setSessionEmail(data.session?.user.email ?? null);
+      // Already signed in (no profile yet): the account step is done.
+      if (data.session) setStep(2);
     });
   }, [sb]);
 
@@ -53,6 +56,16 @@ export default function SignUpForm({ role }: { role: Role }) {
     if (me.ok && me.data) router.push(homeFor(me.data.role));
   }
 
+  // Step 1 check: email and password, before moving on.
+  function checkAccount(e: FormEvent) {
+    e.preventDefault();
+    setError(null);
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setError("Enter a valid email address.");
+    if (password.length < 8) return setError("Password must be at least 8 characters.");
+    setStep(2);
+  }
+
+  // Final step: creates the account (after email confirmation, if it is on), then saves the profile.
   async function submitForm(e: FormEvent) {
     e.preventDefault();
     setError(null);
@@ -60,14 +73,6 @@ export default function SignUpForm({ role }: { role: Role }) {
     setBusy(true);
     if (hasSession) return saveDetails();
 
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
-      setBusy(false);
-      return setError("Enter a valid email address.");
-    }
-    if (password.length < 8) {
-      setBusy(false);
-      return setError("Password must be at least 8 characters.");
-    }
     const { data, error } = await sb.auth.signUp({ email: email.trim(), password });
     if (error) {
       setBusy(false);
@@ -116,72 +121,85 @@ export default function SignUpForm({ role }: { role: Role }) {
     );
   }
 
+  const title = isSupplier ? "Sign up as a supplier" : "Sign up as a customer";
+  const stepCount = hasSession ? "Step 2 of 3" : `Step ${step} of 3`;
+
   return (
     <Shell accent={isSupplier ? "supplier" : undefined}>
-      <h1 className="wg-title">{isSupplier ? "Sign up as a supplier" : "Sign up as a customer"}</h1>
-      {hasSession && sessionEmail && (
-        <p className="wg-notice">
-          You are signed in as <b>{sessionEmail}</b>. Add your details below to finish creating your {isSupplier ? "supplier" : "customer"} account.
+      <h1 className="wg-title">{title}</h1>
+      <p className="wg-muted">{stepCount}</p>
+
+      {step === 1 && (
+        <form className="wg-panel" onSubmit={checkAccount}>
+          <label htmlFor="email">Email</label>
+          <input id="email" type="email" autoComplete="email" required value={email}
+                 onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+          <label htmlFor="password">Password (at least 8 characters)</label>
+          <input id="password" type="password" autoComplete="new-password" required minLength={8}
+                 value={password} onChange={(e) => setPassword(e.target.value)} />
+          {error && <p className="wg-err">{error}</p>}
+          <button className="wg-primary">Next</button>
+        </form>
+      )}
+
+      {step === 2 && (
+        <form className="wg-panel" onSubmit={(e) => { e.preventDefault(); setError(null); setStep(3); }}>
+          {hasSession && sessionEmail && (
+            <p className="wg-notice">Signed in as <b>{sessionEmail}</b>. Add your details to finish.</p>
+          )}
+          <label htmlFor="name">{isSupplier ? "Full name (first and last)" : "Full name (optional)"}</label>
+          <input id="name" autoComplete="name" required={isSupplier} value={fullName}
+                 onChange={(e) => setFullName(e.target.value)} />
+
+          {isSupplier ? (
+            <>
+              <label htmlFor="company">Water company or brand</label>
+              <input id="company" required value={company} onChange={(e) => setCompany(e.target.value)} placeholder="e.g. Pure Aqua" />
+            </>
+          ) : (
+            <>
+              <label htmlFor="house">House number</label>
+              <input id="house" required value={houseNo} onChange={(e) => setHouseNo(e.target.value)} placeholder="e.g. 12 or Flat 3B" />
+              <label htmlFor="street">Street and area</label>
+              <input id="street" required value={street} onChange={(e) => setStreet(e.target.value)} placeholder="Street, area, city" />
+              <p className="wg-muted">Suppliers see your street and landmark first. Your house number is shown only after a supplier accepts.</p>
+            </>
+          )}
+
+          <label htmlFor="phone">Phone number</label>
+          <input id="phone" type="tel" autoComplete="tel" required value={phone}
+                 onChange={(e) => setPhone(e.target.value)} placeholder="080…" />
+          {!hasSession && <button type="button" className="wg-ghost" onClick={() => setStep(1)}>Back</button>}
+          <button className="wg-primary">Next</button>
+        </form>
+      )}
+
+      {step === 3 && (
+        <form className="wg-panel" onSubmit={submitForm}>
+          <Terms />
+          <label className="check">
+            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+            I agree to the terms and privacy notice.
+          </label>
+          {error && <p className="wg-err">{error}</p>}
+          <button className="wg-primary" disabled={busy}>
+            {busy ? "Please wait…" : hasSession ? "Save my details" : "Create account"}
+          </button>
+          <button type="button" className="wg-ghost" onClick={() => { setStep(2); setError(null); }}>Back</button>
+        </form>
+      )}
+
+      {step === 1 && (
+        <p className="wg-muted wg-foot">
+          Already registered? <Link href="/sign-in">Sign in</Link>
         </p>
       )}
-      <form className="wg-panel" onSubmit={submitForm}>
-        {!hasSession && (
-          <>
-            <label htmlFor="email">Email</label>
-            <input id="email" type="email" autoComplete="email" required value={email}
-                   onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
-          </>
-        )}
-
-        <label htmlFor="name">{isSupplier ? "Full name (first and last)" : "Full name (optional)"}</label>
-        <input id="name" autoComplete="name" required={isSupplier} value={fullName}
-               onChange={(e) => setFullName(e.target.value)} />
-
-        {isSupplier ? (
-          <>
-            <label htmlFor="company">Water company or brand</label>
-            <input id="company" required value={company} onChange={(e) => setCompany(e.target.value)} placeholder="e.g. Pure Aqua" />
-          </>
-        ) : (
-          <>
-            <label htmlFor="house">House number</label>
-            <input id="house" required value={houseNo} onChange={(e) => setHouseNo(e.target.value)} placeholder="e.g. 12 or Flat 3B" />
-            <label htmlFor="street">Street and area</label>
-            <input id="street" required value={street} onChange={(e) => setStreet(e.target.value)} placeholder="Street, area, city" />
-            <p className="wg-muted">Suppliers see your street and landmark first. Your house number is shown only after a supplier accepts.</p>
-          </>
-        )}
-
-        {!hasSession && (
-          <>
-            <label htmlFor="password">Password (at least 8 characters)</label>
-            <input id="password" type="password" autoComplete="new-password" required minLength={8}
-                   value={password} onChange={(e) => setPassword(e.target.value)} />
-          </>
-        )}
-
-        <label htmlFor="phone">Phone number</label>
-        <input id="phone" type="tel" autoComplete="tel" required value={phone}
-               onChange={(e) => setPhone(e.target.value)} placeholder="080…" />
-
-        <Terms />
-        <label className="check">
-          <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-          I agree to the terms and privacy notice.
-        </label>
-
-        {error && <p className="wg-err">{error}</p>}
-        <button className="wg-primary" disabled={busy}>
-          {busy ? "Please wait…" : hasSession ? "Save my details" : "Create account"}
-        </button>
-      </form>
-      <p className="wg-muted wg-foot">
-        Already registered? <Link href="/sign-in">Sign in</Link>
-      </p>
-      <p className="wg-muted wg-foot">
-        {isSupplier ? <>Want to order water instead? <Link href="/sign-up/customer">Sign up as a customer</Link></>
-                    : <>Supply water? <Link href="/sign-up/supplier">Sign up as a supplier</Link></>}
-      </p>
+      {step === 1 && (
+        <p className="wg-muted wg-foot">
+          {isSupplier ? <>Want to order water instead? <Link href="/sign-up/customer">Sign up as a customer</Link></>
+                      : <>Supply water? <Link href="/sign-up/supplier">Sign up as a supplier</Link></>}
+        </p>
+      )}
     </Shell>
   );
 }

@@ -1,0 +1,224 @@
+"use client";
+import ThemeToggle from "@/components/ThemeToggle";
+import { useCallback, useEffect, useState } from "react";
+import { ErrorPanel } from "@/components/Brand";
+import { Countdown, Keypad, useNow } from "@/components/live/common";
+import { api, type Result, type SupplierBoard, type SupplierJob } from "@/lib/api";
+import { fmtNaira } from "@/lib/mock";
+import { useAccount } from "@/lib/useAccount";
+
+const ACTIVE = ["ACCEPTED", "EN_ROUTE", "ARRIVED"];
+
+// Supplier board, driven by the database. Polls the server every 5 seconds.
+export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
+  const { sb } = useAccount();
+  const now = useNow();
+  const [board, setBoard] = useState<SupplierBoard | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(async () => {
+    const r = await api.supplierBoard(sb);
+    if (r.ok) {
+      setBoard(r.data);
+      setLoadError(null);
+    } else {
+      setLoadError(r.error);
+    }
+  }, [sb]);
+
+  useEffect(() => {
+    load();
+    const t = setInterval(load, 5000);
+    return () => clearInterval(t);
+  }, [load]);
+
+  // Runs a server action, shows its error if it fails, then reloads the board.
+  async function run<T>(action: () => Promise<Result<T>>): Promise<boolean> {
+    setBusy(true);
+    setActionError(null);
+    const r = await action();
+    setBusy(false);
+    if (!r.ok) setActionError(r.error);
+    await load();
+    return r.ok;
+  }
+
+  // Checks a PIN. Returns the error to show, or null when the handover is confirmed.
+  async function verify(jobId: string, pin: string): Promise<string | null> {
+    setBusy(true);
+    setActionError(null);
+    const r = await api.verifyPin(sb, jobId, pin);
+    setBusy(false);
+    await load();
+    if (!r.ok) return r.error;
+    if (!r.data.ok) return r.data.error ?? "Wrong PIN.";
+    return null;
+  }
+
+  if (loadError && !board) return <ErrorPanel message={loadError} onRetry={load} />;
+  if (!board) return <p className="wg-muted">Loading…</p>;
+
+  const jobs = board.jobs.filter((j) => ACTIVE.includes(j.status));
+  const err = actionError ? <p className="wg-err">{actionError}</p> : null;
+
+  return (
+    <>
+      <header className="wg-brand wg-brand-row">
+        <img src="/logo.png" alt="Water Guy" className="wg-logo" />
+        <div className="wg-head-actions">
+          <ThemeToggle />
+          <button className="wg-signout" onClick={onSignOut}>Sign out</button>
+        </div>
+      </header>
+
+      <section className="wg-panel wg-today">
+        <div>
+          <p className="wg-muted">Today</p>
+          <p className="wg-strong">{board.stats.deliveredToday} deliveries</p>
+          {board.stats.avg != null && <p className="wg-muted">★ {board.stats.avg.toFixed(1)} ({board.stats.count} ratings)</p>}
+        </div>
+        <span className="wg-h2">{fmtNaira(board.stats.valueToday)}</span>
+      </section>
+
+      <button
+        className={board.online ? "wg-status wg-status-on" : "wg-status"}
+        aria-pressed={board.online}
+        disabled={busy}
+        onClick={() => run(() => api.setOnline(sb, !board.online))}
+      >
+        {board.online ? "You are online. Tap to go offline." : "You are offline. Tap to go online."}
+      </button>
+      {err}
+
+      {jobs.map((job) => (
+        <JobCard
+          key={job.id}
+          job={job}
+          now={now}
+          busy={busy}
+          onStart={() => run(() => api.startTrip(sb, job.id))}
+          onArrived={() => run(() => api.markArrived(sb, job.id))}
+          onVerify={(pin) => verify(job.id, pin)}
+        />
+      ))}
+
+      {!board.online && (
+        <section className="wg-panel wg-empty">
+          <p className="wg-strong">You are offline</p>
+          <p className="wg-muted">Go online to see requests near you.</p>
+        </section>
+      )}
+
+      {board.online && board.open.length === 0 && (
+        <section className="wg-panel wg-empty">
+          <p className="wg-strong">No requests nearby</p>
+          <p className="wg-muted">Stay online. New requests appear here as soon as customers nearby place them.</p>
+        </section>
+      )}
+
+      {board.online && board.open.map((r) => (
+        <section className="wg-panel" key={r.id}>
+          <div className="wg-row">
+            <p className="wg-strong">{r.street}</p>
+            {r.distanceKm != null && <span className="wg-muted">{r.distanceKm} km away</span>}
+          </div>
+          <p className="wg-muted">{r.landmark}</p>
+          <div className="wg-row" style={{ marginTop: 12 }}>
+            <span className="wg-h2">{r.bags} bags</span>
+            <span className="wg-strong">{fmtNaira(r.price)}</span>
+          </div>
+          <p className="wg-muted">Accept within <Countdown until={r.acceptDeadline} now={now} expiredText="expired" /></p>
+          <button className="wg-primary" style={{ marginTop: 12 }} disabled={busy} onClick={() => run(() => api.acceptOrder(sb, r.id))}>
+            Accept {r.bags} bags
+          </button>
+        </section>
+      ))}
+    </>
+  );
+}
+
+function JobCard({
+  job,
+  now,
+  busy,
+  onStart,
+  onArrived,
+  onVerify,
+}: {
+  job: SupplierJob;
+  now: number;
+  busy: boolean;
+  onStart: () => Promise<boolean>;
+  onArrived: () => Promise<boolean>;
+  onVerify: (pin: string) => Promise<string | null>;
+}) {
+  const phone = job.phone?.replace(/\s/g, "");
+  return (
+    <section className="wg-panel">
+      <div className="wg-row">
+        <p className="wg-strong">{job.customerName ?? "Customer"}</p>
+        <span className="wg-muted">Hand over in <Countdown until={job.supplyDeadline} now={now} expiredText="time is up" /></span>
+      </div>
+      <p className="wg-strong">{job.address}</p>
+      <p className="wg-muted">Landmark: {job.landmark}</p>
+      {job.accessNote && <p className="wg-muted">Access: {job.accessNote}</p>}
+      <div className="wg-row" style={{ marginTop: 10 }}>
+        <span className="wg-muted">{job.bags} bags · collect in cash</span>
+        <span className="wg-strong">{fmtNaira(job.price)}</span>
+      </div>
+
+      {phone && (
+        <div className="wg-stack">
+          <a className="wg-link-btn" href={`tel:${phone}`}>Call customer</a>
+          <a className="wg-link-btn wg-link-btn-alt" href={`https://wa.me/${phone.replace(/^\+/, "")}`} target="_blank" rel="noopener">WhatsApp customer</a>
+        </div>
+      )}
+
+      {job.status === "ACCEPTED" && (
+        <button className="wg-primary" style={{ marginTop: 12 }} disabled={busy} onClick={onStart}>Start trip</button>
+      )}
+      {job.status === "EN_ROUTE" && (
+        <button className="wg-primary" style={{ marginTop: 12 }} disabled={busy} onClick={onArrived}>I have arrived</button>
+      )}
+      {job.status === "ARRIVED" && <PinEntry job={job} busy={busy} onVerify={onVerify} />}
+    </section>
+  );
+}
+
+// Keypad for the customer's PIN. Checks automatically after six digits.
+function PinEntry({ job, busy, onVerify }: { job: SupplierJob; busy: boolean; onVerify: (pin: string) => Promise<string | null> }) {
+  const [pin, setPin] = useState("");
+  const [error, setError] = useState<string | null>(null);
+
+  if (job.pinLocked) {
+    return <p className="wg-err">The PIN is locked. Ask the customer to check it in their app, or contact support.</p>;
+  }
+
+  async function digit(d: string) {
+    if (busy || pin.length >= 6) return;
+    const next = pin + d;
+    setPin(next);
+    setError(null);
+    if (next.length === 6) {
+      const e = await onVerify(next);
+      setPin("");
+      setError(e);
+    }
+  }
+
+  return (
+    <div style={{ marginTop: 12 }}>
+      <p className="wg-strong">Ask for the handover PIN</p>
+      <div className="wg-pin" aria-label="PIN entered so far">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <span key={i} className={pin[i] ? "" : "wg-pin-empty"}>{pin[i] ?? "·"}</span>
+        ))}
+      </div>
+      {error && <p className="wg-err">{error}</p>}
+      <p className="wg-muted">{job.triesLeft} {job.triesLeft === 1 ? "try" : "tries"} left.</p>
+      <Keypad onDigit={digit} onDelete={() => setPin(pin.slice(0, -1))} disabled={busy} />
+    </div>
+  );
+}

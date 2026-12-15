@@ -1,0 +1,187 @@
+"use client";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState, type FormEvent } from "react";
+import Terms from "@/components/Terms";
+import { Shell } from "@/components/Brand";
+import { api, type RegisterInput } from "@/lib/api";
+import { homeFor, useAccount } from "@/lib/useAccount";
+
+type Role = "customer" | "supplier";
+
+// One sign-up form per role. The role is fixed by the page that renders it.
+export default function SignUpForm({ role }: { role: Role }) {
+  const router = useRouter();
+  const { sb } = useAccount();
+  const isSupplier = role === "supplier";
+  const [phase, setPhase] = useState<"form" | "code">("form");
+  const [hasSession, setHasSession] = useState(false);
+  const [sessionEmail, setSessionEmail] = useState<string | null>(null);
+  const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
+  const [password, setPassword] = useState("");
+  const [codeType, setCodeType] = useState<"signup" | "email">("signup");
+  const [fullName, setFullName] = useState("");
+  const [company, setCompany] = useState("");
+  const [phone, setPhone] = useState("");
+  const [houseNo, setHouseNo] = useState("");
+  const [street, setStreet] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    sb.auth.getSession().then(({ data }) => {
+      setHasSession(!!data.session);
+      setSessionEmail(data.session?.user.email ?? null);
+    });
+  }, [sb]);
+
+  // Saves the profile once the email is verified. Runs after the code step, or directly on retry.
+  async function saveDetails() {
+    const input: RegisterInput = { role, fullName, company, phone, houseNo, street, consent };
+    const r = await api.register(sb, input);
+    if (!r.ok) {
+      setBusy(false);
+      setError(r.error.includes("already registered")
+        ? "This phone number or email already has a Water Guy account. Sign in instead."
+        : r.error);
+      return;
+    }
+    const me = await api.myProfile(sb);
+    setBusy(false);
+    if (me.ok && me.data) router.push(homeFor(me.data.role));
+  }
+
+  async function submitForm(e: FormEvent) {
+    e.preventDefault();
+    setError(null);
+    if (!consent) return setError("Please accept the terms and privacy notice.");
+    setBusy(true);
+    if (hasSession) return saveDetails();
+
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
+      setBusy(false);
+      return setError("Enter a valid email address.");
+    }
+    if (password.length < 8) {
+      setBusy(false);
+      return setError("Password must be at least 8 characters.");
+    }
+    const { data, error } = await sb.auth.signUp({ email: email.trim(), password });
+    if (error) {
+      setBusy(false);
+      return setError(/already registered/i.test(error.message)
+        ? "This email already has an account. Sign in instead."
+        : error.message);
+    }
+    // If email confirmation is off, the session exists now. Otherwise confirm the emailed code first.
+    if (data.session) {
+      setHasSession(true);
+      return saveDetails();
+    }
+    setBusy(false);
+    setCodeType("signup");
+    setPhase("code");
+  }
+
+  async function verifyCode(e: FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setBusy(true);
+    const { error } = await sb.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: codeType });
+    if (error) {
+      setBusy(false);
+      return setError(error.message);
+    }
+    setHasSession(true);
+    setPhase("form");
+    await saveDetails();
+  }
+
+  if (phase === "code") {
+    return (
+      <Shell>
+        <h1 className="wg-title">Check your email</h1>
+        <form className="wg-panel" onSubmit={verifyCode}>
+          <p className="wg-muted">Enter the 6-digit code sent to <b>{email}</b>.</p>
+          <label htmlFor="code">6-digit code</label>
+          <input id="code" inputMode="numeric" autoComplete="one-time-code" required maxLength={6}
+                 value={code} onChange={(e) => setCode(e.target.value)} />
+          {error && <p className="wg-err">{error}</p>}
+          <button className="wg-primary" disabled={busy}>{busy ? "Creating account…" : "Verify and create account"}</button>
+          <button type="button" className="wg-ghost" onClick={() => { setPhase("form"); setError(null); }}>Back</button>
+        </form>
+      </Shell>
+    );
+  }
+
+  return (
+    <Shell>
+      <h1 className="wg-title">{isSupplier ? "Sign up as a supplier" : "Sign up as a customer"}</h1>
+      {hasSession && sessionEmail && (
+        <p className="wg-notice">
+          You are signed in as <b>{sessionEmail}</b>. Add your details below to finish creating your {isSupplier ? "supplier" : "customer"} account.
+        </p>
+      )}
+      <form className="wg-panel" onSubmit={submitForm}>
+        {!hasSession && (
+          <>
+            <label htmlFor="email">Email</label>
+            <input id="email" type="email" autoComplete="email" required value={email}
+                   onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+          </>
+        )}
+
+        <label htmlFor="name">{isSupplier ? "Full name (first and last)" : "Full name (optional)"}</label>
+        <input id="name" autoComplete="name" required={isSupplier} value={fullName}
+               onChange={(e) => setFullName(e.target.value)} />
+
+        {isSupplier ? (
+          <>
+            <label htmlFor="company">Water company or brand</label>
+            <input id="company" required value={company} onChange={(e) => setCompany(e.target.value)} placeholder="e.g. Pure Aqua" />
+          </>
+        ) : (
+          <>
+            <label htmlFor="house">House number</label>
+            <input id="house" required value={houseNo} onChange={(e) => setHouseNo(e.target.value)} placeholder="e.g. 12 or Flat 3B" />
+            <label htmlFor="street">Street and area</label>
+            <input id="street" required value={street} onChange={(e) => setStreet(e.target.value)} placeholder="Street, area, city" />
+            <p className="wg-muted">Suppliers see your street and landmark first. Your house number is shown only after a supplier accepts.</p>
+          </>
+        )}
+
+        {!hasSession && (
+          <>
+            <label htmlFor="password">Password (at least 8 characters)</label>
+            <input id="password" type="password" autoComplete="new-password" required minLength={8}
+                   value={password} onChange={(e) => setPassword(e.target.value)} />
+          </>
+        )}
+
+        <label htmlFor="phone">Phone number</label>
+        <input id="phone" type="tel" autoComplete="tel" required value={phone}
+               onChange={(e) => setPhone(e.target.value)} placeholder="080…" />
+
+        <Terms />
+        <label className="check">
+          <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+          I agree to the terms and privacy notice.
+        </label>
+
+        {error && <p className="wg-err">{error}</p>}
+        <button className="wg-primary" disabled={busy}>
+          {busy ? "Please wait…" : hasSession ? "Save my details" : "Create account"}
+        </button>
+      </form>
+      <p className="wg-muted wg-foot">
+        Already registered? <Link href="/sign-in">Sign in</Link>
+      </p>
+      <p className="wg-muted wg-foot">
+        {isSupplier ? <>Want to order water instead? <Link href="/sign-up/customer">Sign up as a customer</Link></>
+                    : <>Supply water? <Link href="/sign-up/supplier">Sign up as a supplier</Link></>}
+      </p>
+    </Shell>
+  );
+}

@@ -1,10 +1,11 @@
 "use client";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { ErrorPanel } from "@/components/Brand";
+import SupplierLive from "@/components/live/SupplierLive";
 import { homeFor, useAccount } from "@/lib/useAccount";
 
-// Placeholder until the supplier board is built. Only the account gate is live.
+// Account gate + supplier board, connected to the database.
 export default function SupplierPage() {
   const router = useRouter();
   const { state, signOut } = useAccount();
@@ -15,20 +16,22 @@ export default function SupplierPage() {
     if (state.status === "ready" && state.profile.role !== "supplier") router.replace(homeFor(state.profile.role));
   }, [state, router]);
 
-  if (state.status === "error") return <main><p className="err">{state.error}</p></main>;
-  if (state.status !== "ready" || state.profile.role !== "supplier") return <main><p className="mut">Loading…</p></main>;
+  if (state.status === "error") {
+    return (
+      <div className="wg-app"><div className="wg-screen">
+        <ErrorPanel message={state.error} onRetry={() => location.reload()} />
+      </div></div>
+    );
+  }
+  if (state.status !== "ready" || state.profile.role !== "supplier") {
+    return <div className="wg-app"><div className="wg-screen"><p className="wg-muted">Loading…</p></div></div>;
+  }
 
   return (
-    <main>
-      <div className="row">
-        <h1>{state.profile.company || "Supplier"}</h1>
-        <button onClick={signOut}>Sign out</button>
+    <div className="wg-app">
+      <div className="wg-screen">
+        <SupplierLive onSignOut={signOut} />
       </div>
-      <div className="card">
-        <p>The supplier board is next. Your account is ready.</p>
-        <p className="mut">Signed in as {state.profile.fullName}</p>
-      </div>
-      <p className="mut"><Link href="/">Home</Link></p>
-    </main>
+    </div>
   );
 }

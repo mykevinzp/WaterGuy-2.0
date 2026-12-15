@@ -1,10 +1,11 @@
 "use client";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { ErrorPanel } from "@/components/Brand";
+import CustomerLive from "@/components/live/CustomerLive";
 import { homeFor, useAccount } from "@/lib/useAccount";
 
-// Placeholder until the ordering screens are built. Only the account gate is live.
+// Account gate + customer ordering, connected to the database.
 export default function CustomerPage() {
   const router = useRouter();
   const { state, signOut } = useAccount();
@@ -15,20 +16,25 @@ export default function CustomerPage() {
     if (state.status === "ready" && state.profile.role !== "customer") router.replace(homeFor(state.profile.role));
   }, [state, router]);
 
-  if (state.status === "error") return <main><p className="err">{state.error}</p></main>;
-  if (state.status !== "ready" || state.profile.role !== "customer") return <main><p className="mut">Loading…</p></main>;
+  if (state.status === "error") {
+    return (
+      <div className="wg-app"><div className="wg-screen">
+        <ErrorPanel message={state.error} onRetry={() => location.reload()} />
+      </div></div>
+    );
+  }
+  if (state.status !== "ready" || state.profile.role !== "customer") {
+    return <div className="wg-app"><div className="wg-screen"><p className="wg-muted">Loading…</p></div></div>;
+  }
+
+  const { houseNo, street } = state.profile;
+  const address = [houseNo, street].filter(Boolean).join(", ");
 
   return (
-    <main>
-      <div className="row">
-        <h1>Hello{state.profile.fullName ? `, ${state.profile.fullName}` : ""}</h1>
-        <button onClick={signOut}>Sign out</button>
+    <div className="wg-app">
+      <div className="wg-screen">
+        <CustomerLive address={address || undefined} onSignOut={signOut} />
       </div>
-      <div className="card">
-        <p>Ordering screens are next. Your account is ready.</p>
-        <p className="mut">Delivering to {state.profile.houseNo}, {state.profile.street}</p>
-      </div>
-      <p className="mut"><Link href="/">Home</Link></p>
-    </main>
+    </div>
   );
 }

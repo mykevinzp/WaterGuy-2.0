@@ -1,0 +1,315 @@
+"use client";
+import ThemeToggle from "@/components/ThemeToggle";
+import { useCallback, useEffect, useState } from "react";
+import { ErrorPanel, WaterLevel } from "@/components/Brand";
+import { BagStepper, Countdown, PinTiles, useNow } from "@/components/live/common";
+import { api, type CustomerOrder, type CustomerStatus, type Result } from "@/lib/api";
+import { MIN_BAGS, PRICE_PER_BAG, fmtNaira } from "@/lib/mock";
+import { useAccount } from "@/lib/useAccount";
+
+const MAX_BAGS = 200;
+
+// Customer ordering screens, driven by the database. Polls the server every 5 seconds.
+export default function CustomerLive({ address, onSignOut }: { address?: string; onSignOut: () => void }) {
+  const { sb } = useAccount();
+  const now = useNow();
+  const [status, setStatus] = useState<CustomerStatus | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(async () => {
+    const r = await api.customerStatus(sb);
+    if (r.ok) {
+      setStatus(r.data);
+      setLoadError(null);
+    } else {
+      setLoadError(r.error);
+    }
+  }, [sb]);
+
+  useEffect(() => {
+    load();
+    const t = setInterval(load, 5000);
+    return () => clearInterval(t);
+  }, [load]);
+
+  // Runs a server action, shows its error if it fails, then reloads the order.
+  async function run<T>(action: () => Promise<Result<T>>): Promise<boolean> {
+    setBusy(true);
+    setActionError(null);
+    const r = await action();
+    setBusy(false);
+    if (!r.ok) setActionError(r.error);
+    await load();
+    return r.ok;
+  }
+
+  if (loadError && !status) {
+    return <ErrorPanel message={loadError} onRetry={load} />;
+  }
+  if (!status) return <p className="wg-muted">Loading your order…</p>;
+
+  const order = status.order;
+  const err = actionError ? <p className="wg-err">{actionError}</p> : null;
+
+  return (
+    <>
+      <header className="wg-brand wg-brand-row">
+        <img src="/logo.png" alt="Water Guy" className="wg-logo" />
+        <div className="wg-head-actions">
+          <ThemeToggle />
+          <button className="wg-signout" onClick={onSignOut}>Sign out</button>
+        </div>
+      </header>
+
+      {!order && (
+        <OrderForm
+          address={address}
+          busy={busy}
+          error={err}
+          onRequest={(bags, landmark, accessNote) =>
+            run(() => api.requestOrder(sb, { bags, landmark, accessNote }))
+          }
+        />
+      )}
+
+      {order?.status === "REQUESTED" && (
+        <section className="wg-panel">
+          <div className="wg-hero">
+            <WaterLevel pct={25} label="Waiting for a supplier" />
+            <div>
+              <h1 className="wg-title">Finding a supplier</h1>
+              <p className="wg-lede">{order.bags} bags to {order.address}. A supplier nearby has about <Countdown until={order.acceptDeadline} now={now} expiredText="no time left" /> to accept.</p>
+            </div>
+          </div>
+          {err}
+          <CancelOrder order={order} busy={busy} onCancel={(reason) => run(() => api.cancelOrder(sb, order.id, reason))} />
+        </section>
+      )}
+
+      {order && (order.status === "ACCEPTED" || order.status === "EN_ROUTE") && (
+        <>
+          <section className="wg-panel">
+            <div className="wg-hero">
+              <WaterLevel pct={60} label="Supplier on the way" />
+              <div>
+                <h1 className="wg-title">{order.status === "EN_ROUTE" ? "On the way" : "Accepted"}</h1>
+                <p className="wg-lede">Your supplier will call you when they are close.</p>
+              </div>
+            </div>
+          </section>
+          {order.supplier && <SupplierCard supplier={order.supplier} />}
+          <PinPanel order={order} />
+          {err}
+          <CancelOrder order={order} busy={busy} onCancel={(reason) => run(() => api.cancelOrder(sb, order.id, reason))} />
+        </>
+      )}
+
+      {order?.status === "ARRIVED" && (
+        <>
+          <section className="wg-panel">
+            <div className="wg-hero">
+              <WaterLevel pct={90} label="Supplier has arrived" />
+              <div>
+                <h1 className="wg-title">Your supplier is here</h1>
+                <p className="wg-lede">Give them this PIN to confirm the handover. Pay the supplier in cash.</p>
+              </div>
+            </div>
+          </section>
+          <PinPanel order={order} />
+          <section className="wg-panel">
+            <p className="wg-muted">Handover window: <Countdown until={order.bufferDeadline ?? order.supplyDeadline} now={now} expiredText="ended" /></p>
+            {order.pinLocked && <p className="wg-err">The PIN is locked after too many wrong tries. Contact support.</p>}
+            {order.canRegen && (
+              <button className="wg-ghost" disabled={busy} onClick={() => run(() => api.regeneratePin(sb, order.id))}>
+                Get a new PIN
+              </button>
+            )}
+          </section>
+          {err}
+        </>
+      )}
+
+      {order?.status === "DELIVERED" && (
+        <DeliveredPanel
+          order={order}
+          busy={busy}
+          error={err}
+          onConfirm={(bags) => run(() => api.confirmBags(sb, order.id, bags))}
+          onRate={(stars) => run(() => api.rateOrder(sb, order.id, stars))}
+          onDone={() => run(() => api.dismissOrder(sb, order.id))}
+        />
+      )}
+
+      {order && (order.status === "CANCELLED" || order.status === "EXPIRED") && (
+        <section className="wg-panel">
+          <h1 className="wg-title">{order.status === "EXPIRED" ? "Order expired" : "Order cancelled"}</h1>
+          <p className="wg-lede">{order.reason ?? "No supplier handed over the bags in time."}</p>
+          {err}
+          <button className="wg-primary" disabled={busy} onClick={() => run(() => api.dismissOrder(sb, order.id))}>
+            Order again
+          </button>
+        </section>
+      )}
+    </>
+  );
+}
+
+function OrderForm({
+  address,
+  busy,
+  error,
+  onRequest,
+}: {
+  address?: string;
+  busy: boolean;
+  error: React.ReactNode;
+  onRequest: (bags: number, landmark: string, accessNote: string) => Promise<boolean>;
+}) {
+  const [bags, setBags] = useState(10);
+  const [landmark, setLandmark] = useState("");
+  const [accessNote, setAccessNote] = useState("");
+  const [localError, setLocalError] = useState<string | null>(null);
+
+  async function submit() {
+    if (!landmark.trim()) return setLocalError("Add a landmark so the supplier can find your gate.");
+    setLocalError(null);
+    await onRequest(bags, landmark.trim(), accessNote.trim());
+  }
+
+  return (
+    <>
+      <h1 className="wg-title">Get water to your gate</h1>
+      <section className="wg-panel">
+        <p className="wg-muted">Delivering to</p>
+        <p className="wg-strong">{address || "Add your address in your profile"}</p>
+      </section>
+      <section className="wg-panel">
+        <div className="wg-row">
+          <span className="wg-strong">Bags</span>
+          <span className="wg-muted">{fmtNaira(PRICE_PER_BAG)} a bag</span>
+        </div>
+        <BagStepper value={bags} onChange={setBags} min={MIN_BAGS} max={MAX_BAGS} />
+        <p className="wg-muted">Minimum {MIN_BAGS} bags. Total {fmtNaira(bags * PRICE_PER_BAG)}, paid in cash at handover.</p>
+      </section>
+      <section className="wg-panel">
+        <label htmlFor="landmark">Nearest landmark</label>
+        <input id="landmark" value={landmark} onChange={(e) => setLandmark(e.target.value)} placeholder="e.g. opposite the blue gate" />
+        <label htmlFor="access">Access note (optional)</label>
+        <input id="access" value={accessNote} onChange={(e) => setAccessNote(e.target.value)} placeholder="e.g. call when you reach the gate" />
+      </section>
+      {localError && <p className="wg-err">{localError}</p>}
+      {error}
+      <button className="wg-primary" disabled={busy} onClick={submit}>
+        {busy ? "Sending…" : `Request ${bags} bags`}
+      </button>
+    </>
+  );
+}
+
+function SupplierCard({ supplier }: { supplier: NonNullable<CustomerOrder["supplier"]> }) {
+  const phone = supplier.phone?.replace(/\s/g, "");
+  return (
+    <section className="wg-panel">
+      <p className="wg-strong">{supplier.fullName}</p>
+      <p className="wg-muted">
+        {supplier.company}
+        {supplier.rating.avg != null && ` · ★ ${supplier.rating.avg.toFixed(1)} (${supplier.rating.count} ratings)`}
+      </p>
+      {phone && (
+        <div className="wg-stack">
+          <a className="wg-link-btn" href={`tel:${phone}`}>Call supplier</a>
+          <a className="wg-link-btn wg-link-btn-alt" href={`https://wa.me/${phone.replace(/^\+/, "")}`} target="_blank" rel="noopener">WhatsApp supplier</a>
+        </div>
+      )}
+    </section>
+  );
+}
+
+// The PIN is hidden until the customer taps Show PIN.
+function PinPanel({ order }: { order: CustomerOrder }) {
+  const [shown, setShown] = useState(false);
+  if (!order.pin) return null;
+  return (
+    <section className="wg-panel">
+      <div className="wg-row">
+        <span className="wg-strong">Handover PIN</span>
+        <button className="wg-chip" onClick={() => setShown((s) => !s)}>{shown ? "Hide" : "Show PIN"}</button>
+      </div>
+      {shown ? <PinTiles pin={order.pin} /> : <p className="wg-muted">Tap Show PIN when the supplier is at your gate.</p>}
+    </section>
+  );
+}
+
+function CancelOrder({ order, busy, onCancel }: { order: CustomerOrder; busy: boolean; onCancel: (reason: string) => Promise<boolean> }) {
+  const [reason, setReason] = useState(order.cancelReasons[0]?.key ?? "");
+  const [open, setOpen] = useState(false);
+  if (order.cancelReasons.length === 0) return null;
+  if (!open) return <button className="wg-ghost" onClick={() => setOpen(true)}>Cancel order</button>;
+  return (
+    <section className="wg-panel">
+      <label htmlFor="cancel-reason">Why are you cancelling?</label>
+      <select id="cancel-reason" value={reason} onChange={(e) => setReason(e.target.value)}>
+        {order.cancelReasons.map((r) => <option key={r.key} value={r.key}>{r.label}</option>)}
+      </select>
+      <button className="wg-danger" disabled={busy || !reason} onClick={() => onCancel(reason)}>Confirm cancellation</button>
+      <button className="wg-ghost" onClick={() => setOpen(false)}>Keep my order</button>
+    </section>
+  );
+}
+
+function DeliveredPanel({
+  order,
+  busy,
+  error,
+  onConfirm,
+  onRate,
+  onDone,
+}: {
+  order: CustomerOrder;
+  busy: boolean;
+  error: React.ReactNode;
+  onConfirm: (bags: number) => Promise<boolean>;
+  onRate: (stars: number) => Promise<boolean>;
+  onDone: () => Promise<boolean>;
+}) {
+  const [bags, setBags] = useState(order.bags);
+  const confirmed = order.bagsConfirmed != null;
+
+  if (!confirmed) {
+    return (
+      <section className="wg-panel">
+        <h1 className="wg-title">Delivered</h1>
+        <p className="wg-lede">How many bags did you receive?</p>
+        <BagStepper value={bags} onChange={setBags} min={0} max={order.bags} />
+        {error}
+        <button className="wg-primary" disabled={busy} onClick={() => onConfirm(bags)}>Confirm bags</button>
+      </section>
+    );
+  }
+
+  if (!order.rated) {
+    return (
+      <section className="wg-panel">
+        <h1 className="wg-title">How was your delivery?</h1>
+        <p className="wg-lede">You confirmed {order.bagsConfirmed} bags. Rate your supplier.</p>
+        <div className="wg-stars">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <button key={n} className="wg-star" disabled={busy} aria-label={`${n} star${n > 1 ? "s" : ""}`} onClick={() => onRate(n)}>★</button>
+          ))}
+        </div>
+        {error}
+      </section>
+    );
+  }
+
+  return (
+    <section className="wg-panel">
+      <h1 className="wg-title">Thanks for rating</h1>
+      <p className="wg-lede">Your rating helps other customers choose.</p>
+      {error}
+      <button className="wg-primary" disabled={busy} onClick={onDone}>Order again</button>
+    </section>
+  );
+}

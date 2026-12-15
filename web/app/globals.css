@@ -273,3 +273,19 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-band .wg-theme { position: absolute; top: 14px; right: 14px; }
 .wg-head-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .wg-intro-top { gap: 8px; }
+
+/* Dashboard bars (last 7 days), built from plain CSS */
+.wg-bars { display: flex; align-items: flex-end; gap: 8px; height: 140px; margin-top: 14px; }
+.wg-bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.wg-bar-fill { width: 100%; background: var(--wg-water); border-radius: 8px 8px 4px 4px; min-height: 3px; }
+.wg-bar-label { font-size: 12px; color: var(--wg-mut); margin-top: 6px; }
+.wg-bar-empty .wg-bar-fill { background: var(--wg-line); }
+
+/* Supplier colour scheme: teal instead of the customer blue. Light and dark. */
+.wg-app.wg-supplier {
+  --wg-blue: #0f766e; --wg-water: #14b8a6; --wg-ink: #123c3a; --wg-foam: #e6f6f3;
+  --wg-line: #c6e4df; --wg-mut: #4a6b67; --wg-bg: #f3fbf9; --wg-tint: #d6f0eb;
+  --b: #0f766e; --b2: #0f766e;
+}
+:root:not([data-theme="light"]) .wg-app.wg-supplier { --wg-blue: #0d9488; --wg-water: #2dd4bf; --wg-ink: #d7f5ef; --wg-foam: #0f2e2b; --wg-line: #23514c; --wg-mut: #9fc7c0; --wg-bg: #0a1f1d; --wg-surface: #112b28; --wg-tint: #123f3a; --b: #5eead4; --b2: #5eead4; }
+:root[data-theme="dark"] .wg-app.wg-supplier { --wg-blue: #0d9488; --wg-water: #2dd4bf; --wg-ink: #d7f5ef; --wg-foam: #0f2e2b; --wg-line: #23514c; --wg-mut: #9fc7c0; --wg-bg: #0a1f1d; --wg-surface: #112b28; --wg-tint: #123f3a; --b: #5eead4; --b2: #5eead4; }

@@ -18,17 +18,17 @@ export default function SupplierPage() {
 
   if (state.status === "error") {
     return (
-      <div className="wg-app"><div className="wg-screen">
+      <div className="wg-app wg-supplier"><div className="wg-screen">
         <ErrorPanel message={state.error} onRetry={() => location.reload()} />
       </div></div>
     );
   }
   if (state.status !== "ready" || state.profile.role !== "supplier") {
-    return <div className="wg-app"><div className="wg-screen"><p className="wg-muted">Loading…</p></div></div>;
+    return <div className="wg-app wg-supplier"><div className="wg-screen"><p className="wg-muted">Loading…</p></div></div>;
   }
 
   return (
-    <div className="wg-app">
+    <div className="wg-app wg-supplier">
       <div className="wg-screen">
         <SupplierLive onSignOut={signOut} />
       </div>

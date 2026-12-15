@@ -1,4 +1,5 @@
 "use client";
+import { Dashboard } from "@/components/live/Dashboard";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useCallback, useEffect, useState } from "react";
 import { ErrorPanel } from "@/components/Brand";
@@ -135,6 +136,7 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
           </button>
         </section>
       ))}
+      <Dashboard role="supplier" />
     </>
   );
 }

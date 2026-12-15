@@ -1,4 +1,5 @@
 "use client";
+import { Dashboard } from "@/components/live/Dashboard";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useCallback, useEffect, useState } from "react";
 import { ErrorPanel, WaterLevel } from "@/components/Brand";
@@ -152,6 +153,7 @@ export default function CustomerLive({ address, onSignOut }: { address?: string;
           </button>
         </section>
       )}
+      <Dashboard role="customer" />
     </>
   );
 }

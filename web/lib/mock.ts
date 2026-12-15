@@ -30,5 +30,8 @@ export const TODAY = { deliveries: 4, bags: 32, cash: 12800 };
 
 export const fmtNaira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 
-export const fmtClock = (s: number) =>
-  `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+// Whole seconds only: the server sends fractional epoch times, which must not show as decimals.
+export const fmtClock = (s: number) => {
+  const t = Math.max(0, Math.floor(s));
+  return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+};

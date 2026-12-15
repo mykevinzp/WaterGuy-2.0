@@ -47,6 +47,7 @@ export const api = {
     call<null>(sb, "rate_order", { p_order: orderId, p_stars: stars, p_tag: tag ?? null }),
   dismissOrder: (sb: SupabaseClient, orderId: string) =>
     call<null>(sb, "dismiss_order", { p_order: orderId }),
+  dashboard: (sb: SupabaseClient) => call<Dashboard>(sb, "dashboard_summary"),
   supplierBoard: (sb: SupabaseClient, lat?: number, lng?: number) =>
     call<SupplierBoard>(sb, "supplier_board", { p_lat: lat ?? null, p_lng: lng ?? null }),
   acceptOrder: (sb: SupabaseClient, orderId: string) =>
@@ -197,4 +198,11 @@ export type SupplierBoard = {
     distanceKm: number | null;
   }[];
   jobs: SupplierJob[];
+};
+
+export type DashboardDay = { day: string; bags: number; amount: number };
+export type Dashboard = {
+  role: "customer" | "supplier";
+  total: { orders: number; bags: number; amount: number };
+  days: DashboardDay[];
 };

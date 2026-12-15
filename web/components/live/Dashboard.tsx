@@ -1,0 +1,70 @@
+"use client";
+import { useCallback, useEffect, useState } from "react";
+import { api, type Dashboard as DashboardData } from "@/lib/api";
+import { fmtNaira } from "@/lib/mock";
+import { useAccount } from "@/lib/useAccount";
+
+// Totals and last 7 days for a customer (bought) or supplier (sold). Refreshes every 30 seconds.
+export function Dashboard({ role }: { role: "customer" | "supplier" }) {
+  const { sb } = useAccount();
+  const [data, setData] = useState<DashboardData | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    const r = await api.dashboard(sb);
+    if (r.ok) {
+      setData(r.data);
+      setError(null);
+    } else {
+      setError(r.error);
+    }
+  }, [sb]);
+
+  useEffect(() => {
+    load();
+    const t = setInterval(load, 30000);
+    return () => clearInterval(t);
+  }, [load]);
+
+  if (error && !data) return <p className="wg-err">Dashboard unavailable: {error}</p>;
+  if (!data) return null;
+
+  const isSupplier = role === "supplier";
+  const week = data.days.reduce((a, d) => ({ bags: a.bags + d.bags, amount: a.amount + d.amount }), { bags: 0, amount: 0 });
+  const maxBags = Math.max(1, ...data.days.map((d) => d.bags));
+  const weekday = (day: string) =>
+    new Date(`${day}T12:00:00`).toLocaleDateString("en-NG", { weekday: "short" });
+
+  return (
+    <section className="wg-panel">
+      <h2 className="wg-section">{isSupplier ? "Your sales" : "Your orders"}</h2>
+      <div className="wg-metrics">
+        <Metric label={isSupplier ? "Bags sold" : "Bags bought"} value={data.total.bags} />
+        <Metric label={isSupplier ? "Received" : "Spent"} value={fmtNaira(data.total.amount)} />
+        <Metric label="Deliveries" value={data.total.orders} />
+        <Metric label="Last 7 days" value={`${week.bags} bags · ${fmtNaira(week.amount)}`} />
+      </div>
+
+      <p className="wg-muted" style={{ marginTop: 16 }}>Bags per day, last 7 days</p>
+      <div className="wg-bars" role="img" aria-label="Bags per day for the last 7 days">
+        {data.days.map((d) => (
+          <div key={d.day} className={d.bags === 0 ? "wg-bar wg-bar-empty" : "wg-bar"}
+               title={`${d.day}: ${d.bags} bags, ${fmtNaira(d.amount)}`}>
+            <div className="wg-bar-fill" style={{ height: `${(d.bags / maxBags) * 100}%` }} />
+            <span className="wg-bar-label">{weekday(d.day)}</span>
+          </div>
+        ))}
+      </div>
+      {data.total.orders === 0 && <p className="wg-muted" style={{ marginTop: 12 }}>No completed deliveries yet.</p>}
+    </section>
+  );
+}
+
+function Metric({ label, value }: { label: string; value: string | number }) {
+  return (
+    <div className="wg-metric">
+      <span className="wg-muted">{label}</span>
+      <b>{value}</b>
+    </div>
+  );
+}

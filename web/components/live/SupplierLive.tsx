@@ -4,6 +4,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { useCallback, useEffect, useState } from "react";
 import { ErrorPanel } from "@/components/Brand";
 import { Countdown, Keypad, useNow } from "@/components/live/common";
+import NotificationBell from "@/components/live/NotificationBell";
 import { api, type Result, type SupplierBoard, type SupplierJob } from "@/lib/api";
 import { fmtNaira } from "@/lib/mock";
 import { useAccount } from "@/lib/useAccount";
@@ -69,6 +70,7 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
       <header className="wg-brand wg-brand-row">
         <img src="/logo.png" alt="Water Guy" className="wg-logo" />
         <div className="wg-head-actions">
+          <NotificationBell />
           <ThemeToggle />
           <button className="wg-signout" onClick={onSignOut}>Sign out</button>
         </div>
@@ -104,6 +106,7 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
           onStart={() => run(() => api.startTrip(sb, job.id))}
           onArrived={() => run(() => api.markArrived(sb, job.id))}
           onVerify={(pin) => verify(job.id, pin)}
+          onCancelTrip={(reason, note) => run(() => api.supplierCancelTrip(sb, job.id, reason, note))}
         />
       ))}
 
@@ -150,6 +153,7 @@ function JobCard({
   onStart,
   onArrived,
   onVerify,
+  onCancelTrip,
 }: {
   job: SupplierJob;
   now: number;
@@ -157,6 +161,7 @@ function JobCard({
   onStart: () => Promise<boolean>;
   onArrived: () => Promise<boolean>;
   onVerify: (pin: string) => Promise<string | null>;
+  onCancelTrip: (reason: string, note: string) => Promise<boolean>;
 }) {
   const phone = job.phone?.replace(/\s/g, "");
   return (
@@ -187,7 +192,69 @@ function JobCard({
         <button className="wg-primary" style={{ marginTop: 12 }} disabled={busy} onClick={onArrived}>I have arrived</button>
       )}
       {job.status === "ARRIVED" && <PinEntry job={job} busy={busy} onVerify={onVerify} />}
+      {(job.status === "ACCEPTED" || job.status === "EN_ROUTE") && (
+        <TripCancel
+          reasons={job.cancelReasons.filter((r) => r.key.startsWith("TRIP_"))}
+          busy={busy}
+          onCancel={onCancelTrip}
+        />
+      )}
     </section>
+  );
+}
+
+// Cancel an accepted or en-route trip. The request goes back on the board for other suppliers.
+function TripCancel({
+  reasons,
+  busy,
+  onCancel,
+}: {
+  reasons: { key: string; label: string }[];
+  busy: boolean;
+  onCancel: (reason: string, note: string) => Promise<boolean>;
+}) {
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState(reasons[0]?.key ?? "");
+  const [note, setNote] = useState("");
+
+  if (reasons.length === 0) return null;
+  if (!open) {
+    return (
+      <button className="wg-danger" style={{ marginTop: 12 }} disabled={busy} onClick={() => setOpen(true)}>
+        Cancel trip
+      </button>
+    );
+  }
+
+  const needsNote = reason === "TRIP_OTHER";
+  const noteOk = !needsNote || note.trim().length >= 3;
+
+  return (
+    <div style={{ marginTop: 12 }}>
+      <p className="wg-muted">The request goes back to other suppliers. You cannot take it again.</p>
+      <label htmlFor="trip-reason">Why are you cancelling?</label>
+      <select id="trip-reason" value={reason} onChange={(e) => setReason(e.target.value)}>
+        {reasons.map((r) => <option key={r.key} value={r.key}>{r.label}</option>)}
+      </select>
+      {needsNote && (
+        <>
+          <label htmlFor="trip-note">Short note (for support)</label>
+          <input id="trip-note" maxLength={200} value={note} onChange={(e) => setNote(e.target.value)} />
+        </>
+      )}
+      <div className="wg-stack" style={{ marginTop: 8 }}>
+        <button
+          className="wg-danger"
+          disabled={busy || !reason || !noteOk}
+          onClick={async () => {
+            if (await onCancel(reason, note.trim())) setOpen(false);
+          }}
+        >
+          Confirm cancellation
+        </button>
+        <button className="wg-signout" onClick={() => setOpen(false)}>Keep trip</button>
+      </div>
+    </div>
   );
 }
 

@@ -405,3 +405,11 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
   .wg-round { width: 40px; height: 40px; }
   .wg-card, .wg-job, .wg-req { padding: 10px 12px; }
 }
+
+/* Notifications bell (header) */
+.wg-bell { position: relative; }
+.wg-bell-btn { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--wg-line); background: var(--wg-surface); color: var(--wg-blue); font-weight: 700; }
+.wg-badge { display: inline-block; margin-left: 6px; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--wg-blue); color: #fff; font-size: 12px; line-height: 20px; text-align: center; }
+.wg-bell-list { position: absolute; right: 0; top: 48px; width: min(300px, 88vw); max-height: 60vh; overflow: auto; z-index: 20; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+.wg-bell-item { padding: 10px 0; border-bottom: 1px solid var(--wg-line); }
+.wg-bell-item:last-child { border-bottom: 0; }

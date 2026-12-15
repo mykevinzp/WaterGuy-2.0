@@ -65,6 +65,38 @@ export const api = {
     call<null>(sb, "admin_complete", { p_order: orderId, p_reason: reason }),
   adminCancel: (sb: SupabaseClient, orderId: string, reason: string) =>
     call<null>(sb, "admin_cancel", { p_order: orderId, p_reason: reason }),
+  supplierCancelTrip: (sb: SupabaseClient, orderId: string, reason: string, note: string) =>
+    call<null>(sb, "supplier_cancel_trip", { p_order: orderId, p_reason: reason, p_note: note }),
+  notifications: (sb: SupabaseClient) => call<Notifications>(sb, "my_notifications"),
+  markNotificationsRead: (sb: SupabaseClient) => call<null>(sb, "mark_notifications_read"),
+  adminCancellations: (sb: SupabaseClient, openOnly: boolean) =>
+    call<CancellationRow[]>(sb, "admin_cancellations", { p_open_only: openOnly }),
+  adminMarkFollowup: (sb: SupabaseClient, id: number, done: boolean) =>
+    call<null>(sb, "admin_mark_followup", { p_id: id, p_done: done }),
+};
+
+export type NotificationItem = {
+  id: number;
+  kind: string;
+  title: string;
+  body: string;
+  at: number;
+  read: boolean;
+};
+
+export type Notifications = { unread: number; items: NotificationItem[] };
+
+export type CancellationRow = {
+  id: number;
+  orderId: string;
+  actor: string;
+  from: string;
+  to: string;
+  reason: string;
+  note: string;
+  at: number;
+  done: boolean;
+  doneAt: number | null;
 };
 
 export type AdminOrder = {

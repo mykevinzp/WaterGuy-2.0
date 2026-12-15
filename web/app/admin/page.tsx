@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { FormEvent, ReactNode } from "react";
 import { useCallback, useEffect, useState } from "react";
 import { ErrorPanel } from "@/components/Brand";
+import CancellationLog from "@/components/live/CancellationLog";
 import { api, type AdminOrder, type AdminSummary } from "@/lib/api";
 import { useAccount } from "@/lib/useAccount";
 
@@ -198,6 +199,9 @@ export default function AdminPage() {
           </details>
         </>
       )}
+
+      <h2 className="wg-section">Cancellations</h2>
+      <CancellationLog />
 
       <h2 className="wg-section">Recent orders</h2>
       {data?.orders.length === 0 && (

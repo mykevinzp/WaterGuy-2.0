@@ -1,5 +1,6 @@
 "use client";
 import { Dashboard } from "@/components/live/Dashboard";
+import NotificationBell from "@/components/live/NotificationBell";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useCallback, useEffect, useState } from "react";
 import { ErrorPanel, WaterLevel } from "@/components/Brand";
@@ -59,6 +60,7 @@ export default function CustomerLive({ address, onSignOut }: { address?: string;
       <header className="wg-brand wg-brand-row">
         <img src="/logo.png" alt="Water Guy" className="wg-logo" />
         <div className="wg-head-actions">
+          <NotificationBell />
           <ThemeToggle />
           <button className="wg-signout" onClick={onSignOut}>Sign out</button>
         </div>

@@ -142,6 +142,8 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-band-logo { width: 200px; height: auto; display: block; }
 .wg-sheet { background: var(--wg-surface); border-radius: 28px 28px 0 0; margin-top: -32px; padding: 24px 20px 32px; min-height: 60vh; box-shadow: 0 -6px 24px rgba(12, 43, 78, .06); }
 .wg-pill { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 99px; background: var(--wg-tint); color: var(--wg-blue); font-size: 13px; font-weight: 700; }
+/* Location pill sits clear of the band curve where the sheet overlaps it. */
+.wg-sheet > .wg-pill { margin-top: 16px; }
 .wg-sheet-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 14px; }
 .wg-sheet-head .wg-title { margin-top: 0; }
 .wg-sheet-head .wg-level { margin-bottom: 4px; }

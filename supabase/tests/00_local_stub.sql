@@ -23,3 +23,9 @@ grant execute on function auth.uid() to anon, authenticated;
 create schema if not exists vault;
 create or replace view vault.decrypted_secrets as
   select 'pin_key'::text as name, 'local-test-key-not-a-secret-0123456789'::text as decrypted_secret;
+
+-- auth.users columns the account functions read and write (Supabase has these).
+alter table auth.users
+  add column if not exists email text,
+  add column if not exists encrypted_password text,
+  add column if not exists banned_until timestamptz;

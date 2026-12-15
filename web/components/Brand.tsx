@@ -44,9 +44,9 @@ export function WaterLevel({ pct, size = "sm", label }: { pct: number; size?: "s
 }
 
 // Shared frame for account and information screens: logo band, then a white sheet that rises over it.
-export function Shell({ children, showFaq = true }: { children: ReactNode; showFaq?: boolean }) {
+export function Shell({ children, showFaq = true, accent }: { children: ReactNode; showFaq?: boolean; accent?: "supplier" }) {
   return (
-    <div className="wg-app">
+    <div className={accent === "supplier" ? "wg-app wg-supplier" : "wg-app"}>
       <div className="wg-welcome">
         <div className="wg-band">
           <img src="/logo.png" alt="Water Guy" className="wg-band-logo" />

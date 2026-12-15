@@ -286,6 +286,9 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
   --wg-blue: #0f766e; --wg-water: #14b8a6; --wg-ink: #123c3a; --wg-foam: #e6f6f3;
   --wg-line: #c6e4df; --wg-mut: #4a6b67; --wg-bg: #f3fbf9; --wg-tint: #d6f0eb;
   --b: #0f766e; --b2: #0f766e;
+  --wg-band-top: #bfe9e2; --wg-band-bottom: #eef9f6;
 }
-:root:not([data-theme="light"]) .wg-app.wg-supplier { --wg-blue: #0d9488; --wg-water: #2dd4bf; --wg-ink: #d7f5ef; --wg-foam: #0f2e2b; --wg-line: #23514c; --wg-mut: #9fc7c0; --wg-bg: #0a1f1d; --wg-surface: #112b28; --wg-tint: #123f3a; --b: #5eead4; --b2: #5eead4; }
-:root[data-theme="dark"] .wg-app.wg-supplier { --wg-blue: #0d9488; --wg-water: #2dd4bf; --wg-ink: #d7f5ef; --wg-foam: #0f2e2b; --wg-line: #23514c; --wg-mut: #9fc7c0; --wg-bg: #0a1f1d; --wg-surface: #112b28; --wg-tint: #123f3a; --b: #5eead4; --b2: #5eead4; }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .wg-app.wg-supplier { --wg-blue: #0d9488; --wg-water: #2dd4bf; --wg-ink: #d7f5ef; --wg-foam: #0f2e2b; --wg-line: #23514c; --wg-mut: #9fc7c0; --wg-bg: #0a1f1d; --wg-surface: #112b28; --wg-tint: #123f3a; --b: #5eead4; --b2: #5eead4; --wg-band-top: #12302d; --wg-band-bottom: #0a211f; }
+}
+:root[data-theme="dark"] .wg-app.wg-supplier { --wg-blue: #0d9488; --wg-water: #2dd4bf; --wg-ink: #d7f5ef; --wg-foam: #0f2e2b; --wg-line: #23514c; --wg-mut: #9fc7c0; --wg-bg: #0a1f1d; --wg-surface: #112b28; --wg-tint: #123f3a; --b: #5eead4; --b2: #5eead4; --wg-band-top: #12302d; --wg-band-bottom: #0a211f; }

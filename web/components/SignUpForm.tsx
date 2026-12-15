@@ -101,7 +101,7 @@ export default function SignUpForm({ role }: { role: Role }) {
 
   if (phase === "code") {
     return (
-      <Shell>
+      <Shell accent={isSupplier ? "supplier" : undefined}>
         <h1 className="wg-title">Check your email</h1>
         <form className="wg-panel" onSubmit={verifyCode}>
           <p className="wg-muted">Enter the 6-digit code sent to <b>{email}</b>.</p>
@@ -117,7 +117,7 @@ export default function SignUpForm({ role }: { role: Role }) {
   }
 
   return (
-    <Shell>
+    <Shell accent={isSupplier ? "supplier" : undefined}>
       <h1 className="wg-title">{isSupplier ? "Sign up as a supplier" : "Sign up as a customer"}</h1>
       {hasSession && sessionEmail && (
         <p className="wg-notice">

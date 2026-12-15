@@ -82,6 +82,10 @@ export const api = {
   deleteMyAccount: (sb: SupabaseClient) => call<null>(sb, "delete_my_account"),
   setHydrationReminder: (sb: SupabaseClient, hours: number | null) =>
     call<null>(sb, "set_hydration_reminder", { p_hours: hours }),
+  savePushToken: (sb: SupabaseClient, token: string) =>
+    call<null>(sb, "save_push_token", { p_token: token }),
+  removePushToken: (sb: SupabaseClient, token: string) =>
+    call<null>(sb, "remove_push_token", { p_token: token }),
 };
 
 export type Pricing = { pricePerBag: number; minBags: number; maxBags: number };

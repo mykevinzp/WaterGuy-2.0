@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import AccountPanel from "@/components/live/AccountPanel";
 import Terms from "@/components/Terms";
+import PushAlerts from "@/components/live/PushAlerts";
 
 type View = "menu" | "account" | "terms";
 
@@ -52,12 +53,15 @@ export default function AppMenu({ onSignOut }: { onSignOut: () => void }) {
 
         <div className="wg-drawer-body">
           {view === "menu" && (
+            <>
+            <PushAlerts />
             <nav className="wg-drawer-list">
               <button onClick={() => setView("account")}>Account settings</button>
               <Link href="/faq" onClick={close}>FAQ</Link>
               <button onClick={() => setView("terms")}>Terms and privacy</button>
               <a href="mailto:support@waterguy.example">Support</a>
             </nav>
+            </>
           )}
           {view === "account" && <AccountPanel />}
           {view === "terms" && <Terms />}

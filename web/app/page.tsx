@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAccount, homeFor } from "@/lib/useAccount";
 
-const SLIDE_MS = 2600; // how long each intro screen stays up before moving on
-const EXIT_MS = 550; // matches the slide-out animation in globals.css
+const SLIDE_MS = 4200; // how long each intro screen stays up before moving on
+const EXIT_MS = 800; // matches the slide-out animation in globals.css
+const SWAP_MS = 420; // the current slide fades out before the next one appears
 
 // Opening screens: 1) app icon, 2) logo and tagline. They advance on their own, then slide out to sign-up.
 // Signed-in users skip straight to their own screen.
@@ -16,6 +17,12 @@ export default function IntroPage() {
   const [step, setStep] = useState(0);
   const [leaving, setLeaving] = useState(false);
   const [paused, setPaused] = useState(false); // set once the visitor taps, so they stay in control
+  const [exiting, setExiting] = useState(false);
+  // Fades the current slide out, then shows the next one.
+  function goTo(next: number) {
+    setExiting(true);
+    setTimeout(() => { setStep(next); setExiting(false); }, SWAP_MS);
+  }
   const last = step === 1;
   const settled = state.status !== "loading" && state.status !== "ready";
 
@@ -26,13 +33,13 @@ export default function IntroPage() {
 
   // Auto-advance: icon -> words -> slide out. Waits until we know the visitor is signed out.
   useEffect(() => {
-    if (!settled || leaving || paused) return;
+    if (!settled || leaving || paused || exiting) return;
     const t = setTimeout(() => {
-      if (step === 0) setStep(1);
+      if (step === 0) goTo(1);
       else setLeaving(true);
     }, SLIDE_MS);
     return () => clearTimeout(t);
-  }, [step, leaving, settled, paused]);
+  }, [step, leaving, settled, paused, exiting]);
 
   // After the slide-out finishes, go to sign-up.
   useEffect(() => {
@@ -42,10 +49,10 @@ export default function IntroPage() {
   }, [leaving, router]);
 
   return (
-    <div className={leaving ? "wg-intro is-leaving" : "wg-intro"} onPointerDown={() => setPaused(true)}>
+    <div className={leaving ? "wg-intro is-leaving" : exiting ? "wg-intro is-exiting" : "wg-intro"} onPointerDown={() => setPaused(true)}>
       <div className="wg-intro-top">
         <ThemeToggle />
-        {!last && <button className="wg-intro-skip" onClick={() => setStep(1)}>Skip</button>}
+        {!last && <button className="wg-intro-skip" onClick={() => goTo(1)}>Skip</button>}
       </div>
 
       {/* key replays the entrance animation each time the slide changes. */}
@@ -74,7 +81,7 @@ export default function IntroPage() {
           <span className={last ? "on" : ""} />
         </div>
         {!last ? (
-          <button className="wg-intro-cta" onClick={() => setStep(1)}>Next</button>
+          <button className="wg-intro-cta" onClick={() => goTo(1)}>Next</button>
         ) : (
           <>
             <Link href="/sign-up" className="wg-intro-cta">Get started</Link>

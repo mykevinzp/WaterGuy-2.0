@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { WaterLevel } from "@/components/Brand";
 import ThemeToggle from "@/components/ThemeToggle";
+import InstallApp from "@/components/InstallApp";
 
 // Entry point. Each role has its own sign-up path, so there is no toggle on one form.
 export default function SignUpChooser() {
@@ -30,6 +31,7 @@ export default function SignUpChooser() {
           <p className="wg-muted wg-hint">Take requests near you. Hand over bags with the PIN.</p>
 
           <p className="wg-muted wg-foot">Already registered? <Link href="/sign-in">Sign in</Link></p>
+          <InstallApp />
         </div>
       </div>
     </div>

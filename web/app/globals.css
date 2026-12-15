@@ -337,3 +337,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
   100% { transform: translateY(120px); }
 }
 @media (prefers-reduced-motion: reduce) { .wg-drop-loop .wg-drop-water { animation: none; transform: translateY(var(--lift, 0px)); } }
+
+/* Install prompt under the sheet */
+.wg-install { margin-top: 18px; width: 100%; }
+.wg-install-note { text-align: center; margin-top: 18px; }

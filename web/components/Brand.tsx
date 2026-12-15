@@ -1,5 +1,6 @@
 "use client";
 import ThemeToggle from "@/components/ThemeToggle";
+import InstallApp from "@/components/InstallApp";
 import Link from "next/link";
 import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
 
@@ -58,6 +59,7 @@ export function Shell({ children, showFaq = true, accent }: { children: ReactNod
         <div className="wg-sheet">
           {children}
           {showFaq && <p className="wg-muted wg-foot"><Link href="/faq">Questions? Read the FAQ</Link></p>}
+          <InstallApp />
         </div>
       </div>
     </div>

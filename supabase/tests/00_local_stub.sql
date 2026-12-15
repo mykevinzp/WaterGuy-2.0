@@ -17,3 +17,9 @@ $$;
 
 grant usage on schema auth to anon, authenticated;
 grant execute on function auth.uid() to anon, authenticated;
+
+-- Vault stub: Supabase Vault exposes decrypted_secrets(name, decrypted_secret).
+-- The key here is a local test value only.
+create schema if not exists vault;
+create or replace view vault.decrypted_secrets as
+  select 'pin_key'::text as name, 'local-test-key-not-a-secret-0123456789'::text as decrypted_secret;

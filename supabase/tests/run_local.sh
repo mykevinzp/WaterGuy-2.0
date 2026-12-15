@@ -11,7 +11,7 @@ DB=${DB:-wg_test}
 dropdb --if-exists -h "$H" -U "$U" "$DB"
 createdb -h "$H" -U "$U" "$DB"
 
-for f in tests/00_local_stub.sql migrations/0001_schema.sql migrations/0002_rls_and_functions.sql migrations/0003_cron.sql migrations/0004_admin.sql migrations/0005_dashboard.sql migrations/0006_cancel_notify.sql tests/rpc_test.sql tests/admin_test.sql tests/cancel_notify_test.sql; do
+for f in tests/00_local_stub.sql migrations/0001_schema.sql migrations/0002_rls_and_functions.sql migrations/0003_cron.sql migrations/0004_admin.sql migrations/0005_dashboard.sql migrations/0006_cancel_notify.sql migrations/0007_pin_at_rest.sql tests/rpc_test.sql tests/admin_test.sql tests/cancel_notify_test.sql tests/pin_at_rest_test.sql; do
   echo "== $f"
   psql -q -v ON_ERROR_STOP=1 -h "$H" -U "$U" -d "$DB" -f "$f"
 done

@@ -69,6 +69,7 @@ export const api = {
     call<null>(sb, "supplier_cancel_trip", { p_order: orderId, p_reason: reason, p_note: note }),
   notifications: (sb: SupabaseClient) => call<Notifications>(sb, "my_notifications"),
   markNotificationsRead: (sb: SupabaseClient) => call<null>(sb, "mark_notifications_read"),
+  clearReadNotifications: (sb: SupabaseClient) => call<number>(sb, "clear_read_notifications"),
   adminCancellations: (sb: SupabaseClient, openOnly: boolean) =>
     call<CancellationRow[]>(sb, "admin_cancellations", { p_open_only: openOnly }),
   adminMarkFollowup: (sb: SupabaseClient, id: number, done: boolean) =>

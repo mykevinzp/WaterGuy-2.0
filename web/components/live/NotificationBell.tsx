@@ -34,6 +34,12 @@ export default function NotificationBell() {
     return () => clearInterval(t);
   }, [load]);
 
+  // Removes alerts already read on the server; unread ones stay.
+  async function clearRead() {
+    const r = await api.clearReadNotifications(sb);
+    if (r.ok) setItems((prev) => prev.filter((n) => !n.read));
+  }
+
   async function toggle() {
     const next = !open;
     setOpen(next);
@@ -62,6 +68,9 @@ export default function NotificationBell() {
       </button>
       <div className={`wg-panel wg-bell-list${open ? " is-open" : ""}`} aria-hidden={!open}>
           <div className="wg-bell-head">
+            <button className="wg-bell-clear" onClick={clearRead} disabled={!items.some((n) => n.read)}>
+              Clear
+            </button>
             <strong>Alerts</strong>
             <button className="wg-bell-close" aria-label="Close alerts" onClick={() => setOpen(false)}>
               ×

@@ -33,7 +33,7 @@ export default function CustomerPage() {
   return (
     <div className="wg-app">
       <div className="wg-screen">
-        <CustomerLive address={address || undefined} onSignOut={signOut} />
+        <CustomerLive address={address || undefined} onSignOut={signOut} hydrationHours={state.profile.hydrationHours} />
       </div>
     </div>
   );

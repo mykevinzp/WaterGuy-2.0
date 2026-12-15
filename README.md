@@ -14,8 +14,8 @@ Built for free tiers only.
   Run `supabase/tests/run_local.sh` against a local PostgreSQL 16.
 - `supabase/migrations/0004_admin.sql` — admin functions and a private audit table. Support reasons never reach the order timeline.
 - `web/` — Next.js app with working pages:
-  - `/sign-up` customers and suppliers, with email code sign-up and consent.
-  - `/sign-in` email code sign-in, routed by role.
+  - `/sign-up` customers and suppliers: email, password (confirmed, with strength rules), recovery passphrase and consent.
+  - `/sign-in` email and password sign-in, routed by role. `/recover` resets a forgotten password with the recovery passphrase.
   - `/admin` dashboard: metrics, flagged orders, reset PIN, support complete and cancel.
   - `/customer` and `/supplier` are placeholders behind the sign-in gate. Ordering screens are next.
   `lib/api.ts` has typed wrappers for each function. `lib/useAccount.ts` loads the profile.
@@ -32,11 +32,10 @@ Sign in at `/sign-in` with that email, and the admin page opens at `/admin`.
 
 1. Create a project at supabase.com (choose the region closest to your users).
 2. Run the migrations in order in the SQL editor, or with the Supabase CLI (`supabase db push`).
-   Skip nothing. `0003` enables pg_cron on Supabase.
-3. Auth → Providers: keep Email enabled and turn on email OTP (one-time code).
-   The sign-in email must contain the code. In Authentication → Email Templates, add `{{ .Token }}` to the "Magic Link" template.
-   For email delivery, add custom SMTP through Resend (free tier, 100 emails a day).
-   The built-in sender is for testing only.
+   Skip nothing. `0003` enables pg_cron on Supabase. `0007` needs the `pin_key` secret in Vault first (see its header).
+3. Auth → Providers → Email: keep Email enabled and sign-in by password.
+   Auth → Policies (password requirements): minimum length 10, with letters, digits and symbols, to match the app.
+   Email confirmation is off for the pilot, so sign-up does not send a code. Anyone can register with an email address they do not own, so keep pilot sign-ups to people you know. Turn confirmation back on (and set up custom SMTP through Resend) before public launch.
 4. Copy `web/.env.example` to `web/.env.local` and fill in the URL and anon key.
 5. `cd web && npm install && npm run dev`.
 

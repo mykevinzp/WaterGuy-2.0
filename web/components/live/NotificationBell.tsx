@@ -1,21 +1,31 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api, type NotificationItem } from "@/lib/api";
 import { useAccount } from "@/lib/useAccount";
 
 // Header button with an unread count. Polls every 10 seconds; opening it marks items read.
+// While the app is open, a new alert also shows as a browser notification, if the person allowed it.
 export default function NotificationBell() {
   const { sb } = useAccount();
   const [open, setOpen] = useState(false);
   const [unread, setUnread] = useState(0);
   const [items, setItems] = useState<NotificationItem[]>([]);
+  const seen = useRef<Set<number> | null>(null);
 
   const load = useCallback(async () => {
     const r = await api.notifications(sb);
-    if (r.ok) {
-      setUnread(r.data.unread);
-      setItems(r.data.items);
+    if (!r.ok) return;
+    setUnread(r.data.unread);
+    setItems(r.data.items);
+    // First load only records what exists; later loads announce anything new.
+    const ids = new Set(r.data.items.map((n) => n.id));
+    if (seen.current) {
+      const fresh = r.data.items.filter((n) => !seen.current!.has(n.id) && !n.read);
+      if ("Notification" in window && Notification.permission === "granted") {
+        fresh.forEach((n) => new Notification(n.title, { body: n.body }));
+      }
     }
+    seen.current = ids;
   }, [sb]);
 
   useEffect(() => {
@@ -30,6 +40,9 @@ export default function NotificationBell() {
     if (next && unread > 0) {
       await api.markNotificationsRead(sb);
       setUnread(0);
+    }
+    if (next && "Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission();
     }
   }
 

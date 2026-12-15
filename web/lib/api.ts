@@ -73,7 +73,18 @@ export const api = {
     call<CancellationRow[]>(sb, "admin_cancellations", { p_open_only: openOnly }),
   adminMarkFollowup: (sb: SupabaseClient, id: number, done: boolean) =>
     call<null>(sb, "admin_mark_followup", { p_id: id, p_done: done }),
+  pricing: (sb: SupabaseClient) => call<Pricing>(sb, "pricing"),
+  setRecoveryPassphrase: (sb: SupabaseClient, passphrase: string) =>
+    call<null>(sb, "set_recovery_passphrase", { p_passphrase: passphrase }),
+  recoverAccount: (sb: SupabaseClient, email: string, passphrase: string, newPassword: string) =>
+    call<RecoverResult>(sb, "recover_account", { p_email: email, p_passphrase: passphrase, p_new_password: newPassword }),
+  deleteMyAccount: (sb: SupabaseClient) => call<null>(sb, "delete_my_account"),
+  setHydrationReminder: (sb: SupabaseClient, hours: number | null) =>
+    call<null>(sb, "set_hydration_reminder", { p_hours: hours }),
 };
+
+export type Pricing = { pricePerBag: number; minBags: number; maxBags: number };
+export type RecoverResult = { ok: boolean; error?: string };
 
 export type NotificationItem = {
   id: number;
@@ -156,6 +167,7 @@ export type Profile = {
   houseNo: string;
   street: string;
   online: boolean;
+  hydrationHours: number | null;
 };
 
 export type LogEntry = { at: number; actor: string; event: string };

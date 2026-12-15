@@ -6,13 +6,13 @@ import { useCallback, useEffect, useState } from "react";
 import { ErrorPanel, WaterLevel } from "@/components/Brand";
 import { BagStepper, Countdown, PinTiles, useNow } from "@/components/live/common";
 import { api, type CustomerOrder, type CustomerStatus, type Result } from "@/lib/api";
-import { MIN_BAGS, PRICE_PER_BAG, fmtNaira } from "@/lib/mock";
+import { fmtNaira } from "@/lib/mock";
 import { useAccount } from "@/lib/useAccount";
-
-const MAX_BAGS = 200;
+import { usePricing } from "@/lib/usePricing";
+import AccountPanel from "@/components/live/AccountPanel";
 
 // Customer ordering screens, driven by the database. Polls the server every 5 seconds.
-export default function CustomerLive({ address, onSignOut }: { address?: string; onSignOut: () => void }) {
+export default function CustomerLive({ address, onSignOut, hydrationHours }: { address?: string; onSignOut: () => void; hydrationHours?: number | null }) {
   const { sb } = useAccount();
   const now = useNow();
   const [status, setStatus] = useState<CustomerStatus | null>(null);
@@ -156,6 +156,7 @@ export default function CustomerLive({ address, onSignOut }: { address?: string;
         </section>
       )}
       <Dashboard role="customer" />
+      <AccountPanel role="customer" hydrationHours={hydrationHours} />
     </>
   );
 }
@@ -171,12 +172,15 @@ function OrderForm({
   error: React.ReactNode;
   onRequest: (bags: number, landmark: string, accessNote: string) => Promise<boolean>;
 }) {
+  const pricing = usePricing();
   const [bags, setBags] = useState(10);
   const [landmark, setLandmark] = useState("");
   const [accessNote, setAccessNote] = useState("");
   const [localError, setLocalError] = useState<string | null>(null);
   // Two short steps: how many bags, then where to bring them.
   const [step, setStep] = useState<1 | 2>(1);
+
+  if (!pricing) return <section className="wg-panel"><p className="wg-muted">Loading prices…</p></section>;
 
   async function submit() {
     if (!landmark.trim()) return setLocalError("Add a landmark so the supplier can find your gate.");
@@ -195,10 +199,10 @@ function OrderForm({
         <section className="wg-panel">
           <div className="wg-row">
             <span className="wg-strong">Bags</span>
-            <span className="wg-muted">{fmtNaira(PRICE_PER_BAG)} a bag</span>
+            <span className="wg-muted">{fmtNaira(pricing.pricePerBag)} a bag</span>
           </div>
-          <BagStepper value={bags} onChange={setBags} min={MIN_BAGS} max={MAX_BAGS} />
-          <p className="wg-muted">Minimum {MIN_BAGS} bags. Total {fmtNaira(bags * PRICE_PER_BAG)}, paid in cash at handover.</p>
+          <BagStepper value={bags} onChange={setBags} min={pricing.minBags} max={pricing.maxBags} />
+          <p className="wg-muted">Minimum {pricing.minBags} bags. Total {fmtNaira(bags * pricing.pricePerBag)}, paid in cash at handover.</p>
         </section>
         <button className="wg-primary" onClick={() => setStep(2)}>Next</button>
       </>
@@ -209,7 +213,7 @@ function OrderForm({
     <>
       <h1 className="wg-title">Where do we bring it?</h1>
       <section className="wg-panel">
-        <p className="wg-muted">{bags} bags · {fmtNaira(bags * PRICE_PER_BAG)} cash at handover</p>
+        <p className="wg-muted">{bags} bags · {fmtNaira(bags * pricing.pricePerBag)} cash at handover</p>
         <label htmlFor="landmark">Nearest landmark</label>
         <input id="landmark" value={landmark} onChange={(e) => setLandmark(e.target.value)} placeholder="e.g. opposite the blue gate" />
         <label htmlFor="access">Access note (optional)</label>

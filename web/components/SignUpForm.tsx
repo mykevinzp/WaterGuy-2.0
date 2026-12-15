@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import Terms from "@/components/Terms";
 import { Shell } from "@/components/Brand";
 import { api, type RegisterInput } from "@/lib/api";
+import { passphraseProblem, passwordProblem } from "@/lib/password";
 import { homeFor, useAccount } from "@/lib/useAccount";
 
 type Role = "customer" | "supplier";
@@ -21,6 +22,10 @@ export default function SignUpForm({ role }: { role: Role }) {
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [passphrase, setPassphrase] = useState("");
+  const [confirmPassphrase, setConfirmPassphrase] = useState("");
+  const [showSecrets, setShowSecrets] = useState(false);
   const [codeType, setCodeType] = useState<"signup" | "email">("signup");
   const [fullName, setFullName] = useState("");
   const [company, setCompany] = useState("");
@@ -51,6 +56,8 @@ export default function SignUpForm({ role }: { role: Role }) {
         : r.error);
       return;
     }
+    // Recovery passphrase, saved now that the account exists. Failure here is rare; account settings can retry.
+    if (passphrase) await api.setRecoveryPassphrase(sb, passphrase.trim());
     const me = await api.myProfile(sb);
     setBusy(false);
     if (me.ok && me.data) router.push(homeFor(me.data.role));
@@ -61,7 +68,12 @@ export default function SignUpForm({ role }: { role: Role }) {
     e.preventDefault();
     setError(null);
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setError("Enter a valid email address.");
-    if (password.length < 8) return setError("Password must be at least 8 characters.");
+    const pwProblem = passwordProblem(password);
+    if (pwProblem) return setError(pwProblem);
+    if (password !== confirmPassword) return setError("The two passwords do not match.");
+    const ppProblem = passphraseProblem(passphrase);
+    if (ppProblem) return setError(ppProblem);
+    if (passphrase.trim() !== confirmPassphrase.trim()) return setError("The two recovery passphrases do not match.");
     setStep(2);
   }
 
@@ -134,9 +146,24 @@ export default function SignUpForm({ role }: { role: Role }) {
           <label htmlFor="email">Email</label>
           <input id="email" type="email" autoComplete="email" required value={email}
                  onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
-          <label htmlFor="password">Password (at least 8 characters)</label>
-          <input id="password" type="password" autoComplete="new-password" required minLength={8}
+          <label htmlFor="password">Password</label>
+          <input id="password" type={showSecrets ? "text" : "password"} autoComplete="new-password" required
                  value={password} onChange={(e) => setPassword(e.target.value)} />
+          <p className="wg-muted">10+ characters, with an upper-case letter, a lower-case letter, a number and a symbol.</p>
+          <label htmlFor="confirm-password">Confirm password</label>
+          <input id="confirm-password" type={showSecrets ? "text" : "password"} autoComplete="new-password" required
+                 value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+          <label htmlFor="passphrase">Recovery passphrase</label>
+          <input id="passphrase" type={showSecrets ? "text" : "password"} autoComplete="off" required
+                 value={passphrase} onChange={(e) => setPassphrase(e.target.value)} />
+          <p className="wg-muted">Use 4 or more words, for example &ldquo;river lamp window coffee morning&rdquo;. You need it to reset your password if you forget it.</p>
+          <label htmlFor="confirm-passphrase">Confirm recovery passphrase</label>
+          <input id="confirm-passphrase" type={showSecrets ? "text" : "password"} autoComplete="off" required
+                 value={confirmPassphrase} onChange={(e) => setConfirmPassphrase(e.target.value)} />
+          <label className="check">
+            <input type="checkbox" checked={showSecrets} onChange={(e) => setShowSecrets(e.target.checked)} />
+            Show passwords
+          </label>
           {error && <p className="wg-err">{error}</p>}
           <button className="wg-primary">Next</button>
         </form>

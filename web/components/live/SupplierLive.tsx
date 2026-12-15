@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ErrorPanel } from "@/components/Brand";
 import { Countdown, Keypad, useNow } from "@/components/live/common";
 import NotificationBell from "@/components/live/NotificationBell";
+import AccountPanel from "@/components/live/AccountPanel";
 import { api, type Result, type SupplierBoard, type SupplierJob } from "@/lib/api";
 import { fmtNaira } from "@/lib/mock";
 import { useAccount } from "@/lib/useAccount";
@@ -142,6 +143,7 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
         </section>
       ))}
       <Dashboard role="supplier" />
+      <AccountPanel role="supplier" />
     </>
   );
 }

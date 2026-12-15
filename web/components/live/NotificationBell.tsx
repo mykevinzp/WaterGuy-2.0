@@ -60,8 +60,7 @@ export default function NotificationBell() {
         </svg>
         {unread > 0 && <span className="wg-bell-dot">{unread}</span>}
       </button>
-      {open && (
-        <div className="wg-panel wg-bell-list">
+      <div className={`wg-panel wg-bell-list${open ? " is-open" : ""}`} aria-hidden={!open}>
           <div className="wg-bell-head">
             <strong>Alerts</strong>
             <button className="wg-bell-close" aria-label="Close alerts" onClick={() => setOpen(false)}>
@@ -75,8 +74,7 @@ export default function NotificationBell() {
               {n.body && <p className="wg-muted">{n.body}</p>}
             </div>
           ))}
-        </div>
-      )}
+      </div>
     </div>
   );
 }

@@ -268,7 +268,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 :root[data-theme="dark"] .wg-logo, :root[data-theme="dark"] .wg-band-logo { background: #ffffff; border-radius: 16px; padding: 6px 10px; box-sizing: content-box; }
 
 /* Theme toggle and header actions */
-.wg-theme { min-height: 36px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--wg-line, #cfe0ea); background: var(--wg-surface); color: var(--wg-ink, #0c2b4e); font-size: 13px; font-weight: 700; }
+.wg-theme { width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; border-radius: 99px; border: 1px solid var(--wg-line, #cfe0ea); background: var(--wg-surface); color: var(--wg-ink, #0c2b4e); }
 .wg-intro .wg-theme { background: transparent; color: #ffffff; border-color: rgba(255, 255, 255, .6); }
 .wg-band .wg-theme { position: absolute; top: 14px; right: 14px; }
 .wg-head-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
@@ -318,7 +318,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 @media (max-width: 599px), (pointer: coarse) {
   .wg-band { padding: 64px 20px 56px; }
   .wg-band-logo { width: 168px; }
-  .wg-band .wg-theme { top: 16px; right: 16px; min-height: 34px; padding: 4px 12px; font-size: 12px; }
+  .wg-band .wg-theme { top: 16px; right: 16px; width: 36px; height: 36px; }
   .wg-sheet { position: relative; z-index: 1; margin-top: -28px; padding: 40px 20px 32px; }
 }
 
@@ -327,3 +327,13 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
   body { background: var(--bg); }
   .wg-app, .wg-intro { margin: 0 auto; border-radius: 0; box-shadow: none; min-height: 100vh; }
 }
+
+/* Continuous refill for decorative drops: fill to the level, hold, drain, refill. */
+.wg-drop-loop .wg-drop-water { animation: wg-refill 4s ease-in-out infinite; transition: none; }
+@keyframes wg-refill {
+  0% { transform: translateY(120px); }
+  45% { transform: translateY(var(--lift, 0px)); }
+  70% { transform: translateY(var(--lift, 0px)); }
+  100% { transform: translateY(120px); }
+}
+@media (prefers-reduced-motion: reduce) { .wg-drop-loop .wg-drop-water { animation: none; transform: translateY(var(--lift, 0px)); } }

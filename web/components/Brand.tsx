@@ -1,7 +1,7 @@
 "use client";
 import ThemeToggle from "@/components/ThemeToggle";
 import Link from "next/link";
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
 
 export function Drop() {
   return (
@@ -25,8 +25,11 @@ export function WaterLevel({ pct, size = "sm", label }: { pct: number; size?: "s
   // Water sits at the bottom of the drop: move the layer up by the unfilled share.
   const lift = 120 - (120 * shown) / 100;
   const a11y = label ? { role: "img", "aria-label": label } : { "aria-hidden": true };
+  // Decorative drops (no label) refill on a loop. Progress drops with a label stay still.
+  const loop = !label;
+  const cls = [size === "lg" ? "wg-drop wg-drop-lg" : "wg-drop", loop ? "wg-drop-loop" : ""].join(" ").trim();
   return (
-    <div className={size === "lg" ? "wg-drop wg-drop-lg" : "wg-drop"} {...a11y}>
+    <div className={cls} style={{ "--lift": `${lift}px` } as CSSProperties} {...a11y}>
       <svg viewBox="0 0 100 120" aria-hidden="true">
         <defs>
           <clipPath id={clipId}>

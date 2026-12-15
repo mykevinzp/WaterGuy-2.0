@@ -371,3 +371,37 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 @keyframes wg-fade-out { to { opacity: 0; transform: translateY(-14px) scale(.97); } }
 .wg-intro.is-exiting .wg-intro-slide,
 .wg-intro.is-exiting .wg-intro-foot { animation: wg-fade-out .4s ease forwards; }
+
+/* Small phones (short or narrow screens): tighter cards, buttons and steppers so live screens fit with less scrolling */
+@media (max-height: 700px), (max-width: 375px) {
+  .wg-screen { padding: 8px 14px 14px; }
+  .wg-title, .wg-hero .wg-title { font-size: 21px; }
+  .wg-hero-home .wg-title { font-size: 26px; }
+  .wg-hero { gap: 10px; margin-top: 4px; }
+  .wg-hero .wg-lede, .wg-lede { font-size: 13px; line-height: 1.35; }
+  .wg-panel { padding: 10px 12px; margin-top: 8px; }
+  .wg-row { margin: 0; }
+  .wg-stepper { margin: 6px 0; }
+  .wg-round { width: 44px; height: 44px; }
+  .wg-stepper-value { font-size: 36px; }
+  .wg-status { min-height: 44px; margin-top: 6px; }
+  .wg-drop-lg { flex-basis: 84px; width: 84px; }
+  .wg-app label { margin: 6px 0 3px; }
+  .wg-app input { min-height: 42px; }
+  .wg-primary, .wg-ghost, .wg-btn-outline, .wg-linkbtn { min-height: 46px; margin-top: 8px; }
+  .wg-muted, .wg-hint { font-size: 13px; }
+  .wg-today { padding: 10px 12px; }
+  .wg-metric { padding: 8px 10px; }
+  .wg-metric b { font-size: 18px; }
+  .wg-bars { height: 96px; }
+  .wg-intro-foot { gap: 8px; }
+}
+
+/* Small phones: compact header on live screens */
+@media (max-height: 700px), (max-width: 375px) {
+  .wg-brand { margin-top: 6px; }
+  .wg-brand:has(.wg-logo) { margin-top: 4px; }
+  .wg-logo { height: 30px; width: auto; }
+  .wg-round { width: 40px; height: 40px; }
+  .wg-card, .wg-job, .wg-req { padding: 10px 12px; }
+}

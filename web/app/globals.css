@@ -298,7 +298,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --frame: #04101b; } }
 :root[data-theme="dark"] { --frame: #04101b; }
 
-@media (min-width: 600px) {
+@media (min-width: 600px) and (pointer: fine) {
   body { background: var(--frame); }
   .wg-app, .wg-intro {
     max-width: 430px;
@@ -315,9 +315,15 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 }
 
 /* Phone layout for the sign-up and sign-in screens: compact header, nothing covered by the theme toggle. */
-@media (max-width: 599px) {
+@media (max-width: 599px), (pointer: coarse) {
   .wg-band { padding: 64px 20px 56px; }
   .wg-band-logo { width: 168px; }
   .wg-band .wg-theme { top: 16px; right: 16px; min-height: 34px; padding: 4px 12px; font-size: 12px; }
   .wg-sheet { position: relative; z-index: 1; margin-top: -28px; padding: 40px 20px 32px; }
+}
+
+/* Touch screens (phones, including a phone's "desktop site" mode): one phone-width column, no card frame. */
+@media (pointer: coarse) {
+  body { background: var(--bg); }
+  .wg-app, .wg-intro { margin: 0 auto; border-radius: 0; box-shadow: none; min-height: 100vh; }
 }

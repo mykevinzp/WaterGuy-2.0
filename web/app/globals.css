@@ -345,3 +345,21 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 /* Intro: fit short screens and browser toolbars; headline scales with the phone width */
 .wg-intro { min-height: 100dvh; }
 .wg-intro-head { font-size: clamp(40px, 12vw, 56px); }
+
+/* Phone-height screens: tighter spacing so single-task screens fit without scrolling */
+@media (max-height: 860px) {
+  .wg-screen { padding: 10px 16px 16px; }
+  .wg-app label { margin: 8px 0 4px; font-size: 13px; }
+  .wg-app input { min-height: 46px; }
+  .wg-app label.check { margin: 10px 0 0; }
+  .wg-primary, .wg-linkbtn, .wg-btn-outline, .wg-link-btn { min-height: 50px; }
+  .wg-panel { padding: 12px 14px; margin-top: 8px; }
+  .wg-title { font-size: 24px; margin: 8px 0 4px; }
+  .wg-lede { margin: 2px 0 0; }
+  .wg-hint, .wg-foot { margin-top: 6px; }
+  .wg-big { font-size: 44px; }
+  .wg-band { padding: 36px 20px 40px; }
+  .wg-band-logo { width: 150px; }
+  .wg-sheet { padding: 28px 18px 24px; }
+  .wg-metric { padding: 10px 12px; }
+}

@@ -313,3 +313,11 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
   /* Admin is a desktop tool, so it keeps the full-width layout. */
   .wg-app:has(> .wg-screen.wg-wide) { max-width: none; border-radius: 0; box-shadow: none; min-height: 100vh; margin: 0; }
 }
+
+/* Phone layout for the sign-up and sign-in screens: compact header, nothing covered by the theme toggle. */
+@media (max-width: 599px) {
+  .wg-band { padding: 64px 20px 56px; }
+  .wg-band-logo { width: 168px; }
+  .wg-band .wg-theme { top: 16px; right: 16px; min-height: 34px; padding: 4px 12px; font-size: 12px; }
+  .wg-sheet { position: relative; z-index: 1; margin-top: -28px; padding: 40px 20px 32px; }
+}

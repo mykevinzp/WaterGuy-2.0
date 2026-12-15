@@ -292,3 +292,24 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 :root:not([data-theme="light"]) .wg-app.wg-supplier { --wg-blue: #0d9488; --wg-water: #2dd4bf; --wg-ink: #d7f5ef; --wg-foam: #0f2e2b; --wg-line: #23514c; --wg-mut: #9fc7c0; --wg-bg: #0a1f1d; --wg-surface: #112b28; --wg-tint: #123f3a; --b: #5eead4; --b2: #5eead4; --wg-band-top: #12302d; --wg-band-bottom: #0a211f; }
 }
 :root[data-theme="dark"] .wg-app.wg-supplier { --wg-blue: #0d9488; --wg-water: #2dd4bf; --wg-ink: #d7f5ef; --wg-foam: #0f2e2b; --wg-line: #23514c; --wg-mut: #9fc7c0; --wg-bg: #0a1f1d; --wg-surface: #112b28; --wg-tint: #123f3a; --b: #5eead4; --b2: #5eead4; --wg-band-top: #12302d; --wg-band-bottom: #0a211f; }
+
+/* Desktop and laptop: show the app as a phone-sized card on a darker surround. Phones are unchanged. */
+:root { --frame: #d9e7ef; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --frame: #04101b; } }
+:root[data-theme="dark"] { --frame: #04101b; }
+
+@media (min-width: 600px) {
+  body { background: var(--frame); }
+  .wg-app, .wg-intro {
+    max-width: 430px;
+    margin: 28px auto;
+    border-radius: 36px;
+    overflow: hidden;
+    min-height: 844px;
+    box-shadow: 0 24px 64px rgba(12, 43, 78, .18);
+  }
+  .wg-intro { min-height: 844px; }
+  .wg-intro { max-width: 430px; }
+  /* Admin is a desktop tool, so it keeps the full-width layout. */
+  .wg-app:has(> .wg-screen.wg-wide) { max-width: none; border-radius: 0; box-shadow: none; min-height: 100vh; margin: 0; }
+}

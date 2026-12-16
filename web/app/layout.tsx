@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 import ThemeInit from "@/components/ThemeInit";
 
-// System fonts only: no third-party font requests on page load.
+// Archivo (with its width axis) is bundled with the app, so no third-party request on page load.
+// It is used only for the intro headline; the rest of the app uses system fonts.
 export const metadata: Metadata = {
   title: "Water Guy",
   description: "Water delivery ordering and handover",

@@ -187,9 +187,9 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-intro-head .wg-word:nth-child(3) { animation-delay: .16s; }
 .wg-intro-head .wg-word:nth-child(4) { animation-delay: .24s; }
 /* Second intro slide: heavy caps, one word per tilted line, like the "FEEL THE FAIRNESS" lockup. */
-.wg-intro-head.wg-caps { text-transform: uppercase; font-size: clamp(54px, 16vw, 76px); line-height: .9; letter-spacing: -0.02em; }
+.wg-intro-head.wg-caps { font-family: "Archivo Variable", system-ui, sans-serif; font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(38px, 14vw, 56px); line-height: .88; letter-spacing: -0.03em; white-space: nowrap; }
 .wg-intro-head.wg-caps .wg-word { display: block; rotate: -4deg; }
-.wg-intro-head.wg-caps .wg-word:nth-child(2) { rotate: 3deg; }
+.wg-intro-head.wg-caps .wg-word:nth-child(2) { rotate: -4deg; }
 .wg-intro-foot { animation: wg-rise .8s .25s cubic-bezier(.2, .8, .2, 1) both; }
 @media (prefers-reduced-motion: reduce) {
   .wg-intro *, .wg-intro *::before { animation: none !important; transition: none !important; }

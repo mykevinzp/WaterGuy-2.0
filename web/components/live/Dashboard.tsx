@@ -37,7 +37,7 @@ export function Dashboard({ role }: { role: "customer" | "supplier" }) {
 
   return (
     <section className="wg-panel">
-      <h2 className="wg-section">{isSupplier ? "Your sales" : "Your orders"}</h2>
+      <h2 className="wg-section">{isSupplier ? "Your sales" : "Order history"}</h2>
       <div className="wg-metrics">
         <Metric label={isSupplier ? "Bags sold" : "Bags bought"} value={data.total.bags} />
         <Metric label={isSupplier ? "Received" : "Spent"} value={fmtNaira(data.total.amount)} />

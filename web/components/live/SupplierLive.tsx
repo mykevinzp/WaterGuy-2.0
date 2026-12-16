@@ -69,11 +69,10 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
   return (
     <>
       <header className="wg-brand wg-brand-row">
-        <img src="/logo.png" alt="Water Guy" className="wg-logo" />
+        <AppMenu onSignOut={onSignOut} />
         <div className="wg-head-actions">
           <NotificationBell />
           <ThemeToggle />
-          <AppMenu onSignOut={onSignOut} />
         </div>
       </header>
 

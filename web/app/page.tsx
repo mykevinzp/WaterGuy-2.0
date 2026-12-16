@@ -66,10 +66,9 @@ export default function IntroPage() {
             <div className="wg-intro-logo-card">
               <img src="/logo.png" alt="Water Guy" />
             </div>
-            <h1 className="wg-intro-head">
-              <span className="wg-word">Feel</span>{" "}
-              <span className="wg-word">the</span>{" "}
-              <span className="wg-word">ease.</span>
+            <h1 className="wg-intro-head wg-caps">
+              <span className="wg-word">Feel the</span>
+              <span className="wg-word">ease</span>
             </h1>
           </div>
         </section>

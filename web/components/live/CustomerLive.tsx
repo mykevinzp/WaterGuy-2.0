@@ -59,11 +59,10 @@ export default function CustomerLive({ address, onSignOut, hydrationHours }: { a
   return (
     <>
       <header className="wg-brand wg-brand-row">
-        <img src="/logo.png" alt="Water Guy" className="wg-logo" />
+        <AppMenu onSignOut={onSignOut} />
         <div className="wg-head-actions">
           <NotificationBell />
           <ThemeToggle />
-          <AppMenu onSignOut={onSignOut} />
         </div>
       </header>
       <HydrationReminder hydrationHours={hydrationHours} />
@@ -192,10 +191,10 @@ function OrderForm({
   if (step === 1) {
     return (
       <>
-        <h1 className="wg-title">How many bags?</h1>
+        <h1 className="wg-title">Request water</h1>
         <section className="wg-panel">
-          <p className="wg-muted">Delivering to</p>
-          <p className="wg-strong">{address || "Add your address in your profile"}</p>
+          <p className="wg-muted">Home address</p>
+          <p className="wg-strong">{address || "Add your home address in your profile"}</p>
         </section>
         <section className="wg-panel">
           <div className="wg-row">

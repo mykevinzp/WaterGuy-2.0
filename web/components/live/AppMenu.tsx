@@ -43,12 +43,12 @@ export default function AppMenu({ onSignOut }: { onSignOut: () => void }) {
 
       <aside className={`wg-drawer${open ? " wg-drawer-open" : ""}`} aria-hidden={!open} aria-label="Side menu">
         <div className="wg-drawer-head">
+          <strong>{title}</strong>
           {view === "menu" ? (
-            <strong>{title}</strong>
+            <button className="wg-bell-close" aria-label="Close menu" onClick={close}>×</button>
           ) : (
-            <button className="wg-signout" onClick={() => setView("menu")}>← Back</button>
+            <button className="wg-bell-close" aria-label="Back to menu" onClick={() => setView("menu")}>←</button>
           )}
-          <button className="wg-bell-close" aria-label="Close menu" onClick={close}>×</button>
         </div>
 
         <div className="wg-drawer-body">

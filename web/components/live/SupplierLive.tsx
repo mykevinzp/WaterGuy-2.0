@@ -4,6 +4,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { useCallback, useEffect, useState } from "react";
 import { ErrorPanel } from "@/components/Brand";
 import { Countdown, Keypad, useNow } from "@/components/live/common";
+import PushPrompt from "@/components/live/PushPrompt";
 import NotificationBell from "@/components/live/NotificationBell";
 import AppMenu from "@/components/live/AppMenu";
 import { api, type Result, type SupplierBoard, type SupplierJob } from "@/lib/api";
@@ -75,6 +76,7 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
           <ThemeToggle />
         </div>
       </header>
+      <PushPrompt />
 
       <section className="wg-panel wg-today">
         <div>

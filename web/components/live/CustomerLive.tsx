@@ -74,9 +74,20 @@ export default function CustomerLive({ address, onSignOut, hydrationHours }: { a
           address={address}
           busy={busy}
           error={err}
-          onRequest={(bags, landmark, accessNote) =>
-            run(() => api.requestOrder(sb, { bags, landmark, accessNote }))
-          }
+          onRequest={async (bags, landmark, accessNote) => {
+            // Send the customer's location so nearby suppliers get the alert. If sharing is refused, the request still goes through.
+            const pos = await new Promise<GeolocationPosition | null>((resolve) => {
+              if (typeof navigator === "undefined" || !navigator.geolocation) return resolve(null);
+              navigator.geolocation.getCurrentPosition(resolve, () => resolve(null), { maximumAge: 300000, timeout: 10000 });
+            });
+            return run(() => api.requestOrder(sb, {
+              bags,
+              landmark,
+              accessNote,
+              lat: pos?.coords.latitude,
+              lng: pos?.coords.longitude,
+            }));
+          }}
         />
       )}
 

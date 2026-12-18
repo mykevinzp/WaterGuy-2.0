@@ -28,6 +28,8 @@ export const api = {
     }),
   setOnline: (sb: SupabaseClient, online: boolean) =>
     call<null>(sb, "set_online", { p_online: online }),
+  setSupplierLocation: (sb: SupabaseClient, lat: number, lng: number) =>
+    call<null>(sb, "set_supplier_location", { p_lat: lat, p_lng: lng }),
   requestOrder: (sb: SupabaseClient, input: RequestInput) =>
     call<string>(sb, "request_order", {
       p_bags: input.bags,

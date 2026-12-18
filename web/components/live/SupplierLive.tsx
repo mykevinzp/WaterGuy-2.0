@@ -38,6 +38,22 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
     return () => clearInterval(t);
   }, [load]);
 
+  // While online, share this device's location so nearby requests reach this supplier.
+  // Refreshed every 10 minutes; the database treats it as stale after 2 hours.
+  const online = board?.online ?? false;
+  useEffect(() => {
+    if (!online || typeof navigator === "undefined" || !navigator.geolocation) return;
+    const send = () =>
+      navigator.geolocation.getCurrentPosition(
+        (pos) => { api.setSupplierLocation(sb, pos.coords.latitude, pos.coords.longitude); },
+        () => {},
+        { maximumAge: 300000, timeout: 15000 },
+      );
+    send();
+    const t = setInterval(send, 10 * 60 * 1000);
+    return () => clearInterval(t);
+  }, [online, sb]);
+
   // Runs a server action, shows its error if it fails, then reloads the board.
   async function run<T>(action: () => Promise<Result<T>>): Promise<boolean> {
     setBusy(true);

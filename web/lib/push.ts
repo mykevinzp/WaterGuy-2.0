@@ -28,6 +28,8 @@ export async function getPushToken(): Promise<{ ok: true; token: string } | { ok
     return { ok: false, error: "Allow notifications in your browser settings to get alerts." };
   }
   const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  // Register the worker here: the customer page does not register it, so waiting for "ready" would hang.
+  await navigator.serviceWorker.register("/sw.js");
   const registration = await navigator.serviceWorker.ready;
   try {
     const token = await getToken(getMessaging(app), { vapidKey, serviceWorkerRegistration: registration });

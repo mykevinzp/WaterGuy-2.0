@@ -171,7 +171,7 @@ function OnTheWay() {
       <section className="wg-panel">
         <p className="wg-muted">Arrives within</p>
         <p className="wg-big">{fmtClock(DEMO.arriveSec)}</p>
-        <p className="wg-muted">If the supplier doesn't arrive in time, the order is cancelled.</p>
+        <p className="wg-muted">If the supplier doesn&rsquo;t arrive in time, the order is cancelled.</p>
       </section>
 
       <section className="wg-panel">
@@ -252,10 +252,3 @@ function PinTiles({ pin }: { pin: string }) {
 }
 
 
-function Drop() {
-  return (
-    <svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true">
-      <path d="M11 1C11 1 2 12.5 2 17a9 9 0 0 0 18 0C20 12.5 11 1 11 1z" fill="currentColor" />
-    </svg>
-  );
-}

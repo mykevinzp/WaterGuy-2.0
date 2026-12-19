@@ -228,10 +228,3 @@ export default function SupplierDemo({ onSignOut }: { onSignOut?: () => void } =
   );
 }
 
-function Drop() {
-  return (
-    <svg width="22" height="26" viewBox="0 0 24 28" aria-hidden="true">
-      <path d="M12 1 C12 1 2 13 2 19 a10 10 0 0 0 20 0 C22 13 12 1 12 1Z" fill="currentColor" />
-    </svg>
-  );
-}

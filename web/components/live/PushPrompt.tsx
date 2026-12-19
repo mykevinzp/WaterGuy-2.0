@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
-import { getPushToken, pushConfigured } from "@/lib/push";
+import { getPushToken, pushConfigured, refreshPushToken } from "@/lib/push";
 import { useAccount } from "@/lib/useAccount";
 
 const DISMISS_KEY = "wg-push-prompt-dismissed";
@@ -13,6 +13,15 @@ export default function PushPrompt() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [iosNotInstalled, setIosNotInstalled] = useState(false);
+
+  // Every app open: if this browser already allows alerts, keep its token saved, with no prompt.
+  useEffect(() => {
+    let cancelled = false;
+    refreshPushToken().then((token) => {
+      if (token && !cancelled) api.savePushToken(sb, token);
+    });
+    return () => { cancelled = true; };
+  }, [sb]);
 
   useEffect(() => {
     if (!pushConfigured() || !("Notification" in window)) return;

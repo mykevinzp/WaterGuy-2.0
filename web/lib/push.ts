@@ -39,3 +39,17 @@ export async function getPushToken(): Promise<{ ok: true; token: string } | { ok
     return { ok: false, error: "Could not turn on alerts in this browser." };
   }
 }
+
+// Silent refresh on app open. Only runs when the browser already allows notifications; never prompts.
+export async function refreshPushToken(): Promise<string | null> {
+  if (!pushConfigured() || typeof Notification === "undefined" || Notification.permission !== "granted") return null;
+  if (!(await isSupported()) || !("serviceWorker" in navigator)) return null;
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  await navigator.serviceWorker.register("/sw.js");
+  const registration = await navigator.serviceWorker.ready;
+  try {
+    return (await getToken(getMessaging(app), { vapidKey, serviceWorkerRegistration: registration })) || null;
+  } catch {
+    return null;
+  }
+}

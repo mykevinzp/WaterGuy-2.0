@@ -30,6 +30,10 @@ export const api = {
     call<null>(sb, "set_online", { p_online: online }),
   setSupplierLocation: (sb: SupabaseClient, lat: number, lng: number) =>
     call<null>(sb, "set_supplier_location", { p_lat: lat, p_lng: lng }),
+  rateableOrders: (sb: SupabaseClient) => call<RateableOrder[]>(sb, "supplier_rateable_orders"),
+  rateCustomer: (sb: SupabaseClient, orderId: string, stars: number, comment: string) =>
+    call<null>(sb, "rate_customer", { p_order: orderId, p_stars: stars, p_comment: comment }),
+  myRating: (sb: SupabaseClient) => call<CustomerRating>(sb, "my_rating"),
   requestOrder: (sb: SupabaseClient, input: RequestInput) =>
     call<string>(sb, "request_order", {
       p_bags: input.bags,
@@ -89,6 +93,9 @@ export const api = {
   removePushToken: (sb: SupabaseClient, token: string) =>
     call<null>(sb, "remove_push_token", { p_token: token }),
 };
+
+export type RateableOrder = { id: string; bags: number; endedAt: number };
+export type CustomerRating = { count: number; minimum: number; avg: number | null };
 
 export type Pricing = { pricePerBag: number; minBags: number; maxBags: number };
 export type RecoverResult = { ok: boolean; error?: string };

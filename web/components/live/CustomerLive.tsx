@@ -1,6 +1,7 @@
 "use client";
 import { Dashboard } from "@/components/live/Dashboard";
 import PushPrompt from "@/components/live/PushPrompt";
+import CustomerRating from "@/components/live/CustomerRating";
 import NotificationBell from "@/components/live/NotificationBell";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useCallback, useEffect, useState } from "react";
@@ -68,6 +69,7 @@ export default function CustomerLive({ address, onSignOut, hydrationHours }: { a
       </header>
       <HydrationReminder hydrationHours={hydrationHours} />
       <PushPrompt />
+      <CustomerRating />
 
       {!order && (
         <OrderForm

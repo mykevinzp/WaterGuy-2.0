@@ -9,7 +9,6 @@ export default function RateCustomers() {
   const [orders, setOrders] = useState<RateableOrder[]>([]);
   const [openId, setOpenId] = useState<string | null>(null);
   const [stars, setStars] = useState(0);
-  const [comment, setComment] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
@@ -28,7 +27,6 @@ export default function RateCustomers() {
   function open(id: string | null) {
     setOpenId(id);
     setStars(0);
-    setComment("");
     setError(null);
     setDone(null);
   }
@@ -36,7 +34,7 @@ export default function RateCustomers() {
   async function save(orderId: string) {
     setBusy(true);
     setError(null);
-    const r = await api.rateCustomer(sb, orderId, stars, comment.trim());
+    const r = await api.rateCustomer(sb, orderId, stars, "");
     setBusy(false);
     if (r.ok) {
       setDone("Thanks. Your rating is saved.");
@@ -76,13 +74,6 @@ export default function RateCustomers() {
                   </button>
                 ))}
               </div>
-              <textarea
-                value={comment}
-                maxLength={200}
-                placeholder="Optional note (200 characters max)"
-                onChange={(e) => setComment(e.target.value)}
-                style={{ width: "100%", minHeight: 72, marginTop: 8 }}
-              />
               {error && <p className="wg-err">{error}</p>}
               <button className="wg-primary" disabled={busy || stars === 0} onClick={() => save(o.id)}>
                 {busy ? "Sending…" : "Send rating"}

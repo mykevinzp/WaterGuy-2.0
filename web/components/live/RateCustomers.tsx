@@ -25,6 +25,14 @@ export default function RateCustomers() {
     return () => clearInterval(t);
   }, [load]);
 
+  function open(id: string | null) {
+    setOpenId(id);
+    setStars(0);
+    setComment("");
+    setError(null);
+    setDone(null);
+  }
+
   async function save(orderId: string) {
     setBusy(true);
     setError(null);
@@ -32,31 +40,38 @@ export default function RateCustomers() {
     setBusy(false);
     if (r.ok) {
       setDone("Thanks. Your rating is saved.");
-      setOpenId(null);
-      setStars(0);
-      setComment("");
+      open(null);
       load();
     } else {
       setError(r.error);
     }
   }
 
-  if (orders.length === 0) return null;
+  if (orders.length === 0 && !done) return null;
 
   return (
     <section className="wg-panel">
-      <strong>Rate your customers</strong>
-      <p className="wg-muted wg-hint">Rate each delivery within 7 days. Ratings can’t be changed once sent.</p>
+      <h1 className="wg-title">Rate your customers</h1>
+      <p className="wg-lede">Rate each delivery within 7 days. Ratings can’t be changed once sent.</p>
+      {done && <p className="wg-lede">{done}</p>}
+
       {orders.map((o) => (
-        <div key={o.id} className="wg-rate-row">
-          <button className="wg-ghost" onClick={() => { setOpenId(openId === o.id ? null : o.id); setStars(0); setComment(""); setError(null); }}>
+        <div key={o.id}>
+          <button className="wg-ghost" onClick={() => open(openId === o.id ? null : o.id)}>
             {o.bags} bags · delivered {new Date(o.endedAt * 1000).toLocaleDateString()}
           </button>
+
           {openId === o.id && (
-            <div>
-              <div className="wg-push-actions">
+            <>
+              <div className="wg-stars">
                 {[1, 2, 3, 4, 5].map((n) => (
-                  <button key={n} className="wg-ghost" aria-label={`${n} stars`} onClick={() => setStars(n)}>
+                  <button
+                    key={n}
+                    className="wg-star"
+                    disabled={busy}
+                    aria-label={`${n} star${n > 1 ? "s" : ""}`}
+                    onClick={() => setStars(n)}
+                  >
                     {n <= stars ? "★" : "☆"}
                   </button>
                 ))}
@@ -66,16 +81,16 @@ export default function RateCustomers() {
                 maxLength={200}
                 placeholder="Optional note (200 characters max)"
                 onChange={(e) => setComment(e.target.value)}
+                style={{ width: "100%", minHeight: 72, marginTop: 8 }}
               />
-              <button className="wg-btn-outline" disabled={busy || stars === 0} onClick={() => save(o.id)}>
-                {busy ? "Saving…" : "Send rating"}
+              {error && <p className="wg-err">{error}</p>}
+              <button className="wg-primary" disabled={busy || stars === 0} onClick={() => save(o.id)}>
+                {busy ? "Sending…" : "Send rating"}
               </button>
-            </div>
+            </>
           )}
         </div>
       ))}
-      {done && <p className="wg-muted">{done}</p>}
-      {error && <p className="wg-err">{error}</p>}
     </section>
   );
 }

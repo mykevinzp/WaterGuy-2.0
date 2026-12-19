@@ -275,8 +275,8 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 :root[data-theme="dark"] .wg-logo, :root[data-theme="dark"] .wg-band-logo { background: #ffffff; border-radius: 16px; padding: 6px 10px; box-sizing: content-box; }
 
 /* Theme toggle and header actions */
-.wg-theme { width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; border-radius: 99px; border: 1px solid var(--wg-line, #cfe0ea); background: var(--wg-surface); color: var(--wg-ink, #0c2b4e); }
-.wg-intro .wg-theme { background: transparent; color: #ffffff; border-color: rgba(255, 255, 255, .6); }
+.wg-theme { width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; border: 0; background: none; color: var(--wg-ink, #0c2b4e); }
+.wg-intro .wg-theme { color: #ffffff; }
 .wg-band .wg-theme { position: absolute; top: 14px; right: 14px; }
 .wg-head-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .wg-intro-top { gap: 8px; }
@@ -456,7 +456,8 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-drawer-list a, .wg-drawer-list button { display: block; width: 100%; text-align: left; padding: 16px 0; background: none; border: 0; border-bottom: 1px solid var(--wg-line); color: var(--wg-ink); font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer; }
 .wg-drawer-foot { padding: 16px 20px; border-top: 1px solid var(--wg-line); }
 .wg-drawer-foot .wg-ghost { margin-top: 0; }
-.wg-bell-btn { position: relative; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--wg-line); background: var(--wg-surface); color: var(--wg-blue); cursor: pointer; }
+.wg-bell-btn { position: relative; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border: 0; background: none; color: var(--wg-blue); cursor: pointer; }
+.wg-bell-btn svg, .wg-theme svg { width: 24px; height: 24px; stroke-width: 3; }
 .wg-bell-dot { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--wg-blue); color: #fff; font-size: 11px; line-height: 18px; font-weight: 700; text-align: center; }
 .wg-badge { display: inline-block; margin-left: 6px; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--wg-blue); color: #fff; font-size: 12px; line-height: 20px; text-align: center; }
 /* Pinned inside the phone width, so it never runs off the left or right edge. */

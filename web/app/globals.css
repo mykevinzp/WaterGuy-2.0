@@ -472,6 +472,6 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-bell-head .wg-bell-close { justify-self: end; }
 .wg-bell-clear { justify-self: start; background: none; border: 0; padding: 6px 0; color: var(--wg-blue); font-weight: 700; cursor: pointer; }
 .wg-bell-clear:disabled { color: var(--wg-mut); cursor: default; opacity: .5; }
-.wg-bell-close { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--wg-line); background: var(--wg-surface); color: var(--wg-blue); font-size: 22px; line-height: 1; cursor: pointer; }
+.wg-bell-close { width: 36px; height: 36px; border: 0; background: none; color: var(--wg-blue); font-size: 30px; font-weight: 800; line-height: 1; cursor: pointer; }
 .wg-bell-item { padding: 10px 0; border-bottom: 1px solid var(--wg-line); }
 .wg-bell-item:last-child { border-bottom: 0; }

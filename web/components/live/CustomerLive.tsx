@@ -217,6 +217,15 @@ function OrderForm({
             <span className="wg-muted">{fmtNaira(pricing.pricePerBag)} a bag</span>
           </div>
           <BagStepper value={bags} onChange={setBags} min={pricing.minBags} max={pricing.maxBags} />
+          <div className="wg-chips">
+            {[5, 10, 20]
+              .filter((n) => n >= pricing.minBags && n <= pricing.maxBags)
+              .map((n) => (
+                <button key={n} type="button" className="wg-chip" aria-pressed={bags === n} onClick={() => setBags(n)}>
+                  {n} bags
+                </button>
+              ))}
+          </div>
           <p className="wg-muted">Minimum {pricing.minBags} bags. Total {fmtNaira(bags * pricing.pricePerBag)}, paid in cash at handover.</p>
         </section>
         <button className="wg-primary" onClick={() => setStep(2)}>Next</button>

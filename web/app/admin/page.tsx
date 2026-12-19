@@ -7,6 +7,7 @@ import { ErrorPanel } from "@/components/Brand";
 import CancellationLog from "@/components/live/CancellationLog";
 import { api, type AdminOrder, type AdminSummary } from "@/lib/api";
 import { useAccount } from "@/lib/useAccount";
+import Image from "next/image";
 
 const LIVE = ["REQUESTED", "ACCEPTED", "EN_ROUTE", "ARRIVED"];
 const FLAG_LABEL: Record<string, string> = {
@@ -27,7 +28,7 @@ function Frame({ children, onSignOut }: { children: ReactNode; onSignOut?: () =>
     <div className="wg-app">
       <div className="wg-screen wg-wide">
         <header className="wg-brand">
-          <img src="/logo.png" alt="Water Guy" className="wg-logo" />
+          <Image src="/logo.png" width={768} height={512} alt="Water Guy" className="wg-logo" />
           <div className="wg-head-actions">
             <ThemeToggle />
             {onSignOut && <button className="wg-signout" onClick={onSignOut}>Sign out</button>}

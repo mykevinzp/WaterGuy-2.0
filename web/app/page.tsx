@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAccount, homeFor } from "@/lib/useAccount";
+import Image from "next/image";
 
 const SLIDE_MS = 4200; // how long each intro screen stays up before moving on
 const EXIT_MS = 800; // matches the slide-out animation in globals.css
@@ -58,13 +59,13 @@ export default function IntroPage() {
       {/* key replays the entrance animation each time the slide changes. */}
       {!last ? (
         <section key="icon" className="wg-intro-slide" aria-label="Water Guy">
-          <img src="/intro-icon.png" alt="Water Guy app icon" className="wg-appicon" />
+          <Image src="/intro-icon.png" width={512} height={512} alt="Water Guy app icon" className="wg-appicon" />
         </section>
       ) : (
         <section key="words" className="wg-intro-slide" aria-label="Water Guy. Feel the ease.">
           <div className="wg-words-stack">
             <div className="wg-intro-logo-card">
-              <img src="/logo.png" alt="Water Guy" />
+              <Image src="/logo.png" width={768} height={512} alt="Water Guy" />
             </div>
             <h1 className="wg-intro-head wg-caps">
               <span className="wg-word">Feel the</span>

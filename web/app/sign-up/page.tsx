@@ -2,6 +2,7 @@ import Link from "next/link";
 import { WaterLevel } from "@/components/Brand";
 import ThemeToggle from "@/components/ThemeToggle";
 import InstallApp from "@/components/InstallApp";
+import Image from "next/image";
 
 // Entry point. Each role has its own sign-up path, so there is no toggle on one form.
 export default function SignUpChooser() {
@@ -9,7 +10,7 @@ export default function SignUpChooser() {
     <div className="wg-app">
       <div className="wg-welcome">
         <div className="wg-band">
-          <img src="/logo.png" alt="Water Guy" className="wg-band-logo" />
+          <Image src="/logo.png" width={768} height={512} alt="Water Guy" className="wg-band-logo" />
           <ThemeToggle />
         </div>
 

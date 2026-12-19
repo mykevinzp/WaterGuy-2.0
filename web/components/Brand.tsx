@@ -3,6 +3,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import InstallApp from "@/components/InstallApp";
 import Link from "next/link";
 import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
+import Image from "next/image";
 
 export function Drop() {
   return (
@@ -53,7 +54,7 @@ export function Shell({ children, showFaq = true, accent }: { children: ReactNod
     <div className={accent === "supplier" ? "wg-app wg-supplier" : "wg-app"}>
       <div className="wg-welcome">
         <div className="wg-band">
-          <img src="/logo.png" alt="Water Guy" className="wg-band-logo" />
+          <Image src="/logo.png" width={768} height={512} alt="Water Guy" className="wg-band-logo" />
           <ThemeToggle />
         </div>
         <div className="wg-sheet">

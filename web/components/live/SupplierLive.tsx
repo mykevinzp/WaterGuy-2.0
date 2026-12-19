@@ -23,6 +23,7 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
   const [actionError, setActionError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // Reloads the board on demand (after actions and on retry).
   const load = useCallback(async () => {
     const r = await api.supplierBoard(sb);
     if (r.ok) {
@@ -33,11 +34,26 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
     }
   }, [sb]);
 
+  // Polls the board every 5 seconds. The loop stops when the screen unmounts.
   useEffect(() => {
+    let active = true;
+    const load = async () => {
+      const r = await api.supplierBoard(sb);
+      if (!active) return;
+      if (r.ok) {
+        setBoard(r.data);
+        setLoadError(null);
+      } else {
+        setLoadError(r.error);
+      }
+    };
     load();
     const t = setInterval(load, 5000);
-    return () => clearInterval(t);
-  }, [load]);
+    return () => {
+      active = false;
+      clearInterval(t);
+    };
+  }, [sb]);
 
   // While online, share this device's location so nearby requests reach this supplier.
   // Refreshed every 10 minutes; the database treats it as stale after 2 hours.

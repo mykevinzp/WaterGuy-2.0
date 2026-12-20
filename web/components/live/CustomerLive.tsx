@@ -34,10 +34,24 @@ export default function CustomerLive({ address, onSignOut, hydrationHours }: { a
   }, [sb]);
 
   useEffect(() => {
-    load();
-    const t = setInterval(load, 5000);
-    return () => clearInterval(t);
-  }, [load]);
+    let active = true;
+    const poll = async () => {
+      const r = await api.customerStatus(sb);
+      if (!active) return;
+      if (r.ok) {
+        setStatus(r.data);
+        setLoadError(null);
+      } else {
+        setLoadError(r.error);
+      }
+    };
+    poll();
+    const t = setInterval(poll, 5000);
+    return () => {
+      active = false;
+      clearInterval(t);
+    };
+  }, [sb]);
 
   // Runs a server action, shows its error if it fails, then reloads the order.
   async function run<T>(action: () => Promise<Result<T>>): Promise<boolean> {

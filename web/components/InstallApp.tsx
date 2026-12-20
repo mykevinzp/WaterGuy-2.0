@@ -15,8 +15,11 @@ export default function InstallApp() {
 
     const standalone = window.matchMedia("(display-mode: standalone)").matches
       || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    // Reads the device once on mount; these values never change while the page is open.
+    /* eslint-disable react-hooks/set-state-in-effect */
     setInstalled(standalone);
     setIsIOS(/iPhone|iPad|iPod/.test(navigator.userAgent));
+    /* eslint-enable react-hooks/set-state-in-effect */
 
     const onPrompt = (e: Event) => {
       e.preventDefault();

@@ -95,10 +95,24 @@ export default function AdminPage() {
 
   useEffect(() => {
     if (state.status !== "ready" || state.profile.role !== "admin") return;
-    load();
-    const t = setInterval(load, 5000);
-    return () => clearInterval(t);
-  }, [state, load]);
+    let active = true;
+    const poll = async () => {
+      const r = await api.adminSummary(sb);
+      if (!active) return;
+      if (r.ok) {
+        setData(r.data);
+        setError(null);
+      } else {
+        setError(r.error);
+      }
+    };
+    poll();
+    const t = setInterval(poll, 5000);
+    return () => {
+      active = false;
+      clearInterval(t);
+    };
+  }, [state, sb]);
 
   async function act(order: AdminOrder, kind: "unlock" | "complete" | "cancel") {
     const prompts = {

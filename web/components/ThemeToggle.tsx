@@ -15,7 +15,9 @@ function currentTheme(): Theme {
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
 
+  // Reads the saved or phone theme once on mount, before the first paint of the toggle.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTheme(currentTheme());
   }, []);
 

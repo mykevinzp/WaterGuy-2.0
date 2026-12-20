@@ -24,10 +24,24 @@ export default function CancellationLog() {
   }, [sb, openOnly]);
 
   useEffect(() => {
-    load();
-    const t = setInterval(load, 10000);
-    return () => clearInterval(t);
-  }, [load]);
+    let active = true;
+    const poll = async () => {
+      const r = await api.adminCancellations(sb, openOnly);
+      if (!active) return;
+      if (r.ok) {
+        setRows(r.data);
+        setError(null);
+      } else {
+        setError(r.error);
+      }
+    };
+    poll();
+    const t = setInterval(poll, 10000);
+    return () => {
+      active = false;
+      clearInterval(t);
+    };
+  }, [sb, openOnly]);
 
   async function setDone(row: CancellationRow, done: boolean) {
     const r = await api.adminMarkFollowup(sb, row.id, done);

@@ -35,8 +35,11 @@ export default function PushPrompt() {
     const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
     const installed = window.matchMedia("(display-mode: standalone)").matches
       || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    // Decides once on mount whether to show the prompt; it does not depend on later renders.
+    /* eslint-disable react-hooks/set-state-in-effect */
     setIosNotInstalled(isIOS && !installed);
     setShow(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
   function notNow() {

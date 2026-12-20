@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, type NotificationItem } from "@/lib/api";
 import { useAccount } from "@/lib/useAccount";
 
@@ -12,27 +12,30 @@ export default function NotificationBell() {
   const [items, setItems] = useState<NotificationItem[]>([]);
   const seen = useRef<Set<number> | null>(null);
 
-  const load = useCallback(async () => {
-    const r = await api.notifications(sb);
-    if (!r.ok) return;
-    setUnread(r.data.unread);
-    setItems(r.data.items);
-    // First load only records what exists; later loads announce anything new.
-    const ids = new Set(r.data.items.map((n) => n.id));
-    if (seen.current) {
-      const fresh = r.data.items.filter((n) => !seen.current!.has(n.id) && !n.read);
-      if ("Notification" in window && Notification.permission === "granted") {
-        fresh.forEach((n) => new Notification(n.title, { body: n.body }));
-      }
-    }
-    seen.current = ids;
-  }, [sb]);
-
   useEffect(() => {
+    let active = true;
+    const load = async () => {
+      const r = await api.notifications(sb);
+      if (!active || !r.ok) return;
+      setUnread(r.data.unread);
+      setItems(r.data.items);
+      // First load only records what exists; later loads announce anything new.
+      const ids = new Set(r.data.items.map((n) => n.id));
+      if (seen.current) {
+        const fresh = r.data.items.filter((n) => !seen.current!.has(n.id) && !n.read);
+        if ("Notification" in window && Notification.permission === "granted") {
+          fresh.forEach((n) => new Notification(n.title, { body: n.body }));
+        }
+      }
+      seen.current = ids;
+    };
     load();
     const t = setInterval(load, 10000);
-    return () => clearInterval(t);
-  }, [load]);
+    return () => {
+      active = false;
+      clearInterval(t);
+    };
+  }, [sb]);
 
   // Removes alerts already read on the server; unread ones stay.
   async function clearRead() {

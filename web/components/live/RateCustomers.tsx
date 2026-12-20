@@ -19,10 +19,18 @@ export default function RateCustomers() {
   }, [sb]);
 
   useEffect(() => {
-    load();
-    const t = setInterval(load, 30000);
-    return () => clearInterval(t);
-  }, [load]);
+    let active = true;
+    const poll = async () => {
+      const r = await api.rateableOrders(sb);
+      if (active && r.ok) setOrders(r.data);
+    };
+    poll();
+    const t = setInterval(poll, 30000);
+    return () => {
+      active = false;
+      clearInterval(t);
+    };
+  }, [sb]);
 
   function open(id: string | null) {
     setOpenId(id);

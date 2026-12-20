@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { api, type Dashboard as DashboardData } from "@/lib/api";
 import { fmtNaira } from "@/lib/mock";
 import { useAccount } from "@/lib/useAccount";
@@ -10,21 +10,25 @@ export function Dashboard({ role }: { role: "customer" | "supplier" }) {
   const [data, setData] = useState<DashboardData | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    const r = await api.dashboard(sb);
-    if (r.ok) {
-      setData(r.data);
-      setError(null);
-    } else {
-      setError(r.error);
-    }
-  }, [sb]);
-
   useEffect(() => {
+    let active = true;
+    const load = async () => {
+      const r = await api.dashboard(sb);
+      if (!active) return;
+      if (r.ok) {
+        setData(r.data);
+        setError(null);
+      } else {
+        setError(r.error);
+      }
+    };
     load();
     const t = setInterval(load, 30000);
-    return () => clearInterval(t);
-  }, [load]);
+    return () => {
+      active = false;
+      clearInterval(t);
+    };
+  }, [sb]);
 
   if (error && !data) return <p className="wg-err">Dashboard unavailable: {error}</p>;
   if (!data) return null;

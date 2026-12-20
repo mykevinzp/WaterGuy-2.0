@@ -208,6 +208,16 @@ function JobCard({
       </div>
       <p className="wg-strong">{job.address}</p>
       <p className="wg-muted">Landmark: {job.landmark}</p>
+      {job.lat != null && job.lng != null && (
+        <a
+          className="wg-link-btn wg-link-btn-alt wg-linkbtn"
+          href={`https://www.google.com/maps/search/?api=1&query=${job.lat},${job.lng}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open in Maps
+        </a>
+      )}
       {job.accessNote && <p className="wg-muted">Access: {job.accessNote}</p>}
       <div className="wg-row" style={{ marginTop: 10 }}>
         <span className="wg-muted">{job.bags} bags · collect in cash</span>

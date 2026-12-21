@@ -6,7 +6,32 @@ import Terms from "@/components/Terms";
 
 type View = "menu" | "account" | "terms";
 
-// Side menu (hamburger). Holds account settings, FAQ, terms and privacy, support and sign out.
+const ICON = {
+  history: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  user: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></>,
+  help: <><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7" /><path d="M12 17h.01" /></>,
+  doc: <><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v4h4" /></>,
+  mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></>,
+  logout: <><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="M16 17l5-5-5-5" /><path d="M21 12H9" /></>,
+};
+
+function Icon({ name }: { name: keyof typeof ICON }) {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {ICON[name]}
+    </svg>
+  );
+}
+
+function Chevron() {
+  return (
+    <svg className="wg-menu-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+// Side menu (hamburger). Account settings, history, FAQ, terms, support and sign out.
 export default function AppMenu({ onSignOut, role }: { onSignOut: () => void; role: "customer" | "supplier" }) {
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<View>("menu");
@@ -53,21 +78,38 @@ export default function AppMenu({ onSignOut, role }: { onSignOut: () => void; ro
         <div className="wg-drawer-body">
           {view === "menu" && (
             <>
-            <nav className="wg-drawer-list">
-              <Link href="/history" onClick={close}>{role === "supplier" ? "Sales history" : "Order history"}</Link>
-              <button onClick={() => setView("account")}>Account settings</button>
-              <Link href="/faq" onClick={close}>FAQ</Link>
-              <button onClick={() => setView("terms")}>Terms and privacy</button>
-              <a href="mailto:support@waterguy.example">Support</a>
-            </nav>
+              <div className="wg-menu-head">
+                <span className="wg-menu-avatar"><img src="/intro-icon.png" alt="" width={56} height={56} /></span>
+                <div>
+                  <p className="wg-menu-name">Water Guy</p>
+                  <p className="wg-muted">{role === "supplier" ? "Supplier account" : "Customer account"}</p>
+                </div>
+              </div>
+              <nav className="wg-menu-list">
+                <Link href="/history" className="wg-menu-row" onClick={close}>
+                  <Icon name="history" />{role === "supplier" ? "Sales history" : "Order history"}<Chevron />
+                </Link>
+                <button className="wg-menu-row" onClick={() => setView("account")}>
+                  <Icon name="user" />Account settings<Chevron />
+                </button>
+                <Link href="/faq" className="wg-menu-row" onClick={close}>
+                  <Icon name="help" />FAQ<Chevron />
+                </Link>
+                <button className="wg-menu-row" onClick={() => setView("terms")}>
+                  <Icon name="doc" />Terms and privacy<Chevron />
+                </button>
+                <a className="wg-menu-row" href="mailto:support@waterguy.example">
+                  <Icon name="mail" />Support<Chevron />
+                </a>
+                <button className="wg-menu-row wg-menu-danger" onClick={onSignOut}>
+                  <Icon name="logout" />Sign out
+                </button>
+              </nav>
+              <p className="wg-menu-version">V 1.0.0</p>
             </>
           )}
           {view === "account" && <AccountPanel />}
           {view === "terms" && <Terms />}
-        </div>
-
-        <div className="wg-drawer-foot">
-          <button className="wg-ghost" onClick={onSignOut}>Sign out</button>
         </div>
       </aside>
     </>

@@ -46,13 +46,13 @@ export default function AccountPanel() {
         <label htmlFor="new-passphrase">Recovery passphrase (4+ words, 20+ characters)</label>
         <input id="new-passphrase" type="password" autoComplete="off" value={passphrase}
                onChange={(e) => setPassphrase(e.target.value)} />
-        <button className="wg-signout" onClick={savePassphrase} disabled={!passphrase}>Save recovery passphrase</button>
+        <button className="wg-primary" style={{ marginTop: 12 }} onClick={savePassphrase} disabled={!passphrase}>Save recovery passphrase</button>
         {passphraseSaved && <p className="wg-muted">{passphraseSaved}</p>}
       </div>
 
       <div style={{ marginTop: 16 }}>
         {!confirming ? (
-          <button className="wg-signout" onClick={() => setConfirming(true)}>Delete my account</button>
+          <button className="wg-menu-row wg-menu-danger" onClick={() => setConfirming(true)}>Delete my account</button>
         ) : (
           <>
             <p className="wg-muted">
@@ -64,7 +64,7 @@ export default function AccountPanel() {
               <button className="wg-danger" disabled={busy || typed !== "DELETE"} onClick={deleteAccount}>
                 {busy ? "Deleting…" : "Delete account"}
               </button>
-              <button className="wg-signout" onClick={() => { setConfirming(false); setTyped(""); }}>Keep account</button>
+              <button className="wg-ghost" onClick={() => { setConfirming(false); setTyped(""); }}>Keep account</button>
             </div>
           </>
         )}

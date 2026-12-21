@@ -499,3 +499,17 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-alert-time { margin: 4px 0 0; color: var(--wg-mut); font-size: 12px; }
 .wg-alert-new .wg-alert-text { font-weight: 700; }
 .wg-alert-new { border-left: 3px solid var(--wg-blue); padding-left: 12px; }
+
+/* Side menu, styled as icon rows with chevrons */
+.wg-menu-head { display: flex; align-items: center; gap: 14px; padding: 8px 0 16px; }
+.wg-menu-avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--wg-foam); display: grid; place-items: center; overflow: hidden; flex: 0 0 56px; }
+.wg-menu-avatar img { width: 56px; height: 56px; object-fit: cover; }
+.wg-menu-name { margin: 0; font-size: 18px; font-weight: 800; color: var(--wg-ink); }
+.wg-menu-list { display: flex; flex-direction: column; border-top: 1px solid var(--wg-line); }
+.wg-menu-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 0 2px; background: none; border: 0; border-bottom: 1px solid var(--wg-line); color: var(--wg-ink); font-size: 16px; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; }
+.wg-menu-row > svg:first-child { color: var(--wg-blue); flex: 0 0 20px; }
+.wg-menu-chev { margin-left: auto; color: var(--wg-mut); }
+.wg-menu-danger { color: var(--bad); }
+.wg-menu-danger > svg:first-child { color: var(--bad); }
+.wg-menu-version { margin: 24px 0 0; text-align: center; font-size: 12px; color: var(--wg-mut); }
+.wg-drawer-body .wg-menu-list { margin-top: 0; }

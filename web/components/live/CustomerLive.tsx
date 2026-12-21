@@ -107,6 +107,8 @@ export default function CustomerLive({ address, onSignOut, hydrationHours }: { a
         />
       )}
 
+      {order && ["ACCEPTED", "EN_ROUTE", "ARRIVED"].includes(order.status) && <ProgressSteps status={order.status} />}
+
       {order?.status === "REQUESTED" && (
         <section className="wg-panel">
           <div className="wg-hero">
@@ -242,7 +244,9 @@ function OrderForm({
           </div>
           <p className="wg-muted">Minimum {pricing.minBags} bags. Total {fmtNaira(bags * pricing.pricePerBag)}, paid in cash at handover.</p>
         </section>
-        <button className="wg-primary" onClick={() => setStep(2)}>Next</button>
+        <button className="wg-primary" onClick={() => setStep(2)}>
+          Next · {bags} bags · {fmtNaira(bags * pricing.pricePerBag)}
+        </button>
       </>
     );
   }
@@ -283,6 +287,21 @@ function SupplierCard({ supplier }: { supplier: NonNullable<CustomerOrder["suppl
         </div>
       )}
     </section>
+  );
+}
+
+// Four steps from accepted to delivered; the current step is highlighted.
+function ProgressSteps({ status }: { status: string }) {
+  const labels = ["Accepted", "On the way", "Arrived", "Delivered"];
+  const current = status === "EN_ROUTE" ? 1 : status === "ARRIVED" ? 2 : 0;
+  return (
+    <ol className="wg-steps" aria-label="Delivery progress">
+      {labels.map((label, i) => (
+        <li key={label} className={i < current ? "done" : i === current ? "now" : undefined} aria-current={i === current ? "step" : undefined}>
+          {label}
+        </li>
+      ))}
+    </ol>
   );
 }
 

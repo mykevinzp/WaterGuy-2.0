@@ -36,12 +36,16 @@ export function Dashboard({ role }: { role: "customer" | "supplier" }) {
   const isSupplier = role === "supplier";
   const week = data.days.reduce((a, d) => ({ bags: a.bags + d.bags, amount: a.amount + d.amount }), { bags: 0, amount: 0 });
   const maxBags = Math.max(1, ...data.days.map((d) => d.bags));
+  const today = data.days[data.days.length - 1]; // the 7-day series ends today
   const weekday = (day: string) =>
     new Date(`${day}T12:00:00`).toLocaleDateString("en-NG", { weekday: "short" });
 
   return (
     <section className="wg-panel">
       <h2 className="wg-section">{isSupplier ? "Your sales" : "Order history"}</h2>
+      {isSupplier && today && (
+        <p className="wg-today">Today: {today.bags} bags · {fmtNaira(today.amount)}</p>
+      )}
       <div className="wg-metrics">
         <Metric label={isSupplier ? "Bags sold" : "Bags bought"} value={data.total.bags} />
         <Metric label={isSupplier ? "Received" : "Spent"} value={fmtNaira(data.total.amount)} />

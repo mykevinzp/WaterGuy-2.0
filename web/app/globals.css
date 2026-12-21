@@ -221,6 +221,11 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-metric { background: var(--wg-surface); border: 1px solid var(--wg-line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 4px; }
 .wg-metric b { font-size: 22px; color: var(--wg-ink); }
 .wg-section { margin: 22px 0 6px; font-size: 18px; color: var(--wg-ink); }
+.wg-today { margin: 4px 0 0; font-weight: 700; color: var(--wg-blue); }
+.wg-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; list-style: none; padding: 0; margin: 12px 0 0; }
+.wg-steps li { font-size: 12px; font-weight: 700; color: var(--wg-mut); border-top: 4px solid var(--wg-line); padding-top: 6px; }
+.wg-steps li.done { border-color: var(--wg-water); }
+.wg-steps li.now { border-color: var(--wg-blue); color: var(--wg-ink); }
 .wg-status-pill { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; background: var(--wg-tint); color: var(--wg-blue); }
 .wg-status-pill.done { background: #dcf5e6; color: #166534; }
 .wg-status-pill.bad { background: #fde7e7; color: #991b1b; }

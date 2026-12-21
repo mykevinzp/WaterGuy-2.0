@@ -89,18 +89,15 @@ export default function CustomerLive({ address, onSignOut, hydrationHours }: { a
           address={address}
           busy={busy}
           error={err}
-          onRequest={async (bags, landmark, accessNote) => {
-            // Send the customer's location so nearby suppliers get the alert. If sharing is refused, the request still goes through.
-            const pos = await new Promise<GeolocationPosition | null>((resolve) => {
-              if (typeof navigator === "undefined" || !navigator.geolocation) return resolve(null);
-              navigator.geolocation.getCurrentPosition(resolve, () => resolve(null), { maximumAge: 300000, timeout: 10000 });
-            });
+          onRequest={async (bags, landmark, accessNote, pin) => {
+            // Use the pin the customer set; otherwise capture one now. If sharing is refused, the request still goes through.
+            const spot = pin ?? (await currentPosition());
             return run(() => api.requestOrder(sb, {
               bags,
               landmark,
               accessNote,
-              lat: pos?.coords.latitude,
-              lng: pos?.coords.longitude,
+              lat: spot?.lat,
+              lng: spot?.lng,
             }));
           }}
         />
@@ -134,6 +131,7 @@ export default function CustomerLive({ address, onSignOut, hydrationHours }: { a
             </div>
           </section>
           {order.supplier && <SupplierCard supplier={order.supplier} />}
+          {order.lat != null && order.lng != null && <ShareLocation lat={order.lat} lng={order.lng} />}
           <PinPanel order={order} />
           {err}
           <CancelOrder order={order} busy={busy} onCancel={(reason) => run(() => api.cancelOrder(sb, order.id, reason))} />
@@ -199,13 +197,16 @@ function OrderForm({
   address?: string;
   busy: boolean;
   error: React.ReactNode;
-  onRequest: (bags: number, landmark: string, accessNote: string) => Promise<boolean>;
+  onRequest: (bags: number, landmark: string, accessNote: string, pin: Spot | null) => Promise<boolean>;
 }) {
   const pricing = usePricing();
   const [bags, setBags] = useState(10);
   const [landmark, setLandmark] = useState("");
   const [accessNote, setAccessNote] = useState("");
   const [localError, setLocalError] = useState<string | null>(null);
+  const [pin, setPin] = useState<Spot | null>(null);
+  const [pinBusy, setPinBusy] = useState(false);
+  const [pinNote, setPinNote] = useState<string | null>(null);
   // Two short steps: how many bags, then where to bring them.
   const [step, setStep] = useState<1 | 2>(1);
 
@@ -214,7 +215,16 @@ function OrderForm({
   async function submit() {
     if (!landmark.trim()) return setLocalError("Add a landmark so the supplier can find your gate.");
     setLocalError(null);
-    await onRequest(bags, landmark.trim(), accessNote.trim());
+    await onRequest(bags, landmark.trim(), accessNote.trim(), pin);
+  }
+
+  async function usePin() {
+    setPinBusy(true);
+    setPinNote(null);
+    const spot = await currentPosition();
+    setPinBusy(false);
+    if (spot) setPin(spot);
+    else setPinNote("Location not shared. Allow location in your browser, or the request goes through without a pin.");
   }
 
   if (step === 1) {
@@ -254,6 +264,16 @@ function OrderForm({
       <h1 className="wg-title">Where do we bring it?</h1>
       <section className="wg-panel">
         <p className="wg-muted">{bags} bags · {fmtNaira(bags * pricing.pricePerBag)} cash at handover</p>
+        <div className="wg-row" style={{ marginTop: 12 }}>
+          <div>
+            <p className="wg-strong">Drop pin at your door</p>
+            <p className="wg-muted">{pin ? "Location saved" : "No pin yet"}</p>
+          </div>
+          <button type="button" className="wg-chip" disabled={pinBusy} onClick={usePin}>
+            {pinBusy ? "Finding…" : pin ? "Update" : "Use my location"}
+          </button>
+        </div>
+        {pinNote && <p className="wg-muted">{pinNote}</p>}
         <label htmlFor="landmark">Nearest landmark</label>
         <input id="landmark" value={landmark} onChange={(e) => setLandmark(e.target.value)} placeholder="e.g. opposite the blue gate" />
         <label htmlFor="access">Access note (optional)</label>
@@ -266,6 +286,43 @@ function OrderForm({
       </button>
       <button type="button" className="wg-ghost" onClick={() => { setStep(1); setLocalError(null); }}>Back</button>
     </>
+  );
+}
+
+type Spot = { lat: number; lng: number };
+
+// Current position, or null when location is unavailable or refused.
+function currentPosition(): Promise<Spot | null> {
+  return new Promise((resolve) => {
+    if (typeof navigator === "undefined" || !navigator.geolocation) return resolve(null);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+      () => resolve(null),
+      { maximumAge: 300000, timeout: 10000 },
+    );
+  });
+}
+
+// Lets the customer send their saved pin to the supplier (system share sheet, or WhatsApp).
+function ShareLocation({ lat, lng }: { lat: number; lng: number }) {
+  const url = `https://www.google.com/maps?q=${lat},${lng}`;
+  async function share() {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "My delivery spot", text: "Water Guy delivery spot", url });
+      } catch {
+        // Cancelled by the person; nothing to do.
+      }
+      return;
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(`My Water Guy delivery spot: ${url}`)}`, "_blank", "noopener");
+  }
+  return (
+    <section className="wg-panel">
+      <p className="wg-strong">Share my location</p>
+      <p className="wg-muted">Send your pin if the supplier cannot find your gate.</p>
+      <button type="button" className="wg-ghost" onClick={share}>Share my pin</button>
+    </section>
   );
 }
 

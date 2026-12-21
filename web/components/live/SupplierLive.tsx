@@ -176,6 +176,20 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
           </button>
         </section>
       ))}
+
+      {board.online && board.taken.map((r) => (
+        <section className="wg-panel wg-taken" key={`taken-${r.id}`} aria-label="Taken by another supplier">
+          <div className="wg-row">
+            <p className="wg-strong">{r.street}</p>
+            {r.distanceKm != null && <span className="wg-muted">{r.distanceKm} km away</span>}
+          </div>
+          <div className="wg-row" style={{ marginTop: 12 }}>
+            <span className="wg-h2">{r.bags} bags</span>
+            <span className="wg-strong">{fmtNaira(r.price)}</span>
+          </div>
+          <p className="wg-muted">Taken by another supplier</p>
+        </section>
+      ))}
     </>
   );
 }

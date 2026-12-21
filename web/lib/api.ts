@@ -188,6 +188,8 @@ export type LogEntry = { at: number; actor: string; event: string };
 
 export type CustomerOrder = {
   id: string;
+  lat?: number | null;
+  lng?: number | null;
   bags: number;
   price: number;
   status: string;
@@ -253,6 +255,14 @@ export type SupplierBoard = {
     street: string;
     landmark: string;
     acceptDeadline: number;
+    distanceKm: number | null;
+  }[];
+  taken: {
+    id: string;
+    bags: number;
+    price: number;
+    street: string;
+    takenAt: number;
     distanceKm: number | null;
   }[];
   jobs: SupplierJob[];

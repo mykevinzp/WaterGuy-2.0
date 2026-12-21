@@ -163,7 +163,9 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
         <section className="wg-panel" key={r.id}>
           <div className="wg-row">
             <p className="wg-strong">{r.street}</p>
-            {r.distanceKm != null && <span className="wg-muted">{r.distanceKm} km away</span>}
+            {r.distanceKm != null
+              ? <span className="wg-muted">{r.distanceKm} km away</span>
+              : <span className="wg-muted">Turn on location to see distance</span>}
           </div>
           <p className="wg-muted">{r.landmark}</p>
           <div className="wg-row" style={{ marginTop: 12 }}>

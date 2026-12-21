@@ -334,7 +334,7 @@ function PinEntry({ job, busy, onVerify }: { job: SupplierJob; busy: boolean; on
         ))}
       </div>
       {error && <p className="wg-err">{error}</p>}
-      <p className="wg-muted">{job.triesLeft} {job.triesLeft === 1 ? "try" : "tries"} left.</p>
+      <p className="wg-strong" aria-live="polite">{job.triesLeft} {job.triesLeft === 1 ? "attempt" : "attempts"} left</p>
       <Keypad onDigit={digit} onDelete={() => setPin(pin.slice(0, -1))} disabled={busy} />
     </div>
   );

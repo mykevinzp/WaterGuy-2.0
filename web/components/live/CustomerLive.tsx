@@ -1,5 +1,4 @@
 "use client";
-import { Dashboard } from "@/components/live/Dashboard";
 import PushPrompt from "@/components/live/PushPrompt";
 import CustomerRating from "@/components/live/CustomerRating";
 import NotificationBell from "@/components/live/NotificationBell";
@@ -75,7 +74,7 @@ export default function CustomerLive({ address, onSignOut, hydrationHours }: { a
   return (
     <>
       <header className="wg-brand wg-brand-row">
-        <AppMenu onSignOut={onSignOut} />
+        <AppMenu onSignOut={onSignOut} role="customer" />
         <div className="wg-head-actions">
           <NotificationBell />
           <ThemeToggle />
@@ -187,7 +186,6 @@ export default function CustomerLive({ address, onSignOut, hydrationHours }: { a
           </button>
         </section>
       )}
-      <Dashboard role="customer" />
     </>
   );
 }

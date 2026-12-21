@@ -222,6 +222,11 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-metric b { font-size: 22px; color: var(--wg-ink); }
 .wg-section { margin: 22px 0 6px; font-size: 18px; color: var(--wg-ink); }
 .wg-today { margin: 4px 0 0; font-weight: 700; color: var(--wg-blue); }
+.wg-history-more { margin-top: 14px; }
+.wg-history-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--wg-blue); list-style: none; }
+.wg-history-more summary::-webkit-details-marker { display: none; }
+.wg-history-more summary::after { content: "Show"; margin-left: auto; font-size: 14px; font-weight: 600; color: var(--wg-mut); }
+.wg-history-more[open] summary::after { content: "Hide"; }
 .wg-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; list-style: none; padding: 0; margin: 12px 0 0; }
 .wg-steps li { font-size: 12px; font-weight: 700; color: var(--wg-mut); border-top: 4px solid var(--wg-line); padding-top: 6px; }
 .wg-steps li.done { border-color: var(--wg-water); }
@@ -480,3 +485,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-bell-close { width: 36px; height: 36px; border: 0; background: none; color: var(--wg-blue); font-size: 30px; font-weight: 800; line-height: 1; cursor: pointer; }
 .wg-bell-item { padding: 10px 0; border-bottom: 1px solid var(--wg-line); }
 .wg-bell-item:last-child { border-bottom: 0; }
+
+/* History page: back link row above the title. */
+.wg-history-head { margin-top: 14px; }
+.wg-back { display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 44px; padding: 0 16px; margin-top: 0; text-decoration: none; }

@@ -1,5 +1,4 @@
 "use client";
-import { Dashboard } from "@/components/live/Dashboard";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useCallback, useEffect, useState } from "react";
 import { ErrorPanel } from "@/components/Brand";
@@ -103,7 +102,7 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
   return (
     <>
       <header className="wg-brand wg-brand-row">
-        <AppMenu onSignOut={onSignOut} />
+        <AppMenu onSignOut={onSignOut} role="supplier" />
         <div className="wg-head-actions">
           <NotificationBell />
           <ThemeToggle />
@@ -177,7 +176,6 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
           </button>
         </section>
       ))}
-      <Dashboard role="supplier" />
     </>
   );
 }

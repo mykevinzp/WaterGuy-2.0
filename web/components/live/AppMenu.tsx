@@ -7,7 +7,7 @@ import Terms from "@/components/Terms";
 type View = "menu" | "account" | "terms";
 
 // Side menu (hamburger). Holds account settings, FAQ, terms and privacy, support and sign out.
-export default function AppMenu({ onSignOut }: { onSignOut: () => void }) {
+export default function AppMenu({ onSignOut, role }: { onSignOut: () => void; role: "customer" | "supplier" }) {
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<View>("menu");
 
@@ -54,6 +54,7 @@ export default function AppMenu({ onSignOut }: { onSignOut: () => void }) {
           {view === "menu" && (
             <>
             <nav className="wg-drawer-list">
+              <Link href="/history" onClick={close}>{role === "supplier" ? "Sales history" : "Order history"}</Link>
               <button onClick={() => setView("account")}>Account settings</button>
               <Link href="/faq" onClick={close}>FAQ</Link>
               <button onClick={() => setView("terms")}>Terms and privacy</button>

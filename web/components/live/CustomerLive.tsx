@@ -408,6 +408,7 @@ function DeliveredPanel({
   onDone: () => Promise<boolean>;
 }) {
   const [bags, setBags] = useState(order.bags);
+  const [stars, setStars] = useState(0);
   const confirmed = order.bagsConfirmed != null;
 
   if (!confirmed) {
@@ -429,10 +430,13 @@ function DeliveredPanel({
         <p className="wg-lede">You confirmed {order.bagsConfirmed} bags. Rate your supplier.</p>
         <div className="wg-stars">
           {[1, 2, 3, 4, 5].map((n) => (
-            <button key={n} className="wg-star" disabled={busy} aria-label={`${n} star${n > 1 ? "s" : ""}`} onClick={() => onRate(n)}>★</button>
+            <button key={n} className="wg-star" disabled={busy} aria-label={`${n} star${n > 1 ? "s" : ""}`} onClick={() => setStars(n)}>{n <= stars ? "★" : "☆"}</button>
           ))}
         </div>
         {error}
+        <button className="wg-primary" disabled={busy || stars === 0} onClick={() => onRate(stars)}>
+          {busy ? "Sending…" : "Send rating"}
+        </button>
       </section>
     );
   }

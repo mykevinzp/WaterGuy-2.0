@@ -53,7 +53,8 @@ export function Dashboard({ role }: { role: "customer" | "supplier" }) {
         <Metric label="Last 7 days" value={`${week.bags} bags · ${fmtNaira(week.amount)}`} />
       </div>
 
-      <p className="wg-muted" style={{ marginTop: 16 }}>Bags per day, last 7 days</p>
+      <details className="wg-history-more">
+      <summary>Bags per day, last 7 days</summary>
       <div className="wg-bars" role="img" aria-label="Bags per day for the last 7 days">
         {data.days.map((d) => (
           <div key={d.day} className={d.bags === 0 ? "wg-bar wg-bar-empty" : "wg-bar"}
@@ -63,6 +64,7 @@ export function Dashboard({ role }: { role: "customer" | "supplier" }) {
           </div>
         ))}
       </div>
+      </details>
       {data.total.orders === 0 && <p className="wg-muted" style={{ marginTop: 12 }}>No completed deliveries yet.</p>}
     </section>
   );

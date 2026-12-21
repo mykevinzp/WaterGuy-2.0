@@ -489,3 +489,13 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 /* History page: back link row above the title. */
 .wg-history-head { margin-top: 14px; }
 .wg-back { display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 44px; padding: 0 16px; margin-top: 0; text-decoration: none; }
+
+/* Full-screen alerts page */
+.wg-alerts-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin-top: 14px; }
+.wg-alerts-title { margin: 0; font-size: 20px; font-weight: 800; color: var(--wg-ink); text-align: center; }
+.wg-alerts-list { list-style: none; margin: 16px 0 0; padding: 0; }
+.wg-alert { padding: 14px 0; border-bottom: 1px solid var(--wg-line); }
+.wg-alert-text { margin: 0; color: var(--wg-ink); font-size: 15px; line-height: 1.45; }
+.wg-alert-time { margin: 4px 0 0; color: var(--wg-mut); font-size: 12px; }
+.wg-alert-new .wg-alert-text { font-weight: 700; }
+.wg-alert-new { border-left: 3px solid var(--wg-blue); padding-left: 12px; }

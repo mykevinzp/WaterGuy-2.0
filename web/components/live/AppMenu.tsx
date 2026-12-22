@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import AccountPanel from "@/components/live/AccountPanel";
 import Terms from "@/components/Terms";
+import type { Profile } from "@/lib/api";
 
 type View = "menu" | "account" | "terms";
 
@@ -32,7 +33,7 @@ function Chevron() {
 }
 
 // Side menu (hamburger). Account settings, history, FAQ, terms, support and sign out.
-export default function AppMenu({ onSignOut, role }: { onSignOut: () => void; role: "customer" | "supplier" }) {
+export default function AppMenu({ onSignOut, role, profile }: { onSignOut: () => void; role: "customer" | "supplier"; profile: Pick<Profile, "fullName"> & { email?: string | null } }) {
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<View>("menu");
 
@@ -108,7 +109,7 @@ export default function AppMenu({ onSignOut, role }: { onSignOut: () => void; ro
               <p className="wg-menu-version">V 1.0.0</p>
             </>
           )}
-          {view === "account" && <AccountPanel />}
+          {view === "account" && <AccountPanel profile={profile} />}
           {view === "terms" && <Terms />}
         </div>
       </aside>

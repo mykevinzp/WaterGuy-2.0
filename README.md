@@ -58,5 +58,5 @@ Sign in again and open `/admin`.
 ## Current limitations
 
 - Route protection is checked in the browser; the database still enforces authorization.
-- Push delivery requires Firebase and the related Supabase configuration.
+- Push delivery is implemented with Firebase Cloud Messaging; deployment still requires the project-specific Firebase and Supabase credentials.
 - Review the terms and privacy notice with Nigerian counsel before a public launch.

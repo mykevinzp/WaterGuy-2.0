@@ -81,7 +81,9 @@ select public.mark_arrived(current_setting('test.o1')::uuid);
 select set_config('test.wrong', lpad(((current_setting('test.pin')::int + 1) % 1000000)::text, 6, '0'), false);
 select pg_temp.chk((public.verify_pin(current_setting('test.o1')::uuid, current_setting('test.wrong'))->>'ok') = 'false', 'wrong PIN rejected (attempt 1)');
 select pg_temp.chk((public.verify_pin(current_setting('test.o1')::uuid, current_setting('test.wrong'))->>'ok') = 'false', 'wrong PIN rejected (attempt 2)');
-select pg_temp.chk((public.verify_pin(current_setting('test.o1')::uuid, current_setting('test.wrong'))->>'error') like '%Locked%', 'third wrong PIN locks the order');
+select pg_temp.chk((public.verify_pin(current_setting('test.o1')::uuid, current_setting('test.wrong'))->>'ok') = 'false', 'wrong PIN rejected (attempt 3)');
+select pg_temp.chk((public.verify_pin(current_setting('test.o1')::uuid, current_setting('test.wrong'))->>'ok') = 'false', 'wrong PIN rejected (attempt 4)');
+select pg_temp.chk((public.verify_pin(current_setting('test.o1')::uuid, current_setting('test.wrong'))->>'error') like '%Locked%', 'fifth wrong PIN locks the order');
 select pg_temp.chk(pg_temp.err($$select public.verify_pin(current_setting('test.o1')::uuid, current_setting('test.pin'))$$) like '%PIN locked%', 'correct PIN refused while locked');
 
 -- ---- customer regenerates once, then supplier delivers ----

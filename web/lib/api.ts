@@ -71,6 +71,8 @@ export const api = {
     call<null>(sb, "admin_complete", { p_order: orderId, p_reason: reason }),
   adminCancel: (sb: SupabaseClient, orderId: string, reason: string) =>
     call<null>(sb, "admin_cancel", { p_order: orderId, p_reason: reason }),
+  adminReassign: (sb: SupabaseClient, orderId: string, reason: string) =>
+    call<string>(sb, "admin_reassign", { p_order: orderId, p_reason: reason }),
   supplierCancelTrip: (sb: SupabaseClient, orderId: string, reason: string, note: string) =>
     call<null>(sb, "supplier_cancel_trip", { p_order: orderId, p_reason: reason, p_note: note }),
   notifications: (sb: SupabaseClient) => call<Notifications>(sb, "my_notifications"),
@@ -88,6 +90,8 @@ export const api = {
   deleteMyAccount: (sb: SupabaseClient) => call<null>(sb, "delete_my_account"),
   setHydrationReminder: (sb: SupabaseClient, hours: number | null) =>
     call<null>(sb, "set_hydration_reminder", { p_hours: hours }),
+  setHydrationDefault: (sb: SupabaseClient) =>
+    call<null>(sb, "set_hydration_default"),
   savePushToken: (sb: SupabaseClient, token: string) =>
     call<null>(sb, "save_push_token", { p_token: token }),
   removePushToken: (sb: SupabaseClient, token: string) =>

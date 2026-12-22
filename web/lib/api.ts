@@ -186,6 +186,7 @@ export type Profile = {
   street: string;
   online: boolean;
   hydrationHours: number | null;
+  hydrationOff: boolean;
 };
 
 export type LogEntry = { at: number; actor: string; event: string };

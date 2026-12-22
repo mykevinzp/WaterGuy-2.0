@@ -61,4 +61,10 @@ select pg_temp.chk((select hydration_off from public.profiles where id = 'bbbbbb
 select pg_temp.as('bbbbbbbb-0000-0000-0000-000000000001');
 select pg_temp.chk(pg_temp.err($q$select public.admin_reassign('00000000-0000-0000-0000-000000000000', 'test reason')$q$) is not null, 'reassign refused for non-admin');
 
+-- my_profile reports hydrationOff for the UI.
+select pg_temp.as('bbbbbbbb-0000-0000-0000-000000000001');
+select pg_temp.chk((public.my_profile()->>'hydrationOff')::boolean = true, 'my_profile exposes hydrationOff (off)');
+select public.set_hydration_default();
+select pg_temp.chk((public.my_profile()->>'hydrationOff')::boolean = false, 'my_profile exposes default schedule (not off)');
+
 rollback;

@@ -14,7 +14,7 @@ import AppMenu from "@/components/live/AppMenu";
 import HydrationReminder from "@/components/live/HydrationReminder";
 
 // Customer ordering screens, driven by the database. Polls the server every 5 seconds.
-export default function CustomerLive({ address, onSignOut, hydrationHours }: { address?: string; onSignOut: () => void; hydrationHours?: number | null }) {
+export default function CustomerLive({ address, onSignOut, hydrationHours, hydrationOff }: { address?: string; onSignOut: () => void; hydrationHours?: number | null; hydrationOff?: boolean }) {
   const { sb, state: accountState } = useAccount();
   const now = useNow();
   const [status, setStatus] = useState<CustomerStatus | null>(null);
@@ -80,7 +80,7 @@ export default function CustomerLive({ address, onSignOut, hydrationHours }: { a
           <ThemeToggle />
         </div>
       </header>
-      <HydrationReminder hydrationHours={hydrationHours} />
+      <HydrationReminder hydrationHours={hydrationHours} hydrationOff={hydrationOff} />
       <PushPrompt />
       <CustomerRating />
 

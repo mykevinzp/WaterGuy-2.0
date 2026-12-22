@@ -355,7 +355,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
     pointer-events: none;
   }
   /* Admin is a desktop tool, so it keeps the full-width layout. */
-  .wg-app:has(> .wg-screen.wg-wide) { max-width: none; border-radius: 0; box-shadow: none; min-height: 100vh; margin: 0; }
+  .wg-app:has(> .wg-screen.wg-wide) { width: 100%; max-width: none; border-radius: 0; box-shadow: none; min-height: 100vh; margin: 0; }
 }
 
 /* Phone layout for the sign-up and sign-in screens: compact header, nothing covered by the theme toggle. */

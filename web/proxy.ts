@@ -44,7 +44,7 @@ export async function proxy(request: NextRequest) {
   if (!user) return isAdmin ? response : redirectTo("/sign-in");
 
   const { data: profile, error } = await supabase.rpc("my_profile");
-  if (error) return response; // let the page show the error
+  if (error) return redirectTo("/sign-in");
 
   const role = (profile as { role?: string } | null)?.role;
   if (!role) return isAdmin ? response : redirectTo("/sign-up");

@@ -15,7 +15,7 @@ import HydrationReminder from "@/components/live/HydrationReminder";
 
 // Customer ordering screens, driven by the database. Polls the server every 5 seconds.
 export default function CustomerLive({ address, onSignOut, hydrationHours }: { address?: string; onSignOut: () => void; hydrationHours?: number | null }) {
-  const { sb } = useAccount();
+  const { sb, state: accountState } = useAccount();
   const now = useNow();
   const [status, setStatus] = useState<CustomerStatus | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -74,7 +74,7 @@ export default function CustomerLive({ address, onSignOut, hydrationHours }: { a
   return (
     <>
       <header className="wg-brand wg-brand-row">
-        <AppMenu onSignOut={onSignOut} role="customer" />
+        <AppMenu onSignOut={onSignOut} role="customer" profile={{ fullName: accountState.status === "ready" ? accountState.profile.fullName : "Water Guy" }} />
         <div className="wg-head-actions">
           <NotificationBell />
           <ThemeToggle />

@@ -1,12 +1,11 @@
 "use client";
+
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { api } from "@/lib/api";
+import { api, type Profile } from "@/lib/api";
 import { passphraseProblem } from "@/lib/password";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
-import type { Profile } from "@/lib/api";
 
-// Account settings in the side menu: recovery passphrase and account deletion (customers and suppliers).
 export default function AccountPanel({ profile }: { profile: Pick<Profile, "fullName"> }) {
   const router = useRouter();
   const sb = useMemo(() => createSupabaseBrowserClient(), []);
@@ -31,7 +30,9 @@ export default function AccountPanel({ profile }: { profile: Pick<Profile, "full
     if (r.ok) {
       setPassphrase("");
       setPassphraseSaved("Recovery passphrase saved.");
-    } else setError(r.error);
+    } else {
+      setError(r.error);
+    }
   }
 
   async function deleteAccount() {
@@ -40,25 +41,41 @@ export default function AccountPanel({ profile }: { profile: Pick<Profile, "full
     const r = await api.deleteMyAccount(sb);
     if (!r.ok) {
       setBusy(false);
-      return setError(r.error);
+      setError(r.error);
+      return;
     }
     await sb.auth.signOut();
     router.replace("/");
   }
 
   return (
-    <section className="wg-panel">\n      <div className="wg-menu-head">\n        <div>\n          <p className="wg-menu-name">{profile.fullName}</p>\n          {email && <p className="wg-muted">{email}</p>}\n        </div>\n      </div>
+    <section className="wg-panel">
+      <div className="wg-account-profile">
+        <p className="wg-account-label">Profile</p>
+        <p className="wg-account-name">{profile.fullName}</p>
+        {email && <p className="wg-account-email">{email}</p>}
+      </div>
+
       <div>
         <label htmlFor="new-passphrase">Recovery passphrase (4+ words, 20+ characters)</label>
-        <input id="new-passphrase" type="password" autoComplete="off" value={passphrase}
-               onChange={(e) => setPassphrase(e.target.value)} />
-        <button className="wg-primary" style={{ marginTop: 12 }} onClick={savePassphrase} disabled={!passphrase}>Save recovery passphrase</button>
+        <input
+          id="new-passphrase"
+          type="password"
+          autoComplete="off"
+          value={passphrase}
+          onChange={(e) => setPassphrase(e.target.value)}
+        />
+        <button className="wg-primary" style={{ marginTop: 12 }} onClick={savePassphrase} disabled={!passphrase}>
+          Save recovery passphrase
+        </button>
         {passphraseSaved && <p className="wg-muted">{passphraseSaved}</p>}
       </div>
 
       <div style={{ marginTop: 16 }}>
         {!confirming ? (
-          <button className="wg-menu-row wg-menu-danger" onClick={() => setConfirming(true)}>Delete my account</button>
+          <button className="wg-menu-row wg-menu-danger" onClick={() => setConfirming(true)}>
+            Delete my account
+          </button>
         ) : (
           <>
             <p className="wg-muted">
@@ -70,7 +87,9 @@ export default function AccountPanel({ profile }: { profile: Pick<Profile, "full
               <button className="wg-danger" disabled={busy || typed !== "DELETE"} onClick={deleteAccount}>
                 {busy ? "Deleting…" : "Delete account"}
               </button>
-              <button className="wg-ghost" onClick={() => { setConfirming(false); setTyped(""); }}>Keep account</button>
+              <button className="wg-ghost" onClick={() => { setConfirming(false); setTyped(""); }}>
+                Keep account
+              </button>
             </div>
           </>
         )}

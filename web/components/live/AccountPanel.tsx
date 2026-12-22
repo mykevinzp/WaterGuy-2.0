@@ -1,20 +1,26 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
 import { passphraseProblem } from "@/lib/password";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
+import type { Profile } from "@/lib/api";
 
 // Account settings in the side menu: recovery passphrase and account deletion (customers and suppliers).
-export default function AccountPanel() {
+export default function AccountPanel({ profile }: { profile: Pick<Profile, "fullName"> }) {
   const router = useRouter();
   const sb = useMemo(() => createSupabaseBrowserClient(), []);
   const [error, setError] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
   const [typed, setTyped] = useState("");
   const [busy, setBusy] = useState(false);
+  const [email, setEmail] = useState<string | null>(null);
   const [passphrase, setPassphrase] = useState("");
   const [passphraseSaved, setPassphraseSaved] = useState<string | null>(null);
+
+  useEffect(() => {
+    sb.auth.getUser().then(({ data }) => setEmail(data.user?.email ?? null));
+  }, [sb]);
 
   async function savePassphrase() {
     setError(null);
@@ -41,7 +47,7 @@ export default function AccountPanel() {
   }
 
   return (
-    <section className="wg-panel">
+    <section className="wg-panel">\n      <div className="wg-menu-head">\n        <div>\n          <p className="wg-menu-name">{profile.fullName}</p>\n          {email && <p className="wg-muted">{email}</p>}\n        </div>\n      </div>
       <div>
         <label htmlFor="new-passphrase">Recovery passphrase (4+ words, 20+ characters)</label>
         <input id="new-passphrase" type="password" autoComplete="off" value={passphrase}

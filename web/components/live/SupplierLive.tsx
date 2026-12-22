@@ -15,7 +15,7 @@ const ACTIVE = ["ACCEPTED", "EN_ROUTE", "ARRIVED"];
 
 // Supplier board, driven by the database. Polls the server every 5 seconds.
 export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
-  const { sb } = useAccount();
+  const { sb, state: accountState } = useAccount();
   const now = useNow();
   const [board, setBoard] = useState<SupplierBoard | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -102,7 +102,7 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
   return (
     <>
       <header className="wg-brand wg-brand-row">
-        <AppMenu onSignOut={onSignOut} role="supplier" />
+        <AppMenu onSignOut={onSignOut} role="supplier" profile={{ fullName: accountState.status === "ready" ? accountState.profile.fullName : "Water Guy" }} />
         <div className="wg-head-actions">
           <NotificationBell />
           <ThemeToggle />

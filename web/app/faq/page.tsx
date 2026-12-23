@@ -8,7 +8,7 @@ const CUSTOMER = [
   },
   {
     q: "How much does water cost?",
-    a: "₦400 per bag. The minimum order is 5 bags and the maximum is 200 bags per order.",
+    a: "₦400 per bag. The minimum request is 5 bags and the maximum is 200 bags per request.",
   },
   {
     q: "Do I pay in the app?",
@@ -16,18 +16,18 @@ const CUSTOMER = [
   },
   {
     q: "What is the PIN for?",
-    a: "The PIN confirms the bags reached you. Show it only when the supplier is at your gate. The PIN stays hidden until you tap Show PIN, and it is removed when the order ends.",
+    a: "The PIN confirms the bags reached you. Show it only when the supplier is at your gate. The PIN stays hidden until you tap Show PIN, and it is removed when the request ends.",
   },
   {
     q: "What if the PIN does not work?",
-    a: "Each order allows 3 PIN tries. After that the PIN locks. You can ask for one new PIN for the order. A second reset needs support.",
+    a: "Each request allows 3 PIN tries. After that the PIN locks. You can ask for one new PIN for the request. A second reset needs support.",
   },
   {
     q: "What if no supplier comes in time?",
-    a: "A supplier has about 5 minutes to accept your request and about 30 minutes to deliver, plus a short grace period. If the time runs out, the order is cancelled automatically.",
+    a: "A supplier has about 5 minutes to accept your request and about 30 minutes to deliver, plus a short grace period. If the time runs out, the request is cancelled automatically.",
   },
   {
-    q: "Can I cancel an order?",
+    q: "Can I cancel a request?",
     a: "Yes, until the handover. Choose a reason in the app. Cancelling after a supplier has arrived may not be possible.",
   },
   {
@@ -62,7 +62,7 @@ const PRIVACY = [
   },
   {
     q: "How long is my data kept?",
-    a: "Order records are deleted after 90 days. Ratings are kept without linking them to your order.",
+    a: "Request records are deleted after 90 days. Ratings are kept without linking them to your request.",
   },
 ];
 
@@ -70,7 +70,7 @@ export default function FaqPage() {
   return (
     <Shell showFaq={false}>
       <h1 className="wg-title">Questions and answers</h1>
-      <p className="wg-lede">Quick answers about ordering, handover and payment.</p>
+      <p className="wg-lede">Quick answers about requesting, handover and payment.</p>
 
       <FaqGroup heading="For customers" items={CUSTOMER} />
       <FaqGroup heading="For suppliers" items={SUPPLIER} />

@@ -26,7 +26,7 @@ export default function SignUpChooser() {
           </div>
 
           <Link href="/sign-up/customer" className="wg-primary wg-linkbtn">I need water delivered</Link>
-          <p className="wg-muted wg-hint">Order bags to your gate. Pay the supplier at handover.</p>
+          <p className="wg-muted wg-hint">Request bags to your gate. Pay the supplier at handover.</p>
 
           <Link href="/sign-up/supplier" className="wg-btn-outline">I supply water</Link>
           <p className="wg-muted wg-hint">Take requests near you. Hand over bags with the PIN.</p>

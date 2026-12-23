@@ -65,7 +65,7 @@ export default function CustomerLive({ address, onSignOut, hydrationHours, hydra
   if (loadError && !status) {
     return <ErrorPanel message={loadError} onRetry={load} />;
   }
-  if (!status) return <p className="wg-muted">Loading your order…</p>;
+  if (!status) return <p className="wg-muted">Loading your request…</p>;
 
   const order = status.order;
   const err = actionError ? <p className="wg-err">{actionError}</p> : null;
@@ -179,7 +179,7 @@ export default function CustomerLive({ address, onSignOut, hydrationHours, hydra
 
       {order && (order.status === "CANCELLED" || order.status === "EXPIRED") && (
         <section className="wg-panel">
-          <h1 className="wg-title">{order.status === "EXPIRED" ? "Order expired" : "Order cancelled"}</h1>
+          <h1 className="wg-title">{order.status === "EXPIRED" ? "Request expired" : "Request cancelled"}</h1>
           <p className="wg-lede">{order.reason ?? "No supplier handed over the bags in time."}</p>
           {err}
           <button className="wg-primary" disabled={busy} onClick={() => run(() => api.dismissOrder(sb, order.id))}>
@@ -311,7 +311,7 @@ function OrderForm({
             onChange={(e) => setForOther(e.target.checked)}
             style={{ width: 20, height: 20, margin: 0, flex: "none" }}
           />
-          <span>Ordering for someone else</span>
+          <span>Requesting for someone else</span>
         </label>
         {forOther ? (
           <>
@@ -441,18 +441,19 @@ function PinPanel({ order }: { order: CustomerOrder }) {
 }
 
 function CancelOrder({ order, busy, onCancel }: { order: CustomerOrder; busy: boolean; onCancel: (reason: string) => Promise<boolean> }) {
-  const [reason, setReason] = useState(order.cancelReasons[0]?.key ?? "");
+  const [reason, setReason] = useState("");
   const [open, setOpen] = useState(false);
   if (order.cancelReasons.length === 0) return null;
-  if (!open) return <button className="wg-ghost" onClick={() => setOpen(true)}>Cancel order</button>;
+  if (!open) return <button className="wg-ghost" onClick={() => setOpen(true)}>Cancel request</button>;
   return (
     <section className="wg-panel">
       <label htmlFor="cancel-reason">Why are you cancelling?</label>
       <select id="cancel-reason" value={reason} onChange={(e) => setReason(e.target.value)}>
+        <option value="" disabled>Choose a reason</option>
         {order.cancelReasons.map((r) => <option key={r.key} value={r.key}>{r.label}</option>)}
       </select>
       <button className="wg-danger" disabled={busy || !reason} onClick={() => onCancel(reason)}>Confirm cancellation</button>
-      <button className="wg-ghost" onClick={() => setOpen(false)}>Keep my order</button>
+      <button className="wg-ghost" onClick={() => setOpen(false)}>Keep my request</button>
     </section>
   );
 }
@@ -511,7 +512,7 @@ function DeliveredPanel({
       <h1 className="wg-title">Thanks for rating</h1>
       <p className="wg-lede">Your rating helps other customers choose.</p>
       {error}
-      <button className="wg-primary" disabled={busy} onClick={onDone}>Order again</button>
+      <button className="wg-primary" disabled={busy} onClick={onDone}>Request again</button>
     </section>
   );
 }

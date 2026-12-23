@@ -29,7 +29,7 @@ export default function HistoryPage() {
   }
 
   const role = state.profile.role === "supplier" ? "supplier" : "customer";
-  const title = role === "supplier" ? "Sales history" : "Order history";
+  const title = role === "supplier" ? "Sales history" : "Request history";
 
   return (
     <div className="wg-app">

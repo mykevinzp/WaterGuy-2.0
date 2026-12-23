@@ -264,7 +264,7 @@ export default function AdminPage() {
               {o.status === "ARRIVED" && (
                 <button className="wg-ghost" onClick={() => act(o, "complete")}>Mark delivered (no PIN)</button>
               )}
-              {live && <button className="wg-danger" onClick={() => act(o, "cancel")}>Cancel order</button>}
+              {live && <button className="wg-ghost" onClick={() => act(o, "cancel")}>Cancel order</button>}
             </div>
 
             <details className="wg-details">

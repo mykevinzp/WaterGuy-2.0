@@ -90,7 +90,7 @@ export default function AppMenu({ onSignOut, role, profile }: { onSignOut: () =>
               {role === "customer" && <CustomerRating />}
               <nav className="wg-menu-list">
                 <Link href="/history" className="wg-menu-row" onClick={close}>
-                  <Icon name="history" />{role === "supplier" ? "Sales history" : "Order history"}<Chevron />
+                  <Icon name="history" />{role === "supplier" ? "Sales history" : "Request history"}<Chevron />
                 </Link>
                 <button className="wg-menu-row" onClick={() => setView("account")}>
                   <Icon name="user" />Account settings<Chevron />

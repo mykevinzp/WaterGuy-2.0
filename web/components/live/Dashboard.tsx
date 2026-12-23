@@ -42,7 +42,7 @@ export function Dashboard({ role }: { role: "customer" | "supplier" }) {
 
   return (
     <section className="wg-panel">
-      <h2 className="wg-section">{isSupplier ? "Your sales" : "Order history"}</h2>
+      <h2 className="wg-section">{isSupplier ? "Your sales" : "Request history"}</h2>
       {isSupplier && today && (
         <p className="wg-today">Today: {today.bags} bags · {fmtNaira(today.amount)}</p>
       )}

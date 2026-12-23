@@ -274,13 +274,13 @@ function TripCancel({
   onCancel: (reason: string, note: string) => Promise<boolean>;
 }) {
   const [open, setOpen] = useState(false);
-  const [reason, setReason] = useState(reasons[0]?.key ?? "");
+  const [reason, setReason] = useState("");
   const [note, setNote] = useState("");
 
   if (reasons.length === 0) return null;
   if (!open) {
     return (
-      <button className="wg-danger" style={{ marginTop: 12 }} disabled={busy} onClick={() => setOpen(true)}>
+      <button className="wg-ghost" style={{ marginTop: 12 }} disabled={busy} onClick={() => setOpen(true)}>
         Cancel trip
       </button>
     );
@@ -294,6 +294,7 @@ function TripCancel({
       <p className="wg-muted">The request goes back to other suppliers. You cannot take it again.</p>
       <label htmlFor="trip-reason">Why are you cancelling?</label>
       <select id="trip-reason" value={reason} onChange={(e) => setReason(e.target.value)}>
+        <option value="" disabled>Choose a reason</option>
         {reasons.map((r) => <option key={r.key} value={r.key}>{r.label}</option>)}
       </select>
       {needsNote && (

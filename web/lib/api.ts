@@ -92,6 +92,28 @@ export const api = {
     call<null>(sb, "set_hydration_reminder", { p_hours: hours }),
   setHydrationDefault: (sb: SupabaseClient) =>
     call<null>(sb, "set_hydration_default"),
+  listAddresses: (sb: SupabaseClient) => call<SavedAddress[]>(sb, "list_saved_addresses"),
+  addAddress: (sb: SupabaseClient, input: AddressInput, makeDefault: boolean) =>
+    call<string>(sb, "add_saved_address", {
+      p_label: input.label, p_house_no: input.houseNo, p_street: input.street, p_make_default: makeDefault,
+    }),
+  updateAddress: (sb: SupabaseClient, id: string, input: AddressInput) =>
+    call<null>(sb, "update_saved_address", {
+      p_id: id, p_label: input.label, p_house_no: input.houseNo, p_street: input.street,
+    }),
+  setDefaultAddress: (sb: SupabaseClient, id: string) => call<null>(sb, "set_default_address", { p_id: id }),
+  deleteAddress: (sb: SupabaseClient, id: string) => call<null>(sb, "delete_saved_address", { p_id: id }),
+  requestOrderAt: (sb: SupabaseClient, input: OrderAtInput) =>
+    call<string>(sb, "request_order_at", {
+      p_bags: input.bags,
+      p_landmark: input.landmark,
+      p_access_note: input.accessNote ?? "",
+      p_lat: input.lat ?? null,
+      p_lng: input.lng ?? null,
+      p_address: input.addressId,
+      p_recipient_name: input.recipientName ?? null,
+      p_recipient_phone: input.recipientPhone ?? null,
+    }),
   savePushToken: (sb: SupabaseClient, token: string) =>
     call<null>(sb, "save_push_token", { p_token: token }),
   removePushToken: (sb: SupabaseClient, token: string) =>
@@ -167,6 +189,14 @@ export type RegisterInput = {
   houseNo: string;
   street: string;
   consent: boolean;
+};
+
+export type SavedAddress = { id: string; label: string; houseNo: string; street: string; isDefault: boolean };
+export type AddressInput = { label: string; houseNo: string; street: string };
+export type OrderAtInput = RequestInput & {
+  addressId: string;
+  recipientName?: string | null;
+  recipientPhone?: string | null;
 };
 
 export type RequestInput = {

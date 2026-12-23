@@ -5,7 +5,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { useCallback, useEffect, useState } from "react";
 import { ErrorPanel, WaterLevel } from "@/components/Brand";
 import { BagStepper, Countdown, PinTiles, useNow } from "@/components/live/common";
-import { api, type CustomerOrder, type CustomerStatus, type Result } from "@/lib/api";
+import { api, type CustomerOrder, type CustomerStatus, type Result, type SavedAddress } from "@/lib/api";
 import { fmtNaira } from "@/lib/mock";
 import { useAccount } from "@/lib/useAccount";
 import { usePricing } from "@/lib/usePricing";
@@ -87,15 +87,18 @@ export default function CustomerLive({ address, onSignOut, hydrationHours, hydra
           address={address}
           busy={busy}
           error={err}
-          onRequest={async (bags, landmark, accessNote, pin) => {
+          onRequest={async (bags, landmark, accessNote, pin, addressId, recipient) => {
             // Use the pin the customer set; otherwise capture one now. If sharing is refused, the request still goes through.
             const spot = pin ?? (await currentPosition());
-            return run(() => api.requestOrder(sb, {
+            return run(() => api.requestOrderAt(sb, {
               bags,
               landmark,
               accessNote,
               lat: spot?.lat,
               lng: spot?.lng,
+              addressId,
+              recipientName: recipient?.name ?? null,
+              recipientPhone: recipient?.phone ?? null,
             }));
           }}
         />
@@ -195,7 +198,14 @@ function OrderForm({
   address?: string;
   busy: boolean;
   error: React.ReactNode;
-  onRequest: (bags: number, landmark: string, accessNote: string, pin: Spot | null) => Promise<boolean>;
+  onRequest: (
+    bags: number,
+    landmark: string,
+    accessNote: string,
+    pin: Spot | null,
+    addressId: string,
+    recipient: { name: string; phone: string } | null,
+  ) => Promise<boolean>;
 }) {
   const pricing = usePricing();
   const [bags, setBags] = useState(10);
@@ -207,13 +217,31 @@ function OrderForm({
   const [pinNote, setPinNote] = useState<string | null>(null);
   // Two short steps: how many bags, then where to bring them.
   const [step, setStep] = useState<1 | 2>(1);
+  const { sb } = useAccount();
+  const [addresses, setAddresses] = useState<SavedAddress[]>([]);
+  const [addressId, setAddressId] = useState<string | null>(null);
+  const [forOther, setForOther] = useState(false);
+  const [recipientName, setRecipientName] = useState("");
+  const [recipientPhone, setRecipientPhone] = useState("");
+
+  useEffect(() => {
+    api.listAddresses(sb).then((r) => {
+      if (!r.ok) return;
+      setAddresses(r.data);
+      setAddressId((cur) => cur ?? r.data.find((a) => a.isDefault)?.id ?? r.data[0]?.id ?? null);
+    });
+  }, [sb]);
 
   if (!pricing) return <section className="wg-panel"><p className="wg-muted">Loading prices…</p></section>;
 
   async function submit() {
     if (!landmark.trim()) return setLocalError("Add a landmark so the supplier can find your gate.");
+    if (!addressId) return setLocalError("Add a delivery address in your account menu first.");
+    if (forOther && !recipientName.trim()) return setLocalError("Enter the recipient's name.");
+    if (forOther && !recipientPhone.trim()) return setLocalError("Enter the recipient's phone number.");
     setLocalError(null);
-    await onRequest(bags, landmark.trim(), accessNote.trim(), pin);
+    const recipient = forOther ? { name: recipientName.trim(), phone: recipientPhone.trim() } : null;
+    await onRequest(bags, landmark.trim(), accessNote.trim(), pin, addressId, recipient);
   }
 
   async function usePin() {
@@ -229,10 +257,6 @@ function OrderForm({
     return (
       <>
         <h1 className="wg-title">Request water</h1>
-        <section className="wg-panel">
-          <p className="wg-muted">Home address</p>
-          <p className="wg-strong">{address || "Add your home address in your profile"}</p>
-        </section>
         <section className="wg-panel">
           <div className="wg-row">
             <span className="wg-strong">Bags</span>
@@ -272,6 +296,29 @@ function OrderForm({
           </button>
         </div>
         {pinNote && <p className="wg-muted">{pinNote}</p>}
+        <p className="wg-muted">Deliver to</p>
+        {addresses.length > 0 ? (
+          <select value={addressId ?? ""} onChange={(e) => setAddressId(e.target.value)}>
+            {addresses.map((a) => (
+              <option key={a.id} value={a.id}>{a.label}: {a.houseNo}, {a.street}</option>
+            ))}
+          </select>
+        ) : (
+          <p className="wg-strong">{address || "Add a delivery address in your account menu"}</p>
+        )}
+        <label className="wg-row" style={{ gap: 8 }}>
+          <input type="checkbox" checked={forOther} onChange={(e) => setForOther(e.target.checked)} />
+          <span>Ordering for someone else</span>
+        </label>
+        {forOther && (
+          <>
+            <label htmlFor="recipient-name">Recipient&apos;s name</label>
+            <input id="recipient-name" value={recipientName} onChange={(e) => setRecipientName(e.target.value)} placeholder="Who the supplier should ask for" />
+            <label htmlFor="recipient-phone">Recipient&apos;s phone</label>
+            <input id="recipient-phone" value={recipientPhone} onChange={(e) => setRecipientPhone(e.target.value)} placeholder="0809 000 0000" inputMode="tel" />
+            <p className="wg-muted">You get the PIN and updates. Pass the PIN to the recipient at handover.</p>
+          </>
+        )}
         <label htmlFor="landmark">Nearest landmark</label>
         <input id="landmark" value={landmark} onChange={(e) => setLandmark(e.target.value)} placeholder="e.g. opposite the blue gate" />
         <label htmlFor="access">Access note (optional)</label>

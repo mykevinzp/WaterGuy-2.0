@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { api, type Profile } from "@/lib/api";
 import { passphraseProblem } from "@/lib/password";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
+import AddressBook from "@/components/live/AddressBook";
 
 export default function AccountPanel({ profile }: { profile: Pick<Profile, "fullName"> }) {
   const router = useRouter();
@@ -55,6 +56,8 @@ export default function AccountPanel({ profile }: { profile: Pick<Profile, "full
         <p className="wg-account-name">{profile.fullName}</p>
         {email && <p className="wg-account-email">{email}</p>}
       </div>
+
+      <AddressBook />
 
       <div>
         <label htmlFor="new-passphrase">Recovery passphrase (4+ words, 20+ characters)</label>

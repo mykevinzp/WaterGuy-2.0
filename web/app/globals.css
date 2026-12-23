@@ -71,7 +71,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-chip[aria-pressed="true"] { background: var(--wg-blue); border-color: var(--wg-blue); color: #fff; }
 .wg-cta { position: sticky; bottom: 0; background: var(--wg-bg); border-top: 1px solid var(--wg-line); margin: 18px -18px 0; padding: 12px 18px 18px; display: grid; gap: 10px; }
 .wg-cta .wg-row { font-size: 15px; }
-.wg-primary { width: 100%; min-height: 56px; border: 0; border-radius: 16px; background: var(--wg-blue); color: #fff; font-size: 17px; font-weight: 700; }
+.wg-primary { width: 100%; min-height: 56px; border: 0; border-radius: 16px; background: var(--wg-blue); color: var(--wg-on-blue, #fff); font-size: 17px; font-weight: 700; }
 .wg-primary:disabled { opacity: .5; }
 .wg-ghost { width: 100%; min-height: 50px; border-radius: 16px; border: 1px solid var(--wg-line); background: var(--wg-surface); color: var(--wg-ink); font-weight: 700; margin-top: 10px; }
 .wg-cta .wg-ghost { margin-top: 0; }
@@ -273,13 +273,13 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 /* ---- Dark theme. Used when the visitor picks Dark, or when the phone is in dark mode and no choice is saved. ---- */
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme="light"]) { color-scheme: dark; --bg: #121110; --b2: #e9e3d8; --ink: #f3efe8; --line: #2e2b27; --tint: #23201b; --ok: #7fd1a6; --bad: #ff9a9a; --wg-surface: #1a1816; --wg-error-bg: #3a1d1d; --wg-sand-tint: #2e2718; --wg-tint: #23201b; --wg-foam: #1f1d1a; --wg-band-top: #121110; --wg-band-bottom: #121110; }
-:root:not([data-theme="light"]) .wg-app { --wg-ink: #f3efe8; --wg-blue: #9fc3d6; --wg-line: #2e2b27; --wg-mut: #a39c90; --wg-bg: #121110; }
+:root:not([data-theme="light"]) .wg-app { --wg-ink: #f3efe8; --wg-blue: #9fc3d6; --wg-on-blue: #121110; --wg-line: #2e2b27; --wg-mut: #a39c90; --wg-bg: #121110; }
 
 :root:not([data-theme="light"]) .wg-err, :root:not([data-theme="light"]) .err { color: #ffb4a0; }
 :root:not([data-theme="light"]) .wg-logo, :root:not([data-theme="light"]) .wg-band-logo { background: #ffffff; border-radius: 16px; padding: 6px 10px; box-sizing: content-box; }
 }
 :root[data-theme="dark"] { color-scheme: dark; --bg: #121110; --b2: #e9e3d8; --ink: #f3efe8; --line: #2e2b27; --tint: #23201b; --ok: #7fd1a6; --bad: #ff9a9a; --wg-surface: #1a1816; --wg-error-bg: #3a1d1d; --wg-sand-tint: #2e2718; --wg-tint: #23201b; --wg-foam: #1f1d1a; --wg-band-top: #121110; --wg-band-bottom: #121110; }
-:root[data-theme="dark"] .wg-app { --wg-ink: #f3efe8; --wg-blue: #9fc3d6; --wg-line: #2e2b27; --wg-mut: #a39c90; --wg-bg: #121110; }
+:root[data-theme="dark"] .wg-app { --wg-ink: #f3efe8; --wg-blue: #9fc3d6; --wg-on-blue: #121110; --wg-line: #2e2b27; --wg-mut: #a39c90; --wg-bg: #121110; }
 
 :root[data-theme="dark"] .wg-err, :root[data-theme="dark"] .err { color: #ffb4a0; }
 :root[data-theme="dark"] .wg-logo, :root[data-theme="dark"] .wg-band-logo { background: #ffffff; border-radius: 16px; padding: 6px 10px; box-sizing: content-box; }
@@ -306,9 +306,9 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
   --wg-band-top: #f6f8f7; --wg-band-bottom: #f6f8f7;
 }
 @media (prefers-color-scheme: dark) {
-:root:not([data-theme="light"]) .wg-app.wg-supplier { --wg-blue: #0d9488; --wg-water: #2dd4bf; --wg-ink: #d7f5ef; --wg-foam: #0f2e2b; --wg-line: #23514c; --wg-mut: #9fc7c0; --wg-bg: #0a1f1d; --wg-surface: #112b28; --wg-tint: #123f3a; --b: #5eead4; --b2: #5eead4; --wg-band-top: #12302d; --wg-band-bottom: #0a211f; }
+:root:not([data-theme="light"]) .wg-app.wg-supplier { --wg-blue: #0d9488; --wg-on-blue: #021714; --wg-water: #2dd4bf; --wg-ink: #d7f5ef; --wg-foam: #0f2e2b; --wg-line: #23514c; --wg-mut: #9fc7c0; --wg-bg: #0a1f1d; --wg-surface: #112b28; --wg-tint: #123f3a; --b: #5eead4; --b2: #5eead4; --wg-band-top: #12302d; --wg-band-bottom: #0a211f; }
 }
-:root[data-theme="dark"] .wg-app.wg-supplier { --wg-blue: #0d9488; --wg-water: #2dd4bf; --wg-ink: #d7f5ef; --wg-foam: #0f2e2b; --wg-line: #23514c; --wg-mut: #9fc7c0; --wg-bg: #0a1f1d; --wg-surface: #112b28; --wg-tint: #123f3a; --b: #5eead4; --b2: #5eead4; --wg-band-top: #12302d; --wg-band-bottom: #0a211f; }
+:root[data-theme="dark"] .wg-app.wg-supplier { --wg-blue: #0d9488; --wg-on-blue: #021714; --wg-water: #2dd4bf; --wg-ink: #d7f5ef; --wg-foam: #0f2e2b; --wg-line: #23514c; --wg-mut: #9fc7c0; --wg-bg: #0a1f1d; --wg-surface: #112b28; --wg-tint: #123f3a; --b: #5eead4; --b2: #5eead4; --wg-band-top: #12302d; --wg-band-bottom: #0a211f; }
 
 /* Desktop and laptop: show the app as a phone-sized card on a darker surround. Phones are unchanged. */
 :root { --frame: #d9e7ef; }

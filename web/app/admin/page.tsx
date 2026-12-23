@@ -282,7 +282,7 @@ export default function AdminPage() {
         <div className="wg-sheet-scrim" role="presentation" onClick={() => !busyAction && setAction(null)}>
           <div className="wg-sheet-card" role="dialog" aria-modal="true" aria-labelledby="action-title" onClick={(e) => e.stopPropagation()}>
             <h2 id="action-title" className="wg-h2">{ACTION_COPY[action.kind].title}</h2>
-            <p className="wg-muted">{action.order.bags} bags · {action.order.address}</p>
+            <p className="wg-muted">{action.order.status} · {action.order.bags} bags · {action.order.address}</p>
             <label htmlFor="action-reason">{ACTION_COPY[action.kind].hint}</label>
             <textarea id="action-reason" rows={3} value={action.reason} autoFocus
                       onChange={(e) => setAction({ ...action, reason: e.target.value })} />

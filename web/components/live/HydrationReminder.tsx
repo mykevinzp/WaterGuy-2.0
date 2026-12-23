@@ -42,6 +42,7 @@ export default function HydrationReminder({ hydrationHours, hydrationOff }: { hy
         aria-label={tip}
         title={tip}
         value={hours}
+        onFocus={() => setNote(tip)}
         onChange={(e) => save(e.target.value)}
       >
         <option value="default">Default schedule (recommended)</option>

@@ -452,6 +452,7 @@ function CancelOrder({ order, busy, onCancel }: { order: CustomerOrder; busy: bo
         <option value="" disabled>Choose a reason</option>
         {order.cancelReasons.map((r) => <option key={r.key} value={r.key}>{r.label}</option>)}
       </select>
+      <p className="wg-muted">Your request is cancelled. Suppliers stop seeing it.</p>
       <button className="wg-danger" disabled={busy || !reason} onClick={() => onCancel(reason)}>Confirm cancellation</button>
       <button className="wg-ghost" onClick={() => setOpen(false)}>Keep my request</button>
     </section>

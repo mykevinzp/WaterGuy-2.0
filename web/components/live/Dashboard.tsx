@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api, type Dashboard as DashboardData } from "@/lib/api";
 import { fmtNaira } from "@/lib/mock";
@@ -65,7 +66,12 @@ export function Dashboard({ role }: { role: "customer" | "supplier" }) {
         ))}
       </div>
       </details>
-      {data.total.orders === 0 && <p className="wg-muted" style={{ marginTop: 12 }}>No completed deliveries yet.</p>}
+      {data.total.orders === 0 && (
+        <div style={{ marginTop: 12 }}>
+          <p className="wg-muted">{isSupplier ? "No completed deliveries yet. Accepted requests show up here." : "No completed requests yet. Your deliveries will appear here."}</p>
+          {!isSupplier && <Link className="wg-ghost" href="/customer" style={{ display: "inline-flex", marginTop: 8 }}>Request water</Link>}
+        </div>
+      )}
     </section>
   );
 }

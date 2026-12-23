@@ -37,7 +37,7 @@ export default function SignInPage() {
   }
 
   return (
-    <Shell>
+    <Shell auth>
       <h1 className="wg-title">Welcome back</h1>
       <form className="wg-panel" onSubmit={signIn}>
         <label htmlFor="email">Email</label>

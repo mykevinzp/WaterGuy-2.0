@@ -1,5 +1,4 @@
 "use client";
-import ThemeToggle from "@/components/ThemeToggle";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -52,7 +51,6 @@ export default function IntroPage() {
   return (
     <div className={leaving ? "wg-intro is-leaving" : exiting ? "wg-intro is-exiting" : "wg-intro"} onPointerDown={() => setPaused(true)}>
       <div className="wg-intro-top">
-        <ThemeToggle />
         {!last && <button className="wg-intro-skip" onClick={() => goTo(1)}>Skip</button>}
       </div>
 

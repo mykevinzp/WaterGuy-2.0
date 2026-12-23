@@ -118,7 +118,7 @@ export default function SignUpForm({ role }: { role: Role }) {
 
   if (phase === "code") {
     return (
-      <Shell accent={isSupplier ? "supplier" : undefined}>
+      <Shell auth accent={isSupplier ? "supplier" : undefined}>
         <h1 className="wg-title">Check your email</h1>
         <form className="wg-panel" onSubmit={verifyCode}>
           <p className="wg-muted">Enter the 6-digit code sent to <b>{email}</b>.</p>
@@ -137,7 +137,7 @@ export default function SignUpForm({ role }: { role: Role }) {
   const stepCount = hasSession ? "Step 2 of 3" : `Step ${step} of 3`;
 
   return (
-    <Shell accent={isSupplier ? "supplier" : undefined}>
+    <Shell auth accent={isSupplier ? "supplier" : undefined}>
       <h1 className="wg-title">{title}</h1>
       <p className="wg-muted">{stepCount}</p>
 
@@ -185,10 +185,16 @@ export default function SignUpForm({ role }: { role: Role }) {
             </>
           ) : (
             <>
-              <label htmlFor="house">House number</label>
-              <input id="house" required value={houseNo} onChange={(e) => setHouseNo(e.target.value)} placeholder="e.g. 12 or Flat 3B" />
-              <label htmlFor="street">Street and area</label>
-              <input id="street" required value={street} onChange={(e) => setStreet(e.target.value)} placeholder="Street, area, city" />
+              <div className="wg-pair">
+                <div>
+                  <label htmlFor="house">House number</label>
+                  <input id="house" required value={houseNo} onChange={(e) => setHouseNo(e.target.value)} placeholder="e.g. 12 or Flat 3B" />
+                </div>
+                <div>
+                  <label htmlFor="street">Street and area</label>
+                  <input id="street" required value={street} onChange={(e) => setStreet(e.target.value)} placeholder="Street, area, city" />
+                </div>
+              </div>
               <p className="wg-muted">Suppliers see your street and landmark first. Your house number is shown only after a supplier accepts.</p>
             </>
           )}

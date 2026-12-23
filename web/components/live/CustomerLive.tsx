@@ -315,14 +315,26 @@ function OrderForm({
         </label>
         {forOther ? (
           <>
-            <label htmlFor="recipient-name">Recipient&apos;s name</label>
-            <input id="recipient-name" value={recipientName} onChange={(e) => setRecipientName(e.target.value)} placeholder="Who the supplier should ask for" />
-            <label htmlFor="recipient-phone">Recipient&apos;s phone</label>
-            <input id="recipient-phone" value={recipientPhone} onChange={(e) => setRecipientPhone(e.target.value)} placeholder="0809 000 0000" inputMode="tel" />
-            <label htmlFor="recipient-house">Recipient&apos;s house number</label>
-            <input id="recipient-house" value={recipientHouse} onChange={(e) => setRecipientHouse(e.target.value)} placeholder="e.g. 14" />
-            <label htmlFor="recipient-street">Recipient&apos;s street and area</label>
-            <input id="recipient-street" value={recipientStreet} onChange={(e) => setRecipientStreet(e.target.value)} placeholder="e.g. Bode Thomas Street, Surulere" />
+            <div className="wg-pair">
+              <div>
+                <label htmlFor="recipient-name">Recipient&apos;s name</label>
+                <input id="recipient-name" value={recipientName} onChange={(e) => setRecipientName(e.target.value)} placeholder="Who the supplier should ask for" />
+              </div>
+              <div>
+                <label htmlFor="recipient-phone">Recipient&apos;s phone</label>
+                <input id="recipient-phone" value={recipientPhone} onChange={(e) => setRecipientPhone(e.target.value)} placeholder="0809 000 0000" inputMode="tel" />
+              </div>
+            </div>
+            <div className="wg-pair">
+              <div>
+                <label htmlFor="recipient-house">Recipient&apos;s house number</label>
+                <input id="recipient-house" value={recipientHouse} onChange={(e) => setRecipientHouse(e.target.value)} placeholder="e.g. 14" />
+              </div>
+              <div>
+                <label htmlFor="recipient-street">Recipient&apos;s street and area</label>
+                <input id="recipient-street" value={recipientStreet} onChange={(e) => setRecipientStreet(e.target.value)} placeholder="e.g. Bode Thomas Street, Surulere" />
+              </div>
+            </div>
             <p className="wg-muted">You get the PIN and updates. Pass the PIN to the recipient at handover.</p>
           </>
         ) : (

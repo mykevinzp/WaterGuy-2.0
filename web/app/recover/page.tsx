@@ -34,7 +34,7 @@ export default function RecoverPage() {
 
   if (done) {
     return (
-      <Shell>
+      <Shell auth>
         <h1 className="wg-title">Password changed</h1>
         <section className="wg-panel">
           <p className="wg-muted">You can now sign in with your new password.</p>
@@ -45,7 +45,7 @@ export default function RecoverPage() {
   }
 
   return (
-    <Shell>
+    <Shell auth>
       <h1 className="wg-title">Reset your password</h1>
       <form className="wg-panel" onSubmit={submit}>
         <label htmlFor="email">Email</label>

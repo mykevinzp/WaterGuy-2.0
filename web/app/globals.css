@@ -536,3 +536,48 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 @media (max-width: 599px), (pointer: coarse) {
   .wg-bell-btn, .wg-theme, .wg-alarm { width: 44px; height: 44px; }
 }
+
+/* Side-by-side fields where both fit: two equal columns, never overflowing. */
+.wg-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.wg-pair > div { min-width: 0; }
+.wg-pair input { min-width: 0; }
+
+/* Checkbox rows keep the box beside its label. */
+label.wg-row input[type="checkbox"], label.check input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; margin: 0; flex: 0 0 auto; }
+
+/* Sign-in, sign-up and recovery: original blue (teal for supplier) with a glassy gloss. Forced light. */
+:root .wg-app.wg-auth {
+  --wg-ink: #0c2b4e; --wg-blue: #0c5d8c; --wg-water: #2aa7d9; --wg-foam: #eaf6fb;
+  --wg-line: #cfe3ee; --wg-mut: #4d6578; --wg-bg: #f5fafd; --wg-tint: #e4f5fc;
+  --wg-band-top: #cdeaf8; --wg-band-bottom: #e9f6fc; --wg-surface: #ffffff;
+  --b: #0c5d8c; --b2: #0c2b4e; --bg: #f5fafd; --ink: #0c2b4e; --line: #cfe3ee; --tint: #e4f5fc;
+  background: var(--wg-bg);
+}
+:root .wg-app.wg-auth.wg-supplier {
+  --wg-blue: #0f766e; --wg-water: #14b8a6; --wg-ink: #123c3a; --wg-foam: #e6f6f3;
+  --wg-line: #c6e4df; --wg-mut: #4a6b67; --wg-bg: #f3fbf9; --wg-tint: #d6f0eb;
+  --wg-band-top: #bfe9e2; --wg-band-bottom: #eef9f6;
+  --b: #0f766e; --b2: #0f766e; --ink: #123c3a; --bg: #f3fbf9; --line: #c6e4df; --tint: #d6f0eb;
+}
+.wg-app.wg-auth .wg-band {
+  background: radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 62%), linear-gradient(180deg, var(--wg-band-top), var(--wg-band-bottom));
+}
+.wg-app.wg-auth .wg-sheet {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .78));
+  backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  border-top: 1px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 -10px 30px rgba(12, 45, 78, .08), inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+.wg-app.wg-auth .wg-panel {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .65));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 10px 24px rgba(12, 45, 78, .08);
+}
+.wg-app.wg-auth .wg-primary {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .28) 0%, rgba(255, 255, 255, 0) 55%), var(--wg-blue);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 8px 18px rgba(12, 93, 140, .25);
+}
+
+/* Intro: same blue, with a glassy gloss on the background, logo card and buttons. */
+.wg-intro { background: linear-gradient(180deg, rgba(255, 255, 255, .24) 0%, rgba(255, 255, 255, 0) 45%), var(--lime); }
+.wg-intro-logo-card { background: linear-gradient(160deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .15)) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 18px 40px rgba(0, 20, 40, .25) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.wg-intro-cta { background: linear-gradient(180deg, #ffffff 0%, #dcecf7 100%) !important; box-shadow: inset 0 1px 0 #ffffff, 0 10px 22px rgba(0, 20, 40, .25); }

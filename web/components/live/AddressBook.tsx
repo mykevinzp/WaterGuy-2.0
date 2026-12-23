@@ -111,10 +111,16 @@ export default function AddressBook() {
         </div>
       ))}
 
-      <label htmlFor="addr-label">Name (e.g. Home, Mum&apos;s)</label>
-      <input id="addr-label" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} />
-      <label htmlFor="addr-house">House number</label>
-      <input id="addr-house" value={form.houseNo} onChange={(e) => setForm({ ...form, houseNo: e.target.value })} />
+      <div className="wg-pair">
+        <div>
+          <label htmlFor="addr-label">Name (e.g. Home, Mum&apos;s)</label>
+          <input id="addr-label" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} />
+        </div>
+        <div>
+          <label htmlFor="addr-house">House number</label>
+          <input id="addr-house" value={form.houseNo} onChange={(e) => setForm({ ...form, houseNo: e.target.value })} />
+        </div>
+      </div>
       <label htmlFor="addr-street">Street and area</label>
       <input id="addr-street" value={form.street} onChange={(e) => setForm({ ...form, street: e.target.value })} />
       {!editingId && (

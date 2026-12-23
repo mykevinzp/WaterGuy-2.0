@@ -95,7 +95,7 @@ export default function AddressBook() {
           <div>
             <p className="wg-strong">
               {a.label}
-              {a.isDefault && <span className="wg-muted"> · Home</span>}
+              {a.isDefault && <span className="wg-muted"> · Default</span>}
             </p>
             <p className="wg-muted">{a.houseNo}, {a.street}</p>
           </div>

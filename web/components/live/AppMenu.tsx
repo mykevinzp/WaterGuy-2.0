@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import AccountPanel from "@/components/live/AccountPanel";
+import CustomerRating from "@/components/live/CustomerRating";
 import Terms from "@/components/Terms";
 import type { Profile } from "@/lib/api";
 
@@ -86,6 +87,7 @@ export default function AppMenu({ onSignOut, role, profile }: { onSignOut: () =>
                   <p className="wg-muted">{role === "supplier" ? "Supplier account" : "Customer account"}</p>
                 </div>
               </div>
+              {role === "customer" && <CustomerRating />}
               <nav className="wg-menu-list">
                 <Link href="/history" className="wg-menu-row" onClick={close}>
                   <Icon name="history" />{role === "supplier" ? "Sales history" : "Order history"}<Chevron />

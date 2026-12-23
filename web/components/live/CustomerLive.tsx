@@ -1,6 +1,5 @@
 "use client";
 import PushPrompt from "@/components/live/PushPrompt";
-import CustomerRating from "@/components/live/CustomerRating";
 import NotificationBell from "@/components/live/NotificationBell";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useCallback, useEffect, useState } from "react";
@@ -76,13 +75,12 @@ export default function CustomerLive({ address, onSignOut, hydrationHours, hydra
       <header className="wg-brand wg-brand-row">
         <AppMenu onSignOut={onSignOut} role="customer" profile={{ fullName: accountState.status === "ready" ? accountState.profile.fullName : "Water Guy" }} />
         <div className="wg-head-actions">
+          <HydrationReminder hydrationHours={hydrationHours} hydrationOff={hydrationOff} />
           <NotificationBell />
           <ThemeToggle />
         </div>
       </header>
-      <HydrationReminder hydrationHours={hydrationHours} hydrationOff={hydrationOff} />
       <PushPrompt />
-      <CustomerRating />
 
       {!order && (
         <OrderForm

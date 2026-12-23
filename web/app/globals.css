@@ -467,6 +467,11 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-drawer-foot { padding: 16px 20px; border-top: 1px solid var(--wg-line); }
 .wg-drawer-foot .wg-ghost { margin-top: 0; }
 .wg-bell-btn { position: relative; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border: 0; background: none; color: var(--wg-blue); cursor: pointer; }
+/* Drink-water reminder: alarm icon in the header. The native select sits over it, transparent, so a tap opens the dropdown. */
+.wg-alarm { position: relative; width: 40px; height: 40px; }
+.wg-alarm-icon { pointer-events: none; }
+.wg-alarm-select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.wg-alarm-note { position: absolute; right: 0; top: 46px; z-index: 20; width: max-content; max-width: 240px; margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--wg-surface); border: 1px solid var(--wg-line); color: var(--wg-ink); font-size: 13px; box-shadow: 0 6px 16px rgba(4, 30, 60, .15); }
 .wg-bell-btn svg, .wg-theme svg { width: 24px; height: 24px; stroke-width: 3; }
 .wg-bell-dot { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--wg-blue); color: #fff; font-size: 11px; line-height: 18px; font-weight: 700; text-align: center; }
 .wg-badge { display: inline-block; margin-left: 6px; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--wg-blue); color: #fff; font-size: 12px; line-height: 20px; text-align: center; }

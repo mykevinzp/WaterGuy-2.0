@@ -20,7 +20,7 @@ const CUSTOMER = [
   },
   {
     q: "What if the PIN does not work?",
-    a: "Each request allows 3 PIN tries. After that the PIN locks. You can ask for one new PIN for the request. A second reset needs support.",
+    a: "Each request allows 5 PIN tries. After that the PIN locks. The PIN does not change, so keep it safe until the supplier arrives. If it locks, support can reset it.",
   },
   {
     q: "What if no supplier comes in time?",

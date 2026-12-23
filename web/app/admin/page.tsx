@@ -23,6 +23,14 @@ const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 const when = (epoch: number) => new Date(epoch * 1000).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" });
 
 // Admin frame: wider than the customer and supplier screens, same brand header.
+type ActionKind = "unlock" | "complete" | "cancel";
+
+const ACTION_COPY: Record<ActionKind, { title: string; hint: string; button: string; danger: boolean }> = {
+  unlock: { title: "Reset PIN", hint: "Reason for resetting the PIN. Saved privately in the audit log.", button: "Reset PIN", danger: false },
+  complete: { title: "Mark delivered without PIN", hint: "Confirm you verified the customer by phone. Saved privately in the audit log.", button: "Mark delivered", danger: false },
+  cancel: { title: "Cancel order", hint: "Reason for cancelling. Saved privately in the audit log.", button: "Cancel order", danger: true },
+};
+
 function Frame({ children, onSignOut }: { children: ReactNode; onSignOut?: () => void }) {
   return (
     <div className="wg-app">
@@ -45,6 +53,8 @@ export default function AdminPage() {
   const [data, setData] = useState<AdminSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [action, setAction] = useState<{ order: AdminOrder; kind: ActionKind; reason: string } | null>(null);
+  const [busyAction, setBusyAction] = useState(false);
   const [username, setUsername] = useState("admin");
   const [adminPassword, setAdminPassword] = useState("");
   const [loginError, setLoginError] = useState<string | null>(null);
@@ -114,21 +124,21 @@ export default function AdminPage() {
     };
   }, [state, sb]);
 
-  async function act(order: AdminOrder, kind: "unlock" | "complete" | "cancel") {
-    const prompts = {
-      unlock: "Reason for resetting the PIN (saved privately in the audit log):",
-      complete: "Reason. Confirm you verified the customer by phone (saved privately in the audit log):",
-      cancel: "Reason for cancelling (saved privately in the audit log):",
-    };
-    const reason = window.prompt(prompts[kind]);
-    if (!reason || reason.trim().length < 3) return;
-    if (kind === "complete" && !window.confirm("Mark this order delivered without the customer's PIN?")) return;
-
+  function act(order: AdminOrder, kind: ActionKind) {
     setNotice(null);
+    setAction({ order, kind, reason: "" });
+  }
+
+  async function runAction() {
+    if (!action || action.reason.trim().length < 3) return;
+    const { order, kind, reason } = action;
+    setBusyAction(true);
     const r =
-      kind === "unlock" ? await api.adminUnlockPin(sb, order.id, reason)
-      : kind === "complete" ? await api.adminComplete(sb, order.id, reason)
-      : await api.adminCancel(sb, order.id, reason);
+      kind === "unlock" ? await api.adminUnlockPin(sb, order.id, reason.trim())
+      : kind === "complete" ? await api.adminComplete(sb, order.id, reason.trim())
+      : await api.adminCancel(sb, order.id, reason.trim());
+    setBusyAction(false);
+    setAction(null);
     if (!r.ok) {
       setNotice(r.error);
     } else {
@@ -268,6 +278,24 @@ export default function AdminPage() {
           </section>
         );
       })}
+      {action && (
+        <div className="wg-sheet-scrim" role="presentation" onClick={() => !busyAction && setAction(null)}>
+          <div className="wg-sheet-card" role="dialog" aria-modal="true" aria-labelledby="action-title" onClick={(e) => e.stopPropagation()}>
+            <h2 id="action-title" className="wg-h2">{ACTION_COPY[action.kind].title}</h2>
+            <p className="wg-muted">{action.order.bags} bags · {action.order.address}</p>
+            <label htmlFor="action-reason">{ACTION_COPY[action.kind].hint}</label>
+            <textarea id="action-reason" rows={3} value={action.reason} autoFocus
+                      onChange={(e) => setAction({ ...action, reason: e.target.value })} />
+            <div className="wg-sheet-actions">
+              <button className="wg-ghost" disabled={busyAction} onClick={() => setAction(null)}>Keep open</button>
+              <button className={ACTION_COPY[action.kind].danger ? "wg-danger" : "wg-primary"}
+                      disabled={busyAction || action.reason.trim().length < 3} onClick={runAction}>
+                {busyAction ? "Saving…" : ACTION_COPY[action.kind].button}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </Frame>
   );
 }

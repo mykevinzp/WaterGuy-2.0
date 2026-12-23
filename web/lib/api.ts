@@ -110,9 +110,11 @@ export const api = {
       p_access_note: input.accessNote ?? "",
       p_lat: input.lat ?? null,
       p_lng: input.lng ?? null,
-      p_address: input.addressId,
+      p_address: input.addressId ?? null,
       p_recipient_name: input.recipientName ?? null,
       p_recipient_phone: input.recipientPhone ?? null,
+      p_recipient_house: input.recipientHouse ?? null,
+      p_recipient_street: input.recipientStreet ?? null,
     }),
   savePushToken: (sb: SupabaseClient, token: string) =>
     call<null>(sb, "save_push_token", { p_token: token }),
@@ -194,9 +196,11 @@ export type RegisterInput = {
 export type SavedAddress = { id: string; label: string; houseNo: string; street: string; isDefault: boolean };
 export type AddressInput = { label: string; houseNo: string; street: string };
 export type OrderAtInput = RequestInput & {
-  addressId: string;
+  addressId?: string | null;
   recipientName?: string | null;
   recipientPhone?: string | null;
+  recipientHouse?: string | null;
+  recipientStreet?: string | null;
 };
 
 export type RequestInput = {

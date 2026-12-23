@@ -79,4 +79,9 @@ select pg_temp.chk(pg_temp.err($q$select public.update_saved_address('00000000-0
 -- Bad recipient phone refused on a fresh order by the second customer.
 select pg_temp.chk(pg_temp.err($q$select public.request_order_at(5, 'Near the gate', '', null, null, (public.list_saved_addresses()->0->>'id')::uuid, 'Kemi Ade', '12345')$q$) like '%valid Nigerian phone%', 'bad recipient phone refused');
 
+-- Ordering for someone else with a typed address (customer 2 has no active order yet).
+select pg_temp.chk(pg_temp.err($q$select public.request_order_at(5, 'Near the gate', '', null, null, null, 'Kemi Ade', '0809 000 0034', '14', 'Bode Thomas Street, Surulere')$q$) is null, 'order for another with typed address accepted');
+reset role;
+select pg_temp.chk((select house_no = '14' and street = 'Bode Thomas Street, Surulere' and ordered_for_other from public.orders where customer_id = 'cccccccc-0000-0000-0000-000000000002'), 'typed recipient address stored');
+
 rollback;

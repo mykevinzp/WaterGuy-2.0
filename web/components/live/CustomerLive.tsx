@@ -81,7 +81,6 @@ export default function CustomerLive({ address, onSignOut, hydrationHours, hydra
           <ThemeToggle />
         </div>
       </header>
-      <WaterTracker />
       <PushPrompt />
 
       {!order && (
@@ -268,6 +267,7 @@ function OrderForm({
   if (step === 1) {
     return (
       <>
+        <WaterTracker />
         <section className="wg-panel">
           <h1 className="wg-card-title">Request water</h1>
           <div className="wg-row">
@@ -319,8 +319,8 @@ function OrderForm({
 
   return (
     <>
-      <h1 className="wg-title">Where do we bring it?</h1>
       <section className="wg-panel">
+        <h1 className="wg-card-title">Where do we bring it?</h1>
         <p className="wg-muted">{bags} bags · {fmtNaira(bags * pricing.pricePerBag)} cash at handover</p>
         <div className="wg-row" style={{ marginTop: 12 }}>
           <div>

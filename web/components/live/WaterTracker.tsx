@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { api, type WaterStats } from "@/lib/api";
 import { useAccount } from "@/lib/useAccount";
@@ -131,6 +132,7 @@ export default function WaterTracker() {
         ))}
       </div>
       <button type="button" className="wg-primary" onClick={drink} disabled={busy}>+1 drink</button>
+      <Link href="/water" className="wg-ghost wg-linkbtn">Water details</Link>
       {error && <p role="alert" className="wg-muted">{error}</p>}
     </section>
   );

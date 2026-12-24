@@ -1,6 +1,6 @@
 # Water Guy: Product Requirements (PRD)
 
-Status: updated 2026-12-24 from the current build (WaterGuy-2.0, latest push 0a336cc). Items marked **Confirm** need the owner's decision.
+Status: reviewed against the current `main` branch (HEAD `dcda36b`).
 
 ## 1. Summary
 Water Guy is a delivery app for bags of drinking water in Mairuwa, Onyemiri and Olomi (Lagos, Nigeria). It matches customers who need water with suppliers who deliver it, and records the handover with a PIN. Payment is cash to the supplier at handover. The app does not handle money.
@@ -64,7 +64,7 @@ Water Guy is a delivery app for bags of drinking water in Mairuwa, Onyemiri and 
 - Drink-water reminders: alarm icon in the header with a dropdown. Default is the fixed daily schedule (recommended) at 07:00, 08:00, 10:00, 13:00, 15:30, 19:00 and 21:00 Lagos time. Customer can switch to every 2, 3, 4, 6 or 12 hours, or Off. A small tooltip note shows the choice on focus, hover or tap, and hides after 3 seconds. The prompt asks "Did you drink water?" and opens the tracker. Sent by a scheduled job every 15 minutes.
 - Buy reminders are based on bags delivered (supply lasts about 0.8 days per bag). One prompt per Lagos day.
 - Browser notification while the app is open (if permitted).
-- **Not built yet:** alerts when the app is closed (see §8).
+- Closed-app push alerts are implemented with Firebase Cloud Messaging; deployment still requires the project-specific Firebase and Supabase credentials.
 
 ### 6.5 Supplier
 - Online/offline switch (sticky while scrolling).
@@ -114,7 +114,7 @@ Direction: calm, quiet, premium. The product is a practical service, so the inte
 - Reaching the goal shows a short celebration. A streak milestone (3, 7, 14, 30, 60, 100 days) adds a longer message.
 - "Water details" opens the water tracker page (`/water`): today's count with "+1 drink", streak, days met this week and in the last 30 days, a 7-day bar chart, and a short note on the target rule.
 - Target is 3 drinks a day. A day at or above the target counts as met. The streak counts back from yesterday until today reaches the target.
-- **Not built yet:** a longer history (30-day chart, longest-ever streak) on `/water`. It needs a new database function (see §8).
+- The current repository does not contain the `/water` detail route or its longer-history database function.
 
 ## 7. Legal and content
 - Terms and FAQ are placeholders. Contact address is `support@waterguy.example` and must be replaced.
@@ -129,15 +129,15 @@ Direction: calm, quiet, premium. The product is a practical service, so the inte
 | Email codes and confirmation email | Off. Resend free tier only delivers to the owner's address | Owner: needs a verified domain and budget |
 | Real support address and FAQ/terms text | Placeholder | Owner |
 | Legal review of terms and privacy notice | Not started | Owner + lawyer |
-| Push alerts when the app is closed | Firebase Cloud Messaging (free tier). Setup approved; not yet built | Owner approved |
-| Water intake log, streak and hydration question | Migration 0020 written. Confirm it has been run in Supabase | Owner |
-| Longer water history on /water (30-day chart, longest streak) | Not built. Needs a new database function | Owner to approve |
+| Push alerts when the app is closed | Implemented with Firebase Cloud Messaging; production credentials/configuration still need verification | Backend/owner |
+| Water intake log, streak and hydration question | Home-screen tracker code exists, but migration 0020 is not present in this repository; verify the deployed database schema | Backend |
+| Longer water history on /water (30-day chart, longest streak) | `/water` route and database function are not present in the current repository | Backend |
 | Clear read alerts | Migration 0009 written. Confirm it has been run in Supabase | Owner |
 | Taken-request cards, drop-pin, share-pin | Migration 0015 written. Confirm it has been run in Supabase | Owner |
 | Supplier distance on acceptance cards | Migration 0014 applied. Freshness and request coordinate checks pending | Backend |
 | Restyle to §6.9 | Core restyle pushed. Phone check of logged-in screens pending | Owner |
 | Phone testing of logged-in screens | Not done: water tracker (home and /water), history, alerts, menu, progress steps, taken cards, drop-pin, ratings, reminder bubble, above-20 box, admin confirm sheet | Owner |
-| Dark-mode contrast of logged-in screens | Only supplier teal calculated | Claude |
+| Dark-mode contrast of logged-in screens | Needs a phone/browser pass on customer and supplier screens | Owner |
 | Admin dashboard at desktop width | Login screen checked. Signed-in dashboard not checked | Owner |
 | Older public repo security issues | Not yet addressed. Repo visibility change is a manual GitHub step | Owner |
 
@@ -155,7 +155,7 @@ Direction: calm, quiet, premium. The product is a practical service, so the inte
 2. PIN: 5 attempts then lock, admin can reset. Customer cannot regenerate; the PIN carries over.
 3. Admin can cancel, reassign and mark follow-up done on requests.
 4. Hydration reminders: default is the fixed daily schedule (recommended); customer may choose an interval or Off.
-5. Firebase push setup for closed-app alerts is approved. Not yet built.
+5. Firebase push delivery is implemented; production Firebase/Supabase configuration still needs verification.
 6. Visual style: luxury minimalist (§6.9), with soft depth on cards and controls.
 7. Cancel is a secondary text action and requires a reason (both sides).
 8. UI wording: request, supplier, history. Not "order".

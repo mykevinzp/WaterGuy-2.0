@@ -693,3 +693,4 @@ label.wg-row input[type="checkbox"] { margin: 0; }
 .wg-confetti span { position: absolute; top: -12px; width: 8px; height: 12px; border-radius: 2px; animation: wg-confetti-fall 2.4s ease-in forwards; }
 @keyframes wg-confetti-fall { to { transform: translateY(200px) rotate(540deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .wg-confetti { display: none; } }
+.wg-bottle-goal { stroke: var(--wg-mut); stroke-width: 1.5; stroke-dasharray: 3 3; }

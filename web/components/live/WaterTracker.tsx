@@ -5,6 +5,9 @@ import { useAccount } from "@/lib/useAccount";
 
 const DAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
 const STREAK_MILESTONES = [3, 7, 14, 30, 60, 100];
+// The bottle fills across a full day's range (6 to 10 drinks is the usual guidance). It keeps filling past the
+// 3-drink goal, which is marked on the bottle.
+const BOTTLE_MAX = 8;
 const CONFETTI_COLORS = ["#1d4f6e", "#3fd68a", "#f2b84b", "#e76f51", "#9b8ec4"];
 const CONFETTI = Array.from({ length: 28 }, (_, i) => i);
 
@@ -83,8 +86,8 @@ export default function WaterTracker() {
     );
   }
 
-  const filled = Math.min(stats.today, stats.target) / stats.target;
-  const fillH = 80 * filled;
+  const fillH = 80 * (Math.min(stats.today, BOTTLE_MAX) / BOTTLE_MAX);
+  const goalY = 96 - 8 - 80 * (stats.target / BOTTLE_MAX);
   const met = stats.today >= stats.target;
 
   return (
@@ -112,9 +115,10 @@ export default function WaterTracker() {
           <rect x="14" y="0" width="20" height="8" rx="3" className="wg-bottle-cap" />
           <rect x="6" y="8" width="36" height="88" rx="10" className="wg-bottle-body" />
           <rect x="10" y={96 - 8 - fillH} width="28" height={fillH} rx="6" className="wg-bottle-fill" />
+          <line x1="6" x2="42" y1={goalY} y2={goalY} className="wg-bottle-goal" />
         </svg>
         <div className="wg-water-info">
-          <p className="wg-water-count">{stats.today} of {stats.target} drinks today{met ? " ✓" : ""}</p>
+          <p className="wg-water-count">{stats.today} {stats.today === 1 ? "drink" : "drinks"} today{met ? " ✓ goal met" : ` · goal ${stats.target}`}</p>
           <p className="wg-muted">Streak: {stats.streak} {stats.streak === 1 ? "day" : "days"}</p>
           <p className="wg-muted">{stats.metThisWeek} of 7 days met this week</p>
         </div>

@@ -39,8 +39,9 @@ export default function AlertsPage() {
     if (state.status === "signed-out") router.replace("/sign-in");
     if (state.status === "no-profile") router.replace("/sign-up");
     if (state.status === "ready") {
-      load();
+      const timer = window.setTimeout(() => { void load(); }, 0);
       if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
+      return () => window.clearTimeout(timer);
     }
   }, [state, router, load]);
 

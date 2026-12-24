@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api, type WaterStats } from "@/lib/api";
 import { useAccount } from "@/lib/useAccount";
 
-const DAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
+const DAY_LABELS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 const STREAK_MILESTONES = [3, 7, 14, 30, 60, 100];
 // The bottle fills across a full day's range (6 to 10 drinks is the usual guidance). It keeps filling past the
 // 3-drink goal, which is marked on the bottle.
@@ -126,7 +126,7 @@ export default function WaterTracker() {
       <div className="wg-water-week" aria-label="Last 7 days">
         {stats.week.map((d) => (
           <span key={d.day} className={d.met ? "wg-water-dot wg-water-dot-met" : "wg-water-dot"} title={`${d.day}: ${d.drinks}`}>
-            {DAY_LETTERS[new Date(d.day + "T00:00:00Z").getUTCDay()]}
+            {DAY_LABELS[new Date(d.day + "T00:00:00Z").getUTCDay()]}
           </span>
         ))}
       </div>

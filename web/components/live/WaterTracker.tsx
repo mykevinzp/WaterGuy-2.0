@@ -74,11 +74,11 @@ export default function WaterTracker() {
   if (stats.today === 0) {
     if (declined) return null;
     return (
-      <section className="wg-card wg-water" aria-label="Water check">
+      <section className="wg-panel wg-water" aria-label="Water check">
         <h2 className="wg-water-title">Did you drink water today?</h2>
         <p className="wg-muted">Tap yes to start your count. Aim for 3 drinks a day.</p>
         <div className="wg-water-actions">
-          <button type="button" className="wg-water-primary" onClick={drink} disabled={busy}>Yes</button>
+          <button type="button" className="wg-primary" onClick={drink} disabled={busy}>Yes</button>
           <button type="button" className="wg-btn-outline" onClick={() => setDeclined(true)} disabled={busy}>No</button>
         </div>
         {error && <p role="alert" className="wg-muted">{error}</p>}
@@ -91,7 +91,7 @@ export default function WaterTracker() {
   const met = stats.today >= stats.target;
 
   return (
-    <section className="wg-card wg-water" aria-label="Water progress">
+    <section className="wg-panel wg-water" aria-label="Water progress">
       {celebration && (
         <div className="wg-water-celebrate" role="status">
           <div className="wg-confetti" aria-hidden="true">
@@ -130,7 +130,7 @@ export default function WaterTracker() {
           </span>
         ))}
       </div>
-      <button type="button" className="wg-water-primary" onClick={drink} disabled={busy}>+1 drink</button>
+      <button type="button" className="wg-primary" onClick={drink} disabled={busy}>+1 drink</button>
       {error && <p role="alert" className="wg-muted">{error}</p>}
     </section>
   );

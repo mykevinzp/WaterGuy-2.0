@@ -619,3 +619,38 @@ label.wg-row input[type="checkbox"] { margin: 0; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 2px 0 rgba(0, 0, 0, .28), 0 5px 10px -6px rgba(0, 0, 0, .4);
 }
 .wg-primary:disabled { box-shadow: none; }
+
+/* Depth tokens: light surfaces use soft blue-grey shadows; dark surfaces use a visible top highlight and deeper shadows. */
+:root { --wg-hi: rgba(255, 255, 255, .95); --wg-lip: rgba(12, 45, 78, .16); --wg-drop: rgba(12, 45, 78, .28); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --wg-hi: rgba(255, 255, 255, .16); --wg-lip: rgba(0, 0, 0, .75); --wg-drop: rgba(0, 0, 0, .8); }
+}
+:root[data-theme="dark"] { --wg-hi: rgba(255, 255, 255, .16); --wg-lip: rgba(0, 0, 0, .75); --wg-drop: rgba(0, 0, 0, .8); }
+:root .wg-app.wg-auth { --wg-hi: rgba(255, 255, 255, .95); --wg-lip: rgba(12, 45, 78, .16); --wg-drop: rgba(12, 45, 78, .28); }
+
+/* Stronger 3D: cards, primary buttons, bag chips and steppers. */
+.wg-panel, .card, .wg-app.wg-auth .wg-panel {
+  box-shadow: inset 0 1px 0 var(--wg-hi), 0 5px 0 -1px var(--wg-lip), 0 22px 32px -14px var(--wg-drop);
+}
+.wg-primary, .wg-intro-cta {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 7px 0 -1px var(--wg-lip), 0 18px 26px -10px var(--wg-drop);
+}
+.wg-primary:active:not(:disabled), .wg-intro-cta:active {
+  transform: translateY(4px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 3px 0 -1px var(--wg-lip), 0 6px 10px -6px var(--wg-drop);
+}
+.wg-chip, .wg-round {
+  box-shadow: inset 0 1px 0 var(--wg-hi), 0 4px 0 -1px var(--wg-lip), 0 10px 16px -8px var(--wg-drop);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.wg-chip:active, .wg-round:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 0 var(--wg-hi), 0 2px 0 -1px var(--wg-lip), 0 4px 8px -6px var(--wg-drop);
+}
+.wg-chip[aria-pressed="true"] {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 5px 0 -1px rgba(0, 0, 0, .25), 0 12px 18px -8px rgba(12, 93, 140, .5);
+}
+
+/* Intro: footer sits clear of the bottom edge so the button depth is not cut off; no fade-in on the footer. */
+.wg-intro { padding-bottom: 0; }
+.wg-intro-foot { animation: none; padding-bottom: calc(max(20px, env(safe-area-inset-bottom)) + 12px); }

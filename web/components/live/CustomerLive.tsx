@@ -268,8 +268,8 @@ function OrderForm({
   if (step === 1) {
     return (
       <>
-        <h1 className="wg-title">Request water</h1>
         <section className="wg-panel">
+          <h1 className="wg-card-title">Request water</h1>
           <div className="wg-row">
             <span className="wg-strong">Bags</span>
             <span className="wg-muted">{fmtNaira(pricing.pricePerBag)} a bag</span>

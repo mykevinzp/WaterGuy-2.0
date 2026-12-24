@@ -1,6 +1,6 @@
 # Handover: UI and UX work (WaterGuy)
 
-Repo: mykevinzp/WaterGuy-2.0 (origin is https://github.com/mykevinzp/WaterGuy-2.0.git; the old waterguy-2.0 address redirects). Local clone: /home/claude/wg2-work (web app in web/). Latest commit on origin/main: 0a336cc (updated 2026-12-24).
+Repo: mykevinzp/WaterGuy-2.0. Review based on the current `main` branch (HEAD `8bb0adf`).
 
 ## Done and pushed
 - Header icons (menu, alerts, theme): circles removed, icons thicker (ad8eaba).
@@ -33,18 +33,18 @@ Repo: mykevinzp/WaterGuy-2.0 (origin is https://github.com/mykevinzp/WaterGuy-2.
 - Depth on the bottle and day tiles; "Request water" title moved inside its card and centred (a15e86c).
 - Water tracker shows only on the home step, not on "Where do we bring it?" or on the active-request screen (0a336cc).
 - "Where do we bring it?" title moved inside its card and centred (0a336cc).
-- New /water page: today's count with "+1 drink", streak, days met this week and in the last 30 days, 7-day bar chart, target note. Linked from "Water details" under the tracker (0a336cc).
+- The current tree does not contain a `web/app/water` route. Treat the `/water` detail-page claim as stale until that route is restored.
 
-## Open UI items
+- Account profile now shows the signed-in customer name and email in Account settings.\n- Added GitHub Actions checks for the web lint and production build.\n\n## Open UI items
 - Verify on a phone (logged-in screens cannot be rendered in the sandbox): water tracker on home (bottle and day-tile depth, button text, title), /water page (layout, bars, +1 drink), header icons, menu, history, alerts, ratings, reminder bubble, drop-pin and share-pin, taken-request cards, progress steps, bag chips and stepper depth, above-20 box, account address form alignment, admin confirm sheet, supplier sign-up in incognito.
-- Customer screen overflows sideways on a phone (earlier finding). Source not found in this repo; may be another build. Next step: Chrome console filter for elements wider than innerWidth, or confirm which branch the live site builds from.
+- Verify the customer screen for horizontal overflow on a phone after the latest profile/menu changes.
 - Dark-mode contrast on logged-in screens: only calculated for the supplier teal so far. Check the water tracker and /water page in dark mode.
 - Admin still says "Orders" (kept by choice). Terms text still says "order" (legal review pending).
 - Offered, not answered: on the supplier acceptance card, show "Turn on location to see distance" when distance is missing.
 - Offered, not answered: a longer water history (30-day chart, longest streak) on /water needs a new database function (backend).
 
 ## Backend (tracked in the backend chat, not here)
-- Migration 0020 (water intake log, streak and stats, hydration question, bag-based buy reminders) written; confirm it has been run in Supabase.
+- No `0020` migration is present in the current repository. Confirm the deployed Supabase schema matches the home-screen water tracker before relying on hydration data.
 - Supplier distance not showing on acceptance cards. Migration 0014 applied. Pending: supplier profile loc_at freshness and order lat/lng checks.
-- Migrations 0009 (clear read alerts) and 0015 (taken cards, drop-pin, share-pin) written; confirm they were run in Supabase.
-- Firebase push for closed-app alerts: approved, not built.
+- Migrations 0009 and 0015 are present in the repository; confirm they have been applied to the deployed Supabase project.
+- Firebase push delivery is implemented in the repository; verify production Firebase and Supabase credentials on the deployed app.

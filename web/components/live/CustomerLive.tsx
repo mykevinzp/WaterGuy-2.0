@@ -211,6 +211,7 @@ function OrderForm({
 }) {
   const pricing = usePricing();
   const [bags, setBags] = useState(10);
+  const [moreBags, setMoreBags] = useState("");
   const [landmark, setLandmark] = useState("");
   const [accessNote, setAccessNote] = useState("");
   const [localError, setLocalError] = useState<string | null>(null);
@@ -280,6 +281,27 @@ function OrderForm({
                 </button>
               ))}
           </div>
+          {pricing.maxBags > 20 && (
+            <div className="wg-more-row">
+              <label htmlFor="bags-more">Above 20 bags</label>
+              <input
+                id="bags-more"
+                className="wg-more-input"
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                placeholder="e.g. 25"
+                value={bags > 20 ? String(bags) : moreBags}
+                onChange={(e) => {
+                  const digits = e.target.value.replace(/\D/g, "").slice(0, 4);
+                  setMoreBags(digits);
+                  const n = Number(digits);
+                  if (n >= 21 && n <= pricing.maxBags) setBags(n);
+                }}
+                onBlur={() => { if (bags <= 20) setMoreBags(""); }}
+              />
+            </div>
+          )}
           <p className="wg-muted">Minimum {pricing.minBags} bags. Total {fmtNaira(bags * pricing.pricePerBag)}, paid in cash at handover.</p>
         </section>
         <button className="wg-primary" onClick={() => setStep(2)}>

@@ -684,3 +684,12 @@ label.wg-row input[type="checkbox"] { margin: 0; }
 .wg-bottle-body { fill: none; stroke: var(--wg-line); stroke-width: 2; }
 .wg-bottle-cap { fill: var(--wg-line); }
 .wg-bottle-fill { fill: var(--wg-blue); opacity: 0.85; }
+
+/* Goal and streak celebration */
+.wg-water-celebrate { position: relative; overflow: hidden; border-radius: 14px; padding: 16px; background: var(--wg-tint); }
+.wg-water-celebrate p { margin: 0; }
+.wg-water-celebrate .wg-water-title { margin-bottom: 4px; }
+.wg-confetti { position: absolute; inset: 0; pointer-events: none; }
+.wg-confetti span { position: absolute; top: -12px; width: 8px; height: 12px; border-radius: 2px; animation: wg-confetti-fall 2.4s ease-in forwards; }
+@keyframes wg-confetti-fall { to { transform: translateY(200px) rotate(540deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wg-confetti { display: none; } }

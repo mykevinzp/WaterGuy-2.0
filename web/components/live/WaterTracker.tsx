@@ -4,20 +4,31 @@ import { api, type WaterStats } from "@/lib/api";
 import { useAccount } from "@/lib/useAccount";
 
 const DAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
+const STREAK_MILESTONES = [3, 7, 14, 30, 60, 100];
+const CONFETTI_COLORS = ["#1d4f6e", "#3fd68a", "#f2b84b", "#e76f51", "#9b8ec4"];
+const CONFETTI = Array.from({ length: 28 }, (_, i) => i);
+
+type Celebration = { title: string; body: string };
 
 // Yes, then count: asks "Did you drink water today?" until the first drink, then shows a bottle that fills
-// with each +1 tap. Target is 3 drinks a day; the streak counts consecutive days at target.
+// with each +1 tap. The target of 3 drinks is there to encourage regular drinking. Reaching it celebrates,
+// and a streak milestone adds a longer congratulation.
 export default function WaterTracker() {
   const { sb } = useAccount();
   const [stats, setStats] = useState<WaterStats | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [declined, setDeclined] = useState(false);
+  const [celebration, setCelebration] = useState<Celebration | null>(null);
 
   const load = useCallback(async () => {
     const r = await api.waterStats(sb);
-    if (r.ok) setStats(r.data);
-    else setError(r.error);
+    if (r.ok) {
+      setStats(r.data);
+      return r.data;
+    }
+    setError(r.error);
+    return null;
   }, [sb]);
 
   useEffect(() => {
@@ -26,12 +37,31 @@ export default function WaterTracker() {
     load();
   }, [load]);
 
+  // Clear the celebration after a few seconds.
+  useEffect(() => {
+    if (!celebration) return;
+    const t = setTimeout(() => setCelebration(null), 5000);
+    return () => clearTimeout(t);
+  }, [celebration]);
+
   async function drink() {
     setBusy(true);
     setError(null);
     const r = await api.logDrink(sb);
-    if (!r.ok) setError(r.error);
-    await load();
+    if (!r.ok) {
+      setError(r.error);
+      setBusy(false);
+      return;
+    }
+    const fresh = await load();
+    // Celebrate only on the drink that reaches the target, not on every extra drink after it.
+    if (fresh && r.data === fresh.target) {
+      setCelebration(
+        STREAK_MILESTONES.includes(fresh.streak)
+          ? { title: `Goal met. ${fresh.streak}-day streak!`, body: "Congratulations. Keep the streak going tomorrow." }
+          : { title: "Goal met today!", body: "3 drinks logged. Well done, keep it up." }
+      );
+    }
     setBusy(false);
   }
 
@@ -59,6 +89,24 @@ export default function WaterTracker() {
 
   return (
     <section className="wg-card wg-water" aria-label="Water progress">
+      {celebration && (
+        <div className="wg-water-celebrate" role="status">
+          <div className="wg-confetti" aria-hidden="true">
+            {CONFETTI.map((i) => (
+              <span
+                key={i}
+                style={{
+                  left: `${(i * 37) % 100}%`,
+                  animationDelay: `${(i % 6) * 0.12}s`,
+                  background: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+                }}
+              />
+            ))}
+          </div>
+          <p className="wg-water-title">{celebration.title}</p>
+          <p className="wg-muted">{celebration.body}</p>
+        </div>
+      )}
       <div className="wg-water-row">
         <svg width="48" height="96" viewBox="0 0 48 96" aria-hidden="true">
           <rect x="14" y="0" width="20" height="8" rx="3" className="wg-bottle-cap" />

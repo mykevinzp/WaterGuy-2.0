@@ -58,7 +58,7 @@ export default function HydrationReminder({ hydrationHours, hydrationOff }: { hy
       >
         <option value="default">Default schedule (recommended)</option>
         <option value="off">Off</option>
-        {HOURS.map((h) => <option key={h} value={h}>Every {h} hours</option>)}
+        {HOURS.map((h) => <option key={h} value={h}>{h === 12 ? "Every 12 hours (two reminders a day)" : `Every ${h} hours`}</option>)}
       </select>
       {message && <p className="wg-alarm-note" role="status">{message}</p>}
     </div>

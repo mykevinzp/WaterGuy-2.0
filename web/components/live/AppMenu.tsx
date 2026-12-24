@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import AccountPanel from "@/components/live/AccountPanel";
@@ -81,7 +82,7 @@ export default function AppMenu({ onSignOut, role, profile }: { onSignOut: () =>
           {view === "menu" && (
             <>
               <div className="wg-menu-head">
-                <span className="wg-menu-avatar"><img src="/intro-icon.png" alt="" width={56} height={56} /></span>
+                <span className="wg-menu-avatar"><Image src="/intro-icon.png" alt="" width={56} height={56} /></span>
                 <div>
                   <p className="wg-menu-name">Water Guy</p>
                   <p className="wg-muted">{role === "supplier" ? "Supplier account" : "Customer account"}</p>

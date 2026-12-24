@@ -212,6 +212,7 @@ function OrderForm({
   const pricing = usePricing();
   const [bags, setBags] = useState(10);
   const [moreBags, setMoreBags] = useState("");
+  const chooseBags = (n: number) => { setBags(n); setMoreBags(n > 20 ? String(n) : ""); };
   const [landmark, setLandmark] = useState("");
   const [accessNote, setAccessNote] = useState("");
   const [localError, setLocalError] = useState<string | null>(null);
@@ -271,12 +272,12 @@ function OrderForm({
             <span className="wg-strong">Bags</span>
             <span className="wg-muted">{fmtNaira(pricing.pricePerBag)} a bag</span>
           </div>
-          <BagStepper value={bags} onChange={setBags} min={pricing.minBags} max={pricing.maxBags} />
+          <BagStepper value={bags} onChange={chooseBags} min={pricing.minBags} max={pricing.maxBags} />
           <div className="wg-chips">
             {[5, 10, 20]
               .filter((n) => n >= pricing.minBags && n <= pricing.maxBags)
               .map((n) => (
-                <button key={n} type="button" className="wg-chip" aria-pressed={bags === n} onClick={() => setBags(n)}>
+                <button key={n} type="button" className="wg-chip" aria-pressed={bags === n} onClick={() => chooseBags(n)}>
                   {n} bags
                 </button>
               ))}
@@ -291,14 +292,17 @@ function OrderForm({
                 inputMode="numeric"
                 pattern="[0-9]*"
                 placeholder="e.g. 25"
-                value={bags > 20 ? String(bags) : moreBags}
+                value={moreBags}
                 onChange={(e) => {
                   const digits = e.target.value.replace(/\D/g, "").slice(0, 4);
                   setMoreBags(digits);
                   const n = Number(digits);
                   if (n >= 21 && n <= pricing.maxBags) setBags(n);
                 }}
-                onBlur={() => { if (bags <= 20) setMoreBags(""); }}
+                onBlur={() => {
+                  const n = Number(moreBags);
+                  if (!(n >= 21 && n <= pricing.maxBags)) setMoreBags(bags > 20 ? String(bags) : "");
+                }}
               />
             </div>
           )}

@@ -669,3 +669,18 @@ label.wg-row input[type="checkbox"] { margin: 0; }
 .wg-more-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
 .wg-more-row label { margin: 0; font-size: 14px; font-weight: 500; color: var(--wg-mut); }
 .wg-more-input { width: 112px; min-height: 44px; padding: 8px 12px; text-align: center; font-size: 16px; font-weight: 600; border-radius: 14px; }
+
+/* Water tracker (yes, then count) */
+.wg-water { margin: 16px 0; display: grid; gap: 12px; }
+.wg-water-title { font-size: 20px; font-weight: 600; margin: 0; }
+.wg-water-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.wg-water-primary { background: var(--wg-blue); color: var(--wg-on-blue); border: 0; border-radius: 14px; padding: 14px; font-size: 16px; font-weight: 600; cursor: pointer; }
+.wg-water-primary:disabled { opacity: 0.6; }
+.wg-water-row { display: flex; gap: 16px; align-items: center; }
+.wg-water-count { margin: 0; font-size: 16px; font-weight: 600; }
+.wg-water-week { display: flex; gap: 6px; }
+.wg-water-dot { flex: 1; text-align: center; font-size: 12px; padding: 6px 0; border-radius: 999px; border: 1px solid var(--wg-line); color: var(--wg-mut); }
+.wg-water-dot-met { background: var(--wg-blue); color: var(--wg-on-blue); border-color: var(--wg-blue); }
+.wg-bottle-body { fill: none; stroke: var(--wg-line); stroke-width: 2; }
+.wg-bottle-cap { fill: var(--wg-line); }
+.wg-bottle-fill { fill: var(--wg-blue); opacity: 0.85; }

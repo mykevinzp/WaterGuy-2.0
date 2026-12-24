@@ -4,6 +4,15 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 export type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 
+export type WaterStats = {
+  today: number;
+  target: number;
+  streak: number;
+  week: { day: string; drinks: number; met: boolean }[];
+  metThisWeek: number;
+  metThisMonth: number;
+};
+
 async function call<T>(
   sb: SupabaseClient,
   fn: string,
@@ -92,6 +101,8 @@ export const api = {
     call<null>(sb, "set_hydration_reminder", { p_hours: hours }),
   setHydrationDefault: (sb: SupabaseClient) =>
     call<null>(sb, "set_hydration_default"),
+  logDrink: (sb: SupabaseClient) => call<number>(sb, "log_drink"),
+  waterStats: (sb: SupabaseClient) => call<WaterStats>(sb, "my_water_stats"),
   listAddresses: (sb: SupabaseClient) => call<SavedAddress[]>(sb, "list_saved_addresses"),
   addAddress: (sb: SupabaseClient, input: AddressInput, makeDefault: boolean) =>
     call<string>(sb, "add_saved_address", {

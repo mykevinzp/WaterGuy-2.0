@@ -582,3 +582,16 @@ label.wg-row input[type="checkbox"], label.check input[type="checkbox"] { width:
 .wg-intro { background: linear-gradient(180deg, rgba(255, 255, 255, .24) 0%, rgba(255, 255, 255, 0) 45%), var(--lime); }
 .wg-intro-logo-card { background: linear-gradient(160deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .15)) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 18px 40px rgba(0, 20, 40, .25) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .wg-intro-cta { background: linear-gradient(180deg, #ffffff 0%, #dcecf7 100%) !important; box-shadow: inset 0 1px 0 #ffffff, 0 10px 22px rgba(0, 20, 40, .25); }
+
+/* Menu: the rating card keeps clear space above the divided menu rows. */
+.wg-menu-rating { margin: 0 0 20px; }
+.wg-menu-rating .wg-panel { margin: 0; }
+
+/* Auth screens are always light: reset surface tokens and form control scheme (fixes dark inputs in private/dark-system sessions). */
+:root .wg-app.wg-auth, :root .wg-app.wg-auth.wg-supplier { color-scheme: light; --wg-surface: #ffffff; --wg-error-bg: #faf3f3; --wg-sand-tint: #f7f0e3; }
+:root .wg-app.wg-auth input, :root .wg-app.wg-auth select, :root .wg-app.wg-auth textarea { background: #ffffff; color: #0c2b4e; }
+:root .wg-app.wg-auth.wg-supplier input, :root .wg-app.wg-auth.wg-supplier select, :root .wg-app.wg-auth.wg-supplier textarea { color: #123c3a; }
+
+/* Intro: logo sits directly on the blue, no white card. */
+.wg-intro-logo-card { background: transparent !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+.wg-intro-logo-card img { filter: drop-shadow(0 18px 28px rgba(0, 20, 40, .38)); }

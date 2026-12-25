@@ -102,6 +102,7 @@ export const api = {
   setHydrationDefault: (sb: SupabaseClient) =>
     call<null>(sb, "set_hydration_default"),
   logDrink: (sb: SupabaseClient) => call<number>(sb, "log_drink"),
+  snoozeHydration: (sb: SupabaseClient) => call<string>(sb, "snooze_hydration"),
   waterStats: (sb: SupabaseClient) => call<WaterStats>(sb, "my_water_stats"),
   listAddresses: (sb: SupabaseClient) => call<SavedAddress[]>(sb, "list_saved_addresses"),
   addAddress: (sb: SupabaseClient, input: AddressInput, makeDefault: boolean) =>

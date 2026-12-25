@@ -48,14 +48,22 @@ export default function WaterTracker() {
     return () => clearTimeout(t);
   }, [celebration]);
 
-  async function drink() {
+  // "Not yet": hide the prompt and ask the server to remind again in 15 minutes.
+  // The card hides even if the request fails.
+  function snooze() {
+    setDeclined(true);
+    void api.snoozeHydration(sb);
+  }
+
+  // Returns true when the drink was logged.
+  async function drink(): Promise<boolean> {
     setBusy(true);
     setError(null);
     const r = await api.logDrink(sb);
     if (!r.ok) {
       setError(r.error);
       setBusy(false);
-      return;
+      return false;
     }
     const fresh = await load();
     // Celebrate only on the drink that reaches the target, not on every extra drink after it.
@@ -67,6 +75,7 @@ export default function WaterTracker() {
       );
     }
     setBusy(false);
+    return true;
   }
 
   if (!stats) return null;
@@ -90,8 +99,8 @@ export default function WaterTracker() {
               {stats.today === 0 ? "Tap yes to start your count. Aim for 3 drinks a day." : `You have ${stats.today} today. Tap yes to add one more.`}
             </p>
             <div className="wg-water-actions">
-              <button type="button" className="wg-water-yes" onClick={drink} disabled={busy}>Yes</button>
-              <button type="button" className="wg-btn-outline" onClick={() => setDeclined(true)} disabled={busy}>Not yet</button>
+              <button type="button" className="wg-water-yes" disabled={busy} onClick={() => drink().then((ok) => { if (ok) setDeclined(true); })}>Yes</button>
+              <button type="button" className="wg-btn-outline" onClick={snooze} disabled={busy}>Not yet</button>
             </div>
           </div>
         </div>

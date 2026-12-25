@@ -20,20 +20,20 @@ export default function CustomerPage() {
 
   if (state.status === "error") {
     return (
-      <div className="wg-app wg-supplier"><div className="wg-screen">
+      <div className="wg-app"><div className="wg-screen">
         <ErrorPanel message={state.error} onRetry={() => location.reload()} />
       </div></div>
     );
   }
   if (state.status !== "ready" || state.profile.role !== "customer") {
-    return <div className="wg-app wg-supplier"><div className="wg-screen"><p className="wg-muted">Loading…</p></div></div>;
+    return <div className="wg-app"><div className="wg-screen"><p className="wg-muted">Loading…</p></div></div>;
   }
 
   const { houseNo, street } = state.profile;
   const address = [houseNo, street].filter(Boolean).join(", ");
 
   return (
-    <div className="wg-app wg-supplier">
+    <div className="wg-app">
       <div className="wg-screen">
         <CustomerLive address={address || undefined} onSignOut={signOut} hydrationHours={state.profile.hydrationHours} hydrationOff={state.profile.hydrationOff} />
       </div>

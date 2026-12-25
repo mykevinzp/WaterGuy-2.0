@@ -33,7 +33,7 @@ Repo: mykevinzp/WaterGuy-2.0. Review based on the current `main` branch (HEAD `8
 - Depth on the bottle and day tiles; "Request water" title moved inside its card and centred (a15e86c).
 - Water tracker shows only on the home step, not on "Where do we bring it?" or on the active-request screen (0a336cc).
 - "Where do we bring it?" title moved inside its card and centred (0a336cc).
-- The current tree does not contain a `web/app/water` route. Treat the `/water` detail-page claim as stale until that route is restored.
+- The `/water` detail route is present in `web/app/water/page.tsx`; verify its longer-history data against the deployed schema before launch.
 
 - Account profile now shows the signed-in customer name and email in Account settings.\n- Added GitHub Actions checks for the web lint and production build.\n\n## Open UI items
 - Verify on a phone (logged-in screens cannot be rendered in the sandbox): water tracker on home (bottle and day-tile depth, button text, title), /water page (layout, bars, +1 drink), header icons, menu, history, alerts, ratings, reminder bubble, drop-pin and share-pin, taken-request cards, progress steps, bag chips and stepper depth, above-20 box, account address form alignment, admin confirm sheet, supplier sign-up in incognito.

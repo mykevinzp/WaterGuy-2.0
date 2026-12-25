@@ -29,8 +29,8 @@ export default function WaterTracker() {
     const r = await api.waterStats(sb);
     if (r.ok) {
       setStats(r.data);
-      // A running "Not yet" snooze keeps the prompt hidden, on any device.
-      if (r.data.snoozedUntil && Date.parse(r.data.snoozedUntil) > Date.now()) setDeclined(true);
+      // A running "Not yet" snooze, or a "Yes" since the last prompt, keeps the prompt hidden on any device.
+      if (r.data.promptAnswered || (r.data.snoozedUntil && Date.parse(r.data.snoozedUntil) > Date.now())) setDeclined(true);
       return r.data;
     }
     setError(r.error);

@@ -45,6 +45,23 @@ begin
   perform pg_temp.chk_eq(v_count, 1, 'expired snooze sends one prompt');
   perform pg_temp.chk_eq((select hydration_snooze_until from public.profiles where id = c) is null, true, 'expired snooze is cleared');
 
+  -- Answering Yes hides the prompt until the next scheduled prompt.
+  update public.notifications set created_at = now() - interval '1 hour'
+   where user_id = c and kind = 'HYDRATION';
+  perform set_config('request.jwt.claim.sub', c::text, false);
+  set local role authenticated;
+  perform public.log_drink();
+  v_stats := public.my_water_stats();
+  reset role;
+  perform pg_temp.chk_eq((v_stats->>'promptAnswered')::boolean, true, 'drink after the last prompt answers it');
+  update public.notifications set created_at = now() + interval '1 minute'
+   where user_id = c and kind = 'HYDRATION';
+  perform set_config('request.jwt.claim.sub', c::text, false);
+  set local role authenticated;
+  v_stats := public.my_water_stats();
+  reset role;
+  perform pg_temp.chk_eq((v_stats->>'promptAnswered')::boolean, false, 'a newer prompt shows again');
+
   -- Next run: nothing more.
   v_sent := public.send_hydration_reminders();
   select count(*) into v_count from public.notifications where user_id = c and kind = 'HYDRATION';

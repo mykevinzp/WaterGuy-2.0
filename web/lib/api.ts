@@ -12,6 +12,7 @@ export type WaterStats = {
   metThisWeek: number;
   metThisMonth: number;
   snoozedUntil?: string | null;
+  promptAnswered?: boolean;
 };
 
 async function call<T>(

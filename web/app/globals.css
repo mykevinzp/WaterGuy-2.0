@@ -505,12 +505,18 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 /* Full-screen alerts page */
 .wg-alerts-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin-top: 14px; }
 .wg-alerts-title { margin: 0; font-size: 20px; font-weight: 600; color: var(--wg-ink); text-align: center; }
-.wg-alerts-list { list-style: none; margin: 16px 0 0; padding: 0; }
-.wg-alert { padding: 14px 0; border-bottom: 1px solid var(--wg-line); }
-.wg-alert-text { margin: 0; color: var(--wg-ink); font-size: 15px; line-height: 1.45; }
-.wg-alert-time { margin: 4px 0 0; color: var(--wg-mut); font-size: 12px; }
-.wg-alert-new .wg-alert-text { font-weight: 700; }
-.wg-alert-new { border-left: 3px solid var(--wg-blue); padding-left: 12px; }
+/* Alert cards: surface, hairline and depth from the project tokens. Unread cards get a blue edge. */
+.wg-alerts-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.wg-alert { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; padding: 14px 16px 14px 18px; overflow: hidden; background: var(--wg-surface); border: 1px solid var(--wg-line); border-radius: 14px; box-shadow: inset 0 1px 0 var(--wg-hi), 0 3px 0 -1px var(--wg-lip), 0 8px 14px -10px var(--wg-drop); }
+.wg-alert::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--wg-line); }
+.wg-alert-new::before { background: var(--wg-blue); }
+.wg-alert-icon { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--wg-tint); color: var(--wg-blue); }
+.wg-alert-body { min-width: 0; }
+.wg-alert-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.wg-alert-title { margin: 0; font-size: 15px; font-weight: 600; color: var(--wg-ink); line-height: 1.35; }
+.wg-alert-new .wg-alert-title { font-weight: 700; }
+.wg-alert-time { color: var(--wg-mut); font-size: 12px; white-space: nowrap; }
+.wg-alert-text { margin: 4px 0 0; color: var(--wg-mut); font-size: 14px; line-height: 1.45; }
 
 /* Side menu, styled as icon rows with chevrons */
 .wg-menu-head { display: flex; align-items: center; gap: 14px; padding: 8px 0 16px; }

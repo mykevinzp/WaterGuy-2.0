@@ -1,5 +1,4 @@
 "use client";
-import Splash from "@/components/Splash";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -57,7 +56,7 @@ export default function WaterPage() {
   if (!ready || !stats) {
     return (
       <div className="wg-app"><div className="wg-screen">
-        {error ? <p role="alert" className="wg-muted">{error}</p> : <Splash inline />}
+        {error ? <p role="alert" className="wg-muted">{error}</p> : <p className="wg-muted">Loading…</p>}
       </div></div>
     );
   }

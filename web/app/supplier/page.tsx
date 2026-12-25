@@ -1,5 +1,4 @@
 "use client";
-import Splash from "@/components/Splash";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { ErrorPanel } from "@/components/Brand";
@@ -25,7 +24,7 @@ export default function SupplierPage() {
     );
   }
   if (state.status !== "ready" || state.profile.role !== "supplier") {
-    return <Splash />;
+    return <div className="wg-app wg-supplier"><div className="wg-screen"><p className="wg-muted">Loading…</p></div></div>;
   }
 
   return (

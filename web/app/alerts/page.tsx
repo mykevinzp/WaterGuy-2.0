@@ -1,5 +1,4 @@
 "use client";
-import Splash from "@/components/Splash";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -76,7 +75,7 @@ export default function AlertsPage() {
     return <div className="wg-app"><div className="wg-screen"><ErrorPanel message={state.error} onRetry={() => location.reload()} /></div></div>;
   }
   if (state.status !== "ready") {
-    return <Splash />;
+    return <div className="wg-app"><div className="wg-screen"><p className="wg-muted">Loading…</p></div></div>;
   }
 
   const back = homeFor(state.profile.role);

@@ -44,7 +44,7 @@ Repo: mykevinzp/WaterGuy-2.0. Review based on the current `main` branch (HEAD `8
 - Offered, not answered: a longer water history (30-day chart, longest streak) on /water needs a new database function (backend).
 
 ## Backend (tracked in the backend chat, not here)
-- No `0020` migration is present in the current repository. Confirm the deployed Supabase schema matches the home-screen water tracker before relying on hydration data.
+- Migrations through `0020` are present in the current repository. Confirm they are applied to the deployed Supabase project before relying on hydration data.
 - Supplier distance not showing on acceptance cards. Migration 0014 applied. Pending: supplier profile loc_at freshness and order lat/lng checks.
 - Migrations 0009 and 0015 are present in the repository; confirm they have been applied to the deployed Supabase project.
 - Firebase push delivery is implemented in the repository; verify production Firebase and Supabase credentials on the deployed app.

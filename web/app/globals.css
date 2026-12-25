@@ -770,7 +770,10 @@ button, input, select, textarea { font-family: inherit; }
 .wg-water-celebrate { background: var(--wg-tint); }
 .wg-menu-row { min-height: 58px; }
 .wg-drawer { border-radius: 0 20px 20px 0; }
-.wg-drawer-head { padding: 18px 0; }
+.wg-drawer-head { padding: 20px 20px 22px; }
+.wg-drawer-head .wg-bell-close { margin-right: 2px; }
+.wg-drawer-body { padding-top: 20px; }
+.wg-menu-head { padding-top: 4px; padding-bottom: 20px; }
 .wg-app .wg-panel,
 .wg-app .wg-primary,
 .wg-app .wg-ghost,
@@ -793,6 +796,21 @@ button, input, select, textarea { font-family: inherit; }
   .wg-title { font-size: 28px; }
   .wg-steps li { padding-left: 38px; }
 }
+
+/* Hydration stays first, but is deliberately compact so the delivery card remains one thumb away. */
+.wg-water { gap: 6px; padding: 11px 12px; margin-top: 10px; box-shadow: none; }
+.wg-water-head-title { font-size: 15px; }
+.wg-water-head-count { font-size: 12px; }
+.wg-water-row { gap: 8px; }
+.wg-water-row > svg { width: 32px; height: 64px; flex: 0 0 32px; }
+.wg-water-count { font-size: 13px; line-height: 1.25; }
+.wg-water-info .wg-muted { font-size: 12px; line-height: 1.25; }
+.wg-water-week { gap: 3px; margin-top: 1px; }
+.wg-water .wg-tile { max-width: 30px; border-radius: 10px; }
+.wg-water .wg-tile-day { font-size: 9px; }
+.wg-water .wg-primary { min-height: 40px; margin-top: 3px; font-size: 14px; }
+.wg-water .wg-ghost { min-height: 32px; margin-top: 0; font-size: 13px; }
+.wg-water-celebrate { padding: 10px; }
 
 @media (prefers-reduced-motion: reduce) {
   .wg-primary:hover:not(:disabled) { filter: none; }

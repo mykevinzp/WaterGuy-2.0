@@ -130,7 +130,6 @@ export default function WaterTracker() {
         <div className="wg-water-info">
           <p className="wg-water-count">{stats.today} {stats.today === 1 ? "drink" : "drinks"} today{met ? " ✓ goal met" : ` · goal ${stats.target}`}</p>
           <p className="wg-muted">Streak: {stats.streak} {stats.streak === 1 ? "day" : "days"}</p>
-          <p className="wg-muted">{stats.metThisWeek} of 7 days met this week</p>
         </div>
       </div>
       {/* Last 7 Lagos days, oldest first, so the last entry is today. Met = check, partial = water level, today = count. */}

@@ -10,6 +10,7 @@ import AppMenu from "@/components/live/AppMenu";
 import { api, type Result, type SupplierBoard, type SupplierJob } from "@/lib/api";
 import { fmtNaira } from "@/lib/mock";
 import { useAccount } from "@/lib/useAccount";
+import Splash from "@/components/Splash";
 
 const ACTIVE = ["ACCEPTED", "EN_ROUTE", "ARRIVED"];
 
@@ -94,7 +95,7 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
   }
 
   if (loadError && !board) return <ErrorPanel message={loadError} onRetry={load} />;
-  if (!board) return <p className="wg-muted">Loading…</p>;
+  if (!board) return <Splash inline />;
 
   const jobs = board.jobs.filter((j) => ACTIVE.includes(j.status));
   const err = actionError ? <p className="wg-err">{actionError}</p> : null;

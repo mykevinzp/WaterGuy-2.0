@@ -1,4 +1,5 @@
 "use client";
+import Splash from "@/components/Splash";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { ErrorPanel } from "@/components/Brand";
@@ -24,7 +25,7 @@ export default function CustomerPage() {
     );
   }
   if (state.status !== "ready" || state.profile.role !== "customer") {
-    return <div className="wg-app"><div className="wg-screen"><p className="wg-muted">Loading…</p></div></div>;
+    return <Splash />;
   }
 
   const { houseNo, street } = state.profile;

@@ -1,4 +1,5 @@
 "use client";
+import Splash from "@/components/Splash";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -25,7 +26,7 @@ export default function HistoryPage() {
     );
   }
   if (state.status !== "ready" || state.profile.role === "admin") {
-    return <div className="wg-app"><div className="wg-screen"><p className="wg-muted">Loading…</p></div></div>;
+    return <Splash />;
   }
 
   const role = state.profile.role === "supplier" ? "supplier" : "customer";

@@ -93,6 +93,15 @@ export default function WaterTracker() {
 
   return (
     <section className="wg-panel wg-water" aria-label="Water progress">
+      <div className="wg-water-head">
+        <h2 className="wg-water-head-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.5C8 8 5.5 11.5 5.5 14.8a6.5 6.5 0 0 0 13 0C18.5 11.5 16 8 12 2.5z" fill="var(--wg-water)" />
+          </svg>
+          Drink water
+        </h2>
+        <span className="wg-water-head-count" aria-label={`${stats.metThisWeek} of 7 days met`}>{stats.metThisWeek}/7</span>
+      </div>
       {celebration && (
         <div className="wg-water-celebrate" role="status">
           <div className="wg-confetti" aria-hidden="true">
@@ -124,24 +133,33 @@ export default function WaterTracker() {
           <p className="wg-muted">{stats.metThisWeek} of 7 days met this week</p>
         </div>
       </div>
+      {/* Last 7 Lagos days, oldest first, so the last entry is today. Met = check, partial = water level, today = count. */}
       <div className="wg-water-week" aria-label="Last 7 days">
-        {/* The server returns the last 7 Lagos days in order, so the last entry is today. */}
         {stats.week.map((d, i) => {
           const isToday = i === stats.week.length - 1;
-          const cls = ["wg-water-dot", d.met ? "wg-water-dot-met" : "", isToday ? "wg-water-dot-today" : ""].join(" ").trim();
+          const state = d.met ? "met" : d.drinks > 0 ? "partial" : "empty";
+          const fillPct = Math.min(d.drinks / stats.target, 1) * 100;
           return (
-            <span
-              key={d.day}
-              className={cls}
-              aria-current={isToday ? "date" : undefined}
-              title={`${d.day}: ${d.drinks} ${d.drinks === 1 ? "drink" : "drinks"}${isToday ? " (today)" : ""}`}
-            >
-              {DAY_LABELS[new Date(d.day + "T00:00:00Z").getUTCDay()]}
-            </span>
+            <div key={d.day} className="wg-tile-wrap">
+              <span
+                className={`wg-tile wg-tile-${state}${isToday ? " wg-tile-today" : ""}`}
+                aria-current={isToday ? "date" : undefined}
+                title={`${d.day}: ${d.drinks} ${d.drinks === 1 ? "drink" : "drinks"}${isToday ? " (today)" : ""}`}
+              >
+                {state !== "empty" && <i className="wg-tile-fill" style={{ height: `${state === "met" ? 100 : fillPct}%` }} />}
+                {isToday ? (
+                  <b className="wg-tile-num">{d.drinks}</b>
+                ) : d.met ? (
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                ) : null}
+              </span>
+              <span className="wg-tile-day">{DAY_LABELS[new Date(d.day + "T00:00:00Z").getUTCDay()]}</span>
+            </div>
           );
         })}
       </div>
-      <p className="wg-muted wg-water-legend">Filled: goal met · Outlined: today</p>
       <button type="button" className="wg-primary" onClick={drink} disabled={busy}>+1 drink</button>
       <Link href="/water" className="wg-ghost wg-linkbtn">Water details</Link>
       {error && <p role="alert" className="wg-muted">{error}</p>}

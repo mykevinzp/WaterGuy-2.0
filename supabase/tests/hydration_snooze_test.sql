@@ -17,6 +17,7 @@ declare
   v_sent int;
   v_count int;
   v_until timestamptz;
+  v_stats jsonb;
 begin
   -- Customer on the 12-hour interval, just reminded, so the interval loop stays quiet.
   insert into auth.users (id) values (c);
@@ -27,7 +28,9 @@ begin
   perform set_config('request.jwt.claim.sub', c::text, false);
   set local role authenticated;
   v_until := public.snooze_hydration();
+  v_stats := public.my_water_stats();
   reset role;
+  perform pg_temp.chk_eq(v_stats->>'snoozedUntil' is not null, true, 'water stats report the running snooze');
   perform pg_temp.chk_eq(v_until > now() + interval '14 minutes', true, 'snooze sets a time about 15 minutes ahead');
 
   -- Still snoozed: nothing sent.

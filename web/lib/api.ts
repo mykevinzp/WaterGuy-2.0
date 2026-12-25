@@ -11,6 +11,7 @@ export type WaterStats = {
   week: { day: string; drinks: number; met: boolean }[];
   metThisWeek: number;
   metThisMonth: number;
+  snoozedUntil?: string | null;
 };
 
 async function call<T>(

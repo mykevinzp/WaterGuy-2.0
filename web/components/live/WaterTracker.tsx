@@ -29,6 +29,8 @@ export default function WaterTracker() {
     const r = await api.waterStats(sb);
     if (r.ok) {
       setStats(r.data);
+      // A running "Not yet" snooze keeps the prompt hidden, on any device.
+      if (r.data.snoozedUntil && Date.parse(r.data.snoozedUntil) > Date.now()) setDeclined(true);
       return r.data;
     }
     setError(r.error);
@@ -40,6 +42,7 @@ export default function WaterTracker() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     load();
   }, [load]);
+
 
   // Clear the celebration after a few seconds.
   useEffect(() => {

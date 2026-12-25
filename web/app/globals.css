@@ -718,3 +718,89 @@ label.wg-row input[type="checkbox"] { margin: 0; }
 .wg-tile-today { outline: 2px solid var(--wg-water); outline-offset: 2px; }
 .wg-tile-day { font-size: 11px; color: var(--wg-mut); }
 @media (prefers-reduced-motion: reduce) { .wg-tile-fill { transition: none; } }
+
+/* Impeccable redesign pass: calm utility shell, clearer hierarchy, and fewer competing surfaces. */
+:root {
+  --wg-radius: 14px;
+  --wg-screen-gutter: 18px;
+  --wg-shadow-soft: 0 18px 36px -24px rgba(28, 27, 25, .42);
+  --wg-shadow-lift: 0 10px 22px -16px rgba(28, 27, 25, .38);
+}
+
+body { font-family: "Archivo Variable", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); }
+button, input, select, textarea { font-family: inherit; }
+::selection { background: var(--wg-blue, #1d4f6e); color: #fff; }
+
+.wg-app {
+  letter-spacing: -0.005em;
+  background: var(--wg-bg);
+}
+.wg-screen { padding: 12px var(--wg-screen-gutter) 40px; }
+.wg-brand-row { position: sticky; top: 0; z-index: 10; margin: -12px calc(var(--wg-screen-gutter) * -1) 8px; padding: 14px var(--wg-screen-gutter) 10px; background: var(--wg-bg); }
+.wg-bell-btn, .wg-theme, .wg-alarm { border-radius: 12px; }
+.wg-bell-btn:hover, .wg-theme:hover, .wg-alarm:hover { background: var(--wg-tint); }
+.wg-panel { border-radius: var(--wg-radius); padding: 18px; margin-top: 14px; box-shadow: var(--wg-shadow-soft); }
+.wg-title { font-size: clamp(28px, 8vw, 34px); letter-spacing: -0.035em; }
+.wg-card-title, .wg-h2, .wg-section { letter-spacing: -0.02em; }
+.wg-muted { line-height: 1.5; }
+.wg-strong { font-weight: 650; }
+.wg-primary { border-radius: var(--wg-radius); min-height: 52px; font-size: 16px; box-shadow: var(--wg-shadow-lift); }
+.wg-primary:hover:not(:disabled) { filter: brightness(1.04); }
+.wg-primary:active:not(:disabled) { transform: translateY(2px); }
+.wg-ghost, .wg-chip, .wg-round, .wg-status, .wg-link-btn,
+.wg-steps li, .wg-water-primary, .wg-water-celebrate, .wg-key,
+.wg-stars button, .wg-tile, .wg-pin span { border-radius: var(--wg-radius); }
+.wg-ghost { font-weight: 600; background: transparent; border-color: transparent; color: var(--wg-blue); }
+.wg-ghost:hover { background: var(--wg-tint); }
+.wg-chips { gap: 10px; }
+.wg-chip { min-height: 44px; }
+.wg-stepper { margin: 14px 0 4px; }
+.wg-stepper-value, .wg-count { letter-spacing: -0.04em; }
+.wg-steps { gap: 8px; }
+.wg-steps li { box-shadow: var(--wg-shadow-lift); }
+.wg-today { border: 0; background: var(--wg-blue); color: var(--wg-on-blue, #fff); box-shadow: 0 18px 30px -20px var(--wg-blue); }
+.wg-today .wg-muted, .wg-today .wg-strong, .wg-today .wg-h2 { color: inherit; }
+.wg-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.wg-metric { padding: 12px 0; border-top: 1px solid var(--wg-line); }
+.wg-metric b { margin-top: 2px; font-size: 20px; letter-spacing: -0.025em; }
+.wg-history-more { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--wg-line); }
+.wg-bars { height: 120px; gap: 10px; }
+.wg-bar-fill { border-radius: 6px 6px 3px 3px; }
+.wg-water { background: color-mix(in srgb, var(--wg-surface) 92%, var(--wg-tint)); }
+.wg-water-celebrate { background: var(--wg-tint); }
+.wg-menu-row { min-height: 58px; }
+.wg-drawer { border-radius: 0 20px 20px 0; }
+.wg-drawer-head { padding: 18px 0; }
+.wg-app .wg-panel,
+.wg-app .wg-primary,
+.wg-app .wg-ghost,
+.wg-app .wg-chip,
+.wg-app .wg-status,
+.wg-app .wg-link-btn,
+.wg-app .wg-option,
+.wg-app .wg-key,
+.wg-app .wg-stars button,
+.wg-app .wg-tile,
+.wg-app .wg-pin span,
+.wg-app input,
+.wg-app select,
+.wg-app textarea { border-radius: var(--wg-radius); }
+
+@media (max-width: 380px) {
+  .wg-screen { padding-left: 14px; padding-right: 14px; }
+  .wg-brand-row { margin-left: -14px; margin-right: -14px; padding-left: 14px; padding-right: 14px; }
+  .wg-panel { padding: 15px; }
+  .wg-title { font-size: 28px; }
+  .wg-steps li { padding-left: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wg-primary:hover:not(:disabled) { filter: none; }
+  .wg-primary:active:not(:disabled),
+  .wg-chip:active,
+  .wg-round:active:not(:disabled) { transform: none; }
+}
+
+@media (min-width: 600px) and (pointer: fine) {
+  body { background: var(--frame); }
+}

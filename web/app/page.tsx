@@ -23,8 +23,10 @@ export default function IntroPage() {
     setExiting(true);
     setTimeout(() => { setStep(next); setExiting(false); }, SWAP_MS);
   }
-  const last = step === 1;
   const settled = state.status !== "loading" && state.status !== "ready";
+  // While the account check runs, the words screen shows with no controls. Once known, the icon screen runs as usual.
+  const words = step === 1 || !settled;
+  const finalStep = step === 1 && settled;
 
   // Signed-in users go straight to their own screen.
   useEffect(() => {
@@ -51,11 +53,11 @@ export default function IntroPage() {
   return (
     <div className={leaving ? "wg-intro is-leaving" : exiting ? "wg-intro is-exiting" : "wg-intro"} onPointerDown={() => setPaused(true)}>
       <div className="wg-intro-top">
-        {!last && <button className="wg-intro-skip" onClick={() => goTo(1)}>Skip</button>}
+        {!words && <button className="wg-intro-skip" onClick={() => goTo(1)}>Skip</button>}
       </div>
 
       {/* key replays the entrance animation each time the slide changes. */}
-      {!last ? (
+      {!words ? (
         <section key="icon" className="wg-intro-slide" aria-label="Water Guy">
           <Image src="/intro-icon.png" width={512} height={512} alt="Water Guy app icon" className="wg-appicon" />
         </section>
@@ -75,10 +77,10 @@ export default function IntroPage() {
 
       <div key={`foot-${step}`} className="wg-intro-foot">
         <div className="wg-dots" aria-hidden="true">
-          <span className={!last ? "on" : ""} />
-          <span className={last ? "on" : ""} />
+          <span className={!words ? "on" : ""} />
+          <span className={words ? "on" : ""} />
         </div>
-        {!last ? null : (
+        {finalStep && (
           <>
             <Link href="/sign-up" className="wg-intro-cta">Get started</Link>
             <Link href="/sign-in" className="wg-intro-link">I already have an account</Link>

@@ -71,28 +71,31 @@ export default function WaterTracker() {
 
   if (!stats) return null;
 
-  // Before the first drink today, ask the yes/no question (unless declined this visit).
-  if (stats.today === 0) {
-    if (declined) return null;
-    return (
-      <section className="wg-panel wg-water" aria-label="Water check">
-        <h2 className="wg-water-title">Did you drink water today?</h2>
-        <p className="wg-muted">Tap yes to start your count. Aim for 3 drinks a day.</p>
-        <div className="wg-water-actions">
-          <button type="button" className="wg-primary" onClick={drink} disabled={busy}>Yes</button>
-          <button type="button" className="wg-btn-outline" onClick={() => setDeclined(true)} disabled={busy}>No</button>
-        </div>
-        {error && <p role="alert" className="wg-muted">{error}</p>}
-      </section>
-    );
-  }
-
   const fillH = 80 * (Math.min(stats.today, BOTTLE_MAX) / BOTTLE_MAX);
   const goalY = 96 - 8 - 80 * (stats.target / BOTTLE_MAX);
   const met = stats.today >= stats.target;
 
   return (
     <section className="wg-panel wg-water" aria-label="Water progress">
+      {!declined && (
+        <div className="wg-alert wg-alert-new wg-water-prompt">
+          <span className="wg-alert-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z" />
+            </svg>
+          </span>
+          <div className="wg-alert-body">
+            <p className="wg-alert-title">Did you drink water?</p>
+            <p className="wg-alert-text">
+              {stats.today === 0 ? "Tap yes to start your count. Aim for 3 drinks a day." : `You have ${stats.today} today. Tap yes to add one more.`}
+            </p>
+            <div className="wg-water-actions">
+              <button type="button" className="wg-primary" onClick={drink} disabled={busy}>Yes</button>
+              <button type="button" className="wg-btn-outline" onClick={() => setDeclined(true)} disabled={busy}>Not now</button>
+            </div>
+          </div>
+        </div>
+      )}
       <div className="wg-water-head">
         <h2 className="wg-water-head-title">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">

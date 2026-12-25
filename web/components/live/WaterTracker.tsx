@@ -125,12 +125,23 @@ export default function WaterTracker() {
         </div>
       </div>
       <div className="wg-water-week" aria-label="Last 7 days">
-        {stats.week.map((d) => (
-          <span key={d.day} className={d.met ? "wg-water-dot wg-water-dot-met" : "wg-water-dot"} title={`${d.day}: ${d.drinks}`}>
-            {DAY_LABELS[new Date(d.day + "T00:00:00Z").getUTCDay()]}
-          </span>
-        ))}
+        {/* The server returns the last 7 Lagos days in order, so the last entry is today. */}
+        {stats.week.map((d, i) => {
+          const isToday = i === stats.week.length - 1;
+          const cls = ["wg-water-dot", d.met ? "wg-water-dot-met" : "", isToday ? "wg-water-dot-today" : ""].join(" ").trim();
+          return (
+            <span
+              key={d.day}
+              className={cls}
+              aria-current={isToday ? "date" : undefined}
+              title={`${d.day}: ${d.drinks} ${d.drinks === 1 ? "drink" : "drinks"}${isToday ? " (today)" : ""}`}
+            >
+              {DAY_LABELS[new Date(d.day + "T00:00:00Z").getUTCDay()]}
+            </span>
+          );
+        })}
       </div>
+      <p className="wg-muted wg-water-legend">Filled: goal met · Outlined: today</p>
       <button type="button" className="wg-primary" onClick={drink} disabled={busy}>+1 drink</button>
       <Link href="/water" className="wg-ghost wg-linkbtn">Water details</Link>
       {error && <p role="alert" className="wg-muted">{error}</p>}

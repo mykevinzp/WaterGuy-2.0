@@ -699,3 +699,5 @@ label.wg-row input[type="checkbox"] { margin: 0; }
 @keyframes wg-confetti-fall { to { transform: translateY(200px) rotate(540deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .wg-confetti { display: none; } }
 .wg-bottle-goal { stroke: var(--wg-mut); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.wg-water-dot-today { outline: 2px solid var(--wg-blue); outline-offset: 2px; color: var(--wg-ink); font-weight: 700; }
+.wg-water-legend { font-size: 12px; margin: 0; }

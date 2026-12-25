@@ -90,8 +90,8 @@ export default function WaterTracker() {
               {stats.today === 0 ? "Tap yes to start your count. Aim for 3 drinks a day." : `You have ${stats.today} today. Tap yes to add one more.`}
             </p>
             <div className="wg-water-actions">
-              <button type="button" className="wg-primary" onClick={drink} disabled={busy}>Yes</button>
-              <button type="button" className="wg-btn-outline" onClick={() => setDeclined(true)} disabled={busy}>Not now</button>
+              <button type="button" className="wg-water-yes" onClick={drink} disabled={busy}>Yes</button>
+              <button type="button" className="wg-btn-outline" onClick={() => setDeclined(true)} disabled={busy}>Not yet</button>
             </div>
           </div>
         </div>

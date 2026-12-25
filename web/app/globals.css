@@ -808,7 +808,7 @@ button, input, select, textarea { font-family: inherit; }
 .wg-water-week { gap: 3px; margin-top: 1px; }
 .wg-water .wg-tile { max-width: 30px; border-radius: 10px; }
 .wg-water .wg-tile-day { font-size: 9px; }
-.wg-water .wg-primary { min-height: 40px; margin-top: 3px; font-size: 14px; }
+.wg-water .wg-primary { min-height: 44px; margin-top: 3px; font-size: 14px; }
 .wg-water .wg-ghost { min-height: 32px; margin-top: 0; font-size: 13px; }
 .wg-water-celebrate { padding: 10px; }
 

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import { useBusy } from "@/lib/busy";
 import { api, type NotificationItem } from "@/lib/api";
 import { ErrorPanel } from "@/components/Brand";
 import { homeFor, useAccount } from "@/lib/useAccount";
@@ -35,6 +36,7 @@ const ALERT_ICON: Record<string, string> = {
 export default function AlertsPage() {
   const router = useRouter();
   const { state, sb } = useAccount();
+  useBusy(state.status === "loading");
   const [items, setItems] = useState<NotificationItem[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [now, setNow] = useState(0); // set after mount, so prerendering never reads the clock

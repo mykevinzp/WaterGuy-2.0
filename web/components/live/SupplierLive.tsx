@@ -10,6 +10,7 @@ import AppMenu from "@/components/live/AppMenu";
 import { api, type Result, type SupplierBoard, type SupplierJob } from "@/lib/api";
 import { fmtNaira } from "@/lib/mock";
 import { useAccount } from "@/lib/useAccount";
+import { useBusy } from "@/lib/busy";
 
 const ACTIVE = ["ACCEPTED", "EN_ROUTE", "ARRIVED"];
 
@@ -19,6 +20,7 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
   const now = useNow();
   const [board, setBoard] = useState<SupplierBoard | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  useBusy(!board && !loadError);
   const [actionError, setActionError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 

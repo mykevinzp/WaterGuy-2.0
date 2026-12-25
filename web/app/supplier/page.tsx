@@ -1,5 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
+import { useBusy } from "@/lib/busy";
 import { useEffect } from "react";
 import { ErrorPanel } from "@/components/Brand";
 import SupplierLive from "@/components/live/SupplierLive";
@@ -9,6 +10,7 @@ import { homeFor, useAccount } from "@/lib/useAccount";
 export default function SupplierPage() {
   const router = useRouter();
   const { state, signOut } = useAccount();
+  useBusy(state.status === "loading");
 
   useEffect(() => {
     if (state.status === "signed-out") router.replace("/sign-in");

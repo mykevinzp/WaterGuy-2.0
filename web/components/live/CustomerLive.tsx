@@ -12,6 +12,7 @@ import { usePricing } from "@/lib/usePricing";
 import AppMenu from "@/components/live/AppMenu";
 import HydrationReminder from "@/components/live/HydrationReminder";
 import WaterTracker from "@/components/live/WaterTracker";
+import { useBusy } from "@/lib/busy";
 
 // Customer ordering screens, driven by the database. Polls the server every 5 seconds.
 export default function CustomerLive({ address, onSignOut, hydrationHours, hydrationOff }: { address?: string; onSignOut: () => void; hydrationHours?: number | null; hydrationOff?: boolean }) {
@@ -19,6 +20,7 @@ export default function CustomerLive({ address, onSignOut, hydrationHours, hydra
   const now = useNow();
   const [status, setStatus] = useState<CustomerStatus | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  useBusy(!status && !loadError);
   const [actionError, setActionError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 

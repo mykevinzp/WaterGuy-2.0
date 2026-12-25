@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import { useBusy } from "@/lib/busy";
 import { ErrorPanel } from "@/components/Brand";
 import { api, type WaterStats } from "@/lib/api";
 import { homeFor, useAccount } from "@/lib/useAccount";
@@ -12,8 +13,10 @@ const dayLabel = (day: string) => new Date(day + "T00:00:00Z").toLocaleDateStrin
 export default function WaterPage() {
   const router = useRouter();
   const { state, sb } = useAccount();
+  useBusy(state.status === "loading");
   const [stats, setStats] = useState<WaterStats | null>(null);
   const [error, setError] = useState<string | null>(null);
+  useBusy(!stats && !error);
   const [busy, setBusy] = useState(false);
 
   const ready = state.status === "ready" && state.profile.role === "customer";

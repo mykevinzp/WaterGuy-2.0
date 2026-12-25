@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useBusy } from "@/lib/busy";
 import { useEffect } from "react";
 import { Dashboard } from "@/components/live/Dashboard";
 import { ErrorPanel } from "@/components/Brand";
@@ -10,6 +11,7 @@ import { homeFor, useAccount } from "@/lib/useAccount";
 export default function HistoryPage() {
   const router = useRouter();
   const { state } = useAccount();
+  useBusy(state.status === "loading");
 
   useEffect(() => {
     if (state.status === "signed-out") router.replace("/sign-in");

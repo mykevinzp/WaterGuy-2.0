@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useBusy } from "@/lib/busy";
 import { api, type Dashboard as DashboardData } from "@/lib/api";
 import { fmtNaira } from "@/lib/mock";
 import { useAccount } from "@/lib/useAccount";
@@ -10,6 +11,7 @@ export function Dashboard({ role }: { role: "customer" | "supplier" }) {
   const { sb } = useAccount();
   const [data, setData] = useState<DashboardData | null>(null);
   const [error, setError] = useState<string | null>(null);
+  useBusy(!data && !error);
 
   useEffect(() => {
     let active = true;

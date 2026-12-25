@@ -4,7 +4,7 @@ import "./globals.css";
 import ThemeInit from "@/components/ThemeInit";
 
 // Archivo (with its width axis) is bundled with the app, so no third-party request on page load.
-// It is used only for the intro headline; the rest of the app uses system fonts.
+// Archivo is bundled locally and used across the app so mobile and desktop share one type voice.
 export const metadata: Metadata = {
   title: "Water Guy",
   description: "Water delivery ordering and handover",

@@ -78,9 +78,7 @@ export default function IntroPage() {
           <span className={!last ? "on" : ""} />
           <span className={last ? "on" : ""} />
         </div>
-        {!last ? (
-          <button className="wg-intro-cta" onClick={() => goTo(1)}>Next</button>
-        ) : (
+        {!last ? null : (
           <>
             <Link href="/sign-up" className="wg-intro-cta">Get started</Link>
             <Link href="/sign-in" className="wg-intro-link">I already have an account</Link>

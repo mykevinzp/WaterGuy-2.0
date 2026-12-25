@@ -11,7 +11,7 @@ Water Guy is a Next.js App Router application backed by Supabase. It connects cu
 ## Included
 
 - Customer, supplier, admin, sign-in, sign-up, recovery, alerts, history, and FAQ pages in `web/`.
-- Supabase migrations `0001` through `0016` in `supabase/migrations/`.
+- Supabase migrations `0001` through `0020` in `supabase/migrations/`.
 - Database functions for the order lifecycle, PIN handling, cancellation, notifications, supplier distance, ratings, and account hygiene.
 - Row Level Security with client actions exposed through database functions.
 - SQL tests in `supabase/tests/`, including RPC, admin, account, cancellation, PIN, and hydration coverage.

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { api, type WaterStats } from "@/lib/api";
 import { useAccount } from "@/lib/useAccount";
+import { usePoll } from "@/lib/usePoll";
 
 const DAY_LABELS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 const STREAK_MILESTONES = [3, 7, 14, 30, 60, 100];
@@ -30,18 +31,17 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
     if (r.ok) {
       setStats(r.data);
       // A running "Not yet" snooze, or a "Yes" since the last prompt, keeps the prompt hidden on any device.
-      if (r.data.promptAnswered || (r.data.snoozedUntil && Date.parse(r.data.snoozedUntil) > Date.now())) setDeclined(true);
+      setDeclined(Boolean(r.data.promptAnswered || (r.data.snoozedUntil && Date.parse(r.data.snoozedUntil) > Date.now())));
       return r.data;
     }
     setError(r.error);
     return null;
   }, [sb]);
 
-  useEffect(() => {
-    // Mount-only read; setState runs after the await, not synchronously in the effect.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    load();
-  }, [load]);
+  // Re-reads every minute while visible, so the prompt returns when the next reminder resets it.
+  usePoll(async () => {
+    await load();
+  }, 60000, sb);
 
 
   // Clear the celebration after a few seconds.
@@ -90,7 +90,7 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
   // Drink-reminder alarm sits at the top of the card, next to the drinks it counts.
   const reminderRow = reminder ? (
     <div className="wg-water-reminder">
-      <span className="wg-strong">Reminders</span>
+      <span className="wg-strong">Set reminder:</span>
       {reminder}
     </div>
   ) : null;
@@ -98,6 +98,15 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
   return (
     <section className="wg-panel wg-water" aria-label="Water progress">
       {reminderRow}
+      <div className="wg-water-head">
+        <h2 className="wg-water-head-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.5C8 8 5.5 11.5 5.5 14.8a6.5 6.5 0 0 0 13 0C18.5 11.5 16 8 12 2.5z" fill="var(--wg-water)" />
+          </svg>
+          Drink water
+        </h2>
+        <span className="wg-water-head-count" aria-label={`${stats.metThisWeek} of 7 days met`}>{stats.metThisWeek}/7</span>
+      </div>
       {!declined && (
         <div className="wg-alert wg-alert-new wg-water-prompt">
           <span className="wg-alert-icon" aria-hidden="true">
@@ -117,15 +126,6 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
           </div>
         </div>
       )}
-      <div className="wg-water-head">
-        <h2 className="wg-water-head-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2.5C8 8 5.5 11.5 5.5 14.8a6.5 6.5 0 0 0 13 0C18.5 11.5 16 8 12 2.5z" fill="var(--wg-water)" />
-          </svg>
-          Drink water
-        </h2>
-        <span className="wg-water-head-count" aria-label={`${stats.metThisWeek} of 7 days met`}>{stats.metThisWeek}/7</span>
-      </div>
       {celebration && (
         <div className="wg-water-celebrate" role="status">
           <div className="wg-confetti" aria-hidden="true">
@@ -145,7 +145,7 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
         </div>
       )}
       <div className="wg-water-row">
-        <svg width="48" height="96" viewBox="0 0 48 96" aria-hidden="true">
+        <svg width="28" height="56" viewBox="0 0 48 96" aria-hidden="true">
           <rect x="14" y="0" width="20" height="8" rx="3" className="wg-bottle-cap" />
           <rect x="6" y="8" width="36" height="88" rx="10" className="wg-bottle-body" />
           <rect x="10" y={96 - 8 - fillH} width="28" height={fillH} rx="6" className="wg-bottle-fill" />
@@ -183,7 +183,6 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
           );
         })}
       </div>
-      <button type="button" className="wg-primary" onClick={drink} disabled={busy}>+1 drink</button>
       <Link href="/water" className="wg-ghost wg-linkbtn">Water details</Link>
       {error && <p role="alert" className="wg-muted">{error}</p>}
     </section>

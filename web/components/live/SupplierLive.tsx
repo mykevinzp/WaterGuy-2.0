@@ -91,7 +91,9 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
   if (!board) return <p className="wg-muted">Loading…</p>;
 
   const jobs = board.jobs.filter((j) => ACTIVE.includes(j.status));
-  const err = actionError ? <p className="wg-err">{actionError}</p> : null;
+  const err = actionError
+    ? <p className="wg-err">{actionError}</p>
+    : loadError ? <p role="status" className="wg-muted">Can&apos;t refresh right now. Showing the last update.</p> : null;
 
   return (
     <>
@@ -148,8 +150,8 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
 
       {board.online && board.open.length === 0 && (
         <section className="wg-panel wg-empty">
-          <p className="wg-strong">No requests nearby</p>
-          <p className="wg-muted">Stay online. New requests appear here as soon as customers nearby place them.</p>
+          <p className="wg-strong">You&apos;re online</p>
+          <p className="wg-muted">Nearby requests will appear here as soon as customers place them.</p>
         </section>
       )}
 

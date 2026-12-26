@@ -63,7 +63,10 @@ export default function CustomerLive({ address, onSignOut, hydrationHours, hydra
   if (!status) return <p className="wg-muted">Loading your request…</p>;
 
   const order = status.order;
-  const err = actionError ? <p className="wg-err">{actionError}</p> : null;
+  // A failed background refresh keeps the last update on screen and says so, without blocking the page.
+  const err = actionError
+    ? <p className="wg-err">{actionError}</p>
+    : loadError ? <p role="status" className="wg-muted">Can&apos;t refresh right now. Showing the last update.</p> : null;
 
   return (
     <>

@@ -34,6 +34,8 @@ export default function IntroPage() {
   // Auto-advance: icon -> words -> slide out. Waits until we know the visitor is signed out.
   useEffect(() => {
     if (!settled || leaving || paused || exiting) return;
+    // Reduced motion: no auto-advance. The visitor taps Skip or Get started.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setTimeout(() => {
       if (step === 0) goTo(1);
       else setLeaving(true);

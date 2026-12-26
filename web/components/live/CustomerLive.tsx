@@ -270,8 +270,7 @@ function OrderForm({
         <section className="wg-panel">
           <h1 className="wg-card-title">Request water</h1>
           <div className="wg-row">
-            <span className="wg-strong">Bags</span>
-            <span className="wg-muted">{fmtNaira(pricing.pricePerBag)} a bag</span>
+            <span className="wg-muted" style={{ marginLeft: "auto" }}>{fmtNaira(pricing.pricePerBag)} a bag</span>
           </div>
           <BagStepper value={bags} onChange={chooseBags} min={pricing.minBags} max={pricing.maxBags} />
           <div className="wg-chips">
@@ -285,7 +284,7 @@ function OrderForm({
           </div>
           {pricing.maxBags > 20 && (
             <div className="wg-more-row">
-              <label htmlFor="bags-more">Above 20 bags</label>
+              <label htmlFor="bags-more">input number of bag here</label>
               <input
                 id="bags-more"
                 className="wg-more-input"
@@ -298,11 +297,11 @@ function OrderForm({
                   const digits = e.target.value.replace(/\D/g, "").slice(0, 4);
                   setMoreBags(digits);
                   const n = Number(digits);
-                  if (n >= 21 && n <= pricing.maxBags) setBags(n);
+                  if (n >= pricing.minBags && n <= pricing.maxBags) setBags(n);
                 }}
                 onBlur={() => {
                   const n = Number(moreBags);
-                  if (!(n >= 21 && n <= pricing.maxBags)) setMoreBags(bags > 20 ? String(bags) : "");
+                  if (!(n >= pricing.minBags && n <= pricing.maxBags)) setMoreBags(bags > 20 ? String(bags) : "");
                 }}
               />
             </div>

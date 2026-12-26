@@ -153,9 +153,11 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
           <line x1="6" x2="42" y1={goalY} y2={goalY} className="wg-bottle-goal" />
         </svg>
         <div className="wg-water-info">
-          <p className="wg-water-count">{stats.today}/{stats.target} drinks today{met ? " ✓" : ""}</p>
+          <div className="wg-water-topline">
+            <p className="wg-water-count">{stats.today}/{stats.target} drinks today{met ? " ✓" : ""}</p>
+            {reminderRow}
+          </div>
           <p className="wg-muted">Streak: {stats.streak} {stats.streak === 1 ? "day" : "days"}</p>
-          {reminderRow}
         </div>
       </div>
       {/* Last 7 Lagos days, oldest first, so the last entry is today. Met = check, partial = water level, today = count. */}

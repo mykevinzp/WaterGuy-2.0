@@ -843,9 +843,20 @@ button, input, select, textarea { font-family: inherit; }
 @supports (backdrop-filter: blur(1px)) {
   @media (prefers-reduced-transparency: no-preference) {
     .wg-drawer {
-      background: color-mix(in srgb, var(--wg-surface) 78%, transparent);
+      background: color-mix(in srgb, var(--wg-surface) 94%, transparent);
       backdrop-filter: blur(18px) saturate(140%);
       -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+  }
+}
+
+/* Liquid glass overlay on the whole drink water card. Solid surface stays as the fallback. */
+@supports (backdrop-filter: blur(1px)) {
+  @media (prefers-reduced-transparency: no-preference) {
+    .wg-water {
+      background: color-mix(in srgb, var(--wg-surface) 84%, transparent);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
     }
   }
 }

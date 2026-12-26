@@ -695,7 +695,8 @@ label.wg-row input[type="checkbox"] { margin: 0; }
 .wg-water-primary { background: var(--wg-blue); color: var(--wg-on-blue, #fff); border: 0; border-radius: 14px; padding: 14px; font-size: 16px; font-weight: 600; cursor: pointer; }
 .wg-water-primary:disabled { opacity: 0.6; }
 .wg-water-row { display: flex; gap: 16px; align-items: center; }
-.wg-water-count { margin: 0; font-size: 16px; font-weight: 600; }
+.wg-water-count { margin: 0; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.wg-water-reminder .wg-strong { font-size: 13px; font-weight: 700; }
 .wg-water-week { display: flex; gap: 6px; }
 .wg-water-row svg { overflow: visible; filter: drop-shadow(0 4px 3px var(--wg-drop)); }
 .wg-bottle-body { fill: var(--wg-surface); stroke: var(--wg-line); stroke-width: 2; }

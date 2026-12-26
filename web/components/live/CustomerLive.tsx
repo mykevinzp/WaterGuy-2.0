@@ -73,7 +73,6 @@ export default function CustomerLive({ address, onSignOut, hydrationHours, hydra
       <header className="wg-brand wg-brand-row">
         <AppMenu onSignOut={onSignOut} role="customer" profile={{ fullName: accountState.status === "ready" ? accountState.profile.fullName : "Water Guy" }} />
         <div className="wg-head-actions">
-          <HydrationReminder hydrationHours={hydrationHours} hydrationOff={hydrationOff} />
           <NotificationBell />
           <ThemeToggle />
         </div>
@@ -82,6 +81,7 @@ export default function CustomerLive({ address, onSignOut, hydrationHours, hydra
 
       {!order && (
         <OrderForm
+          reminder={<HydrationReminder hydrationHours={hydrationHours} hydrationOff={hydrationOff} />}
           address={address}
           busy={busy}
           error={err}
@@ -194,8 +194,10 @@ function OrderForm({
   busy,
   error,
   onRequest,
+  reminder,
 }: {
   address?: string;
+  reminder?: React.ReactNode;
   busy: boolean;
   error: React.ReactNode;
   onRequest: (
@@ -264,7 +266,7 @@ function OrderForm({
   if (step === 1) {
     return (
       <>
-        <WaterTracker />
+        <WaterTracker reminder={reminder} />
         <section className="wg-panel">
           <h1 className="wg-card-title">Request water</h1>
           <div className="wg-row">

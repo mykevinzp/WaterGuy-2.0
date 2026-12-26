@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { api, type WaterStats } from "@/lib/api";
 import { useAccount } from "@/lib/useAccount";
 
@@ -17,7 +17,7 @@ type Celebration = { title: string; body: string };
 // Yes, then count: asks "Did you drink water today?" until the first drink, then shows a bottle that fills
 // with each +1 tap. The target of 3 drinks is there to encourage regular drinking. Reaching it celebrates,
 // and a streak milestone adds a longer congratulation.
-export default function WaterTracker() {
+export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
   const { sb } = useAccount();
   const [stats, setStats] = useState<WaterStats | null>(null);
   const [busy, setBusy] = useState(false);
@@ -87,8 +87,17 @@ export default function WaterTracker() {
   const goalY = 96 - 8 - 80 * (stats.target / BOTTLE_MAX);
   const met = stats.today >= stats.target;
 
+  // Drink-reminder alarm sits at the top of the card, next to the drinks it counts.
+  const reminderRow = reminder ? (
+    <div className="wg-water-reminder">
+      <span className="wg-strong">Reminders</span>
+      {reminder}
+    </div>
+  ) : null;
+
   return (
     <section className="wg-panel wg-water" aria-label="Water progress">
+      {reminderRow}
       {!declined && (
         <div className="wg-alert wg-alert-new wg-water-prompt">
           <span className="wg-alert-icon" aria-hidden="true">

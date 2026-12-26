@@ -100,6 +100,7 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
 
   return (
     <section className="wg-panel wg-water" aria-label="Water progress">
+      <div className="wg-glass-inner">
       <div className="wg-water-head">
         <h2 className="wg-water-head-title">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -189,6 +190,7 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
       </div>
       <Link href="/water" className="wg-ghost wg-linkbtn">Water details</Link>
       {error && <p role="alert" className="wg-muted">{error}</p>}
+      </div>
     </section>
   );
 }

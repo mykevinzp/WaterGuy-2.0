@@ -69,6 +69,7 @@ export default function AppMenu({ onSignOut, role, profile }: { onSignOut: () =>
       {open && <div className="wg-drawer-scrim" onClick={close} aria-hidden="true" />}
 
       <aside className={`wg-drawer${open ? " wg-drawer-open" : ""}`} aria-hidden={!open} aria-label="Side menu">
+        <div className="wg-glass-inner wg-drawer-inner">
         <div className="wg-drawer-head">
           <strong>{title}</strong>
           {view === "menu" ? (
@@ -115,6 +116,7 @@ export default function AppMenu({ onSignOut, role, profile }: { onSignOut: () =>
           {view === "account" && <AccountPanel profile={profile} />}
           {view === "terms" && <Terms />}
         </div>
+              </div>
       </aside>
     </>
   );

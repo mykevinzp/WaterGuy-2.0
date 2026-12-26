@@ -104,6 +104,7 @@ Direction: calm, quiet, premium. The product is a practical service, so the inte
 - **Space:** 8px grid. 24px screen gutter on phones. Sections separated by space and hairline dividers, not boxes. Paired fields sit side by side where they fit (name|phone, house|street).
 - **Shape:** one corner radius (14px) for inputs and buttons. Cards only where grouping is needed. Pills reserved for status.
 - **Depth:** soft layered shadows on cards, buttons, chips, steppers, the water bottle and the day tiles in both themes, with a press-down state on buttons. Alerts panel and menu drawer keep their shadows.
+- **Glass (floating surfaces only):** the menu drawer may use a light frosted glass (translucent surface with backdrop blur). Solid surface is the fallback, used when the device or the user's settings (reduced transparency) ask for it. Cards, forms, the request and water cards, and buttons stay solid. No glass on working content, no gradients.
 - **Buttons:** one primary per screen, full width at the bottom. Primary buttons are flat on working screens. Secondary actions are text links or outline buttons. Cancel and destructive actions are quiet text, never a red primary.
 - **Icons:** thin 1.5px stroke, 24px, one set throughout. Header icons are 44px tap targets on phones.
 - **Motion:** 200ms ease for panels and state changes. Only in response to a user action. Respect reduced motion. The goal-met celebration is the one exception and is skipped under reduced motion.

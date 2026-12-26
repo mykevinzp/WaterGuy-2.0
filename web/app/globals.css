@@ -838,3 +838,14 @@ button, input, select, textarea { font-family: inherit; }
 .wg-water-prompt { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 5; margin: 0; box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .5); }
 .wg-water-yes { min-height: 44px; border: 0; border-radius: 12px; background: #1f7a46; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
 .wg-water-yes:disabled { opacity: .6; }
+
+/* Prototype: frosted glass on the menu drawer only. Solid surface stays as the fallback. */
+@supports (backdrop-filter: blur(1px)) {
+  @media (prefers-reduced-transparency: no-preference) {
+    .wg-drawer {
+      background: color-mix(in srgb, var(--wg-surface) 78%, transparent);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+  }
+}

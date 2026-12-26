@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { fmtClock } from "@/lib/mock";
+import { fmtClock } from "@/lib/format";
 
 // Current time in whole seconds, refreshed every second for countdowns.
 export function useNow(): number {

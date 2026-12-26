@@ -8,8 +8,9 @@ import RateCustomers from "@/components/live/RateCustomers";
 import NotificationBell from "@/components/live/NotificationBell";
 import AppMenu from "@/components/live/AppMenu";
 import { api, type Result, type SupplierBoard, type SupplierJob } from "@/lib/api";
-import { fmtNaira } from "@/lib/mock";
+import { fmtNaira } from "@/lib/format";
 import { useAccount } from "@/lib/useAccount";
+import { usePoll } from "@/lib/usePoll";
 import { useBusy } from "@/lib/busy";
 
 const ACTIVE = ["ACCEPTED", "EN_ROUTE", "ARRIVED"];
@@ -36,25 +37,16 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
   }, [sb]);
 
   // Polls the board every 5 seconds. The loop stops when the screen unmounts.
-  useEffect(() => {
-    let active = true;
-    const load = async () => {
-      const r = await api.supplierBoard(sb);
-      if (!active) return;
-      if (r.ok) {
-        setBoard(r.data);
-        setLoadError(null);
-      } else {
-        setLoadError(r.error);
-      }
-    };
-    load();
-    const t = setInterval(load, 5000);
-    return () => {
-      active = false;
-      clearInterval(t);
-    };
-  }, [sb]);
+  usePoll(async (isActive) => {
+    const r = await api.supplierBoard(sb);
+    if (!isActive()) return;
+    if (r.ok) {
+      setBoard(r.data);
+      setLoadError(null);
+    } else {
+      setLoadError(r.error);
+    }
+  }, 5000, sb);
 
   // While online, share this device's location so nearby requests reach this supplier.
   // Refreshed every 10 minutes; the database treats it as stale after 2 hours.

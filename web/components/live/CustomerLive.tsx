@@ -6,8 +6,9 @@ import { useCallback, useEffect, useState } from "react";
 import { ErrorPanel, WaterLevel } from "@/components/Brand";
 import { BagStepper, Countdown, PinTiles, useNow } from "@/components/live/common";
 import { api, type CustomerOrder, type CustomerStatus, type Result, type SavedAddress } from "@/lib/api";
-import { fmtNaira } from "@/lib/mock";
+import { fmtNaira } from "@/lib/format";
 import { useAccount } from "@/lib/useAccount";
+import { usePoll } from "@/lib/usePoll";
 import { usePricing } from "@/lib/usePricing";
 import AppMenu from "@/components/live/AppMenu";
 import HydrationReminder from "@/components/live/HydrationReminder";
@@ -34,25 +35,16 @@ export default function CustomerLive({ address, onSignOut, hydrationHours, hydra
     }
   }, [sb]);
 
-  useEffect(() => {
-    let active = true;
-    const poll = async () => {
-      const r = await api.customerStatus(sb);
-      if (!active) return;
-      if (r.ok) {
-        setStatus(r.data);
-        setLoadError(null);
-      } else {
-        setLoadError(r.error);
-      }
-    };
-    poll();
-    const t = setInterval(poll, 5000);
-    return () => {
-      active = false;
-      clearInterval(t);
-    };
-  }, [sb]);
+  usePoll(async (isActive) => {
+    const r = await api.customerStatus(sb);
+    if (!isActive()) return;
+    if (r.ok) {
+      setStatus(r.data);
+      setLoadError(null);
+    } else {
+      setLoadError(r.error);
+    }
+  }, 5000, sb);
 
   // Runs a server action, shows its error if it fails, then reloads the order.
   async function run<T>(action: () => Promise<Result<T>>): Promise<boolean> {

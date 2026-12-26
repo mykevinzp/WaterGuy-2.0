@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useBusy } from "@/lib/busy";
 import { api, type Dashboard as DashboardData } from "@/lib/api";
-import { fmtNaira } from "@/lib/mock";
+import { fmtNaira } from "@/lib/format";
 import { useAccount } from "@/lib/useAccount";
 
 // Totals and last 7 days for a customer (bought) or supplier (sold). Refreshes every 30 seconds.

@@ -1,6 +1,6 @@
 # Handover: UI and UX work (WaterGuy)
 
-Repo: mykevinzp/WaterGuy-2.0. Review based on the current `main` branch (HEAD `8bb0adf`).
+Repo: mykevinzp/WaterGuy-2.0 (origin is https://github.com/mykevinzp/WaterGuy-2.0.git; the old waterguy-2.0 address redirects). Local clone: /home/claude/wg2-work (web app in web/). Latest commit on origin/main: 799c69c (updated 2026-12-26).
 
 ## Done and pushed
 - Header icons (menu, alerts, theme): circles removed, icons thicker (ad8eaba).
@@ -12,13 +12,14 @@ Repo: mykevinzp/WaterGuy-2.0. Review based on the current `main` branch (HEAD `8
 - next/image for plain img tags (8b63542).
 - Lint: set-state-in-effect errors cleared (29b7a0e). Mount-only reads use a reasoned eslint-disable.
 - "Open in Maps" button on supplier accepted orders, using stored customer coordinates (07615a9).
-- Luxury-minimalist palette and weights (66eaa3b).
-- Reminder bell/alarm: header alarm icon with dropdown (default schedule recommended / off / every 2, 3, 4, 6, 12 hours). Tooltip note hides after 3 seconds, compact bubble with caret (c434151, 3da0f73).
+- Luxury-minimalist palette and weights (66eaa3b). Customer palette later switched to blue and white from the app icon (0dfa506). Supplier keeps teal.
+- Flat primary buttons on working screens; intro CTA keeps its gloss (a637056).
+- Reminder bell/alarm: header alarm icon with dropdown (default schedule recommended / off / every 2, 3, 4, 6, 12 hours). Moved into the water card (b92fe62).
 - Rating moved from customer home into the side menu. Customer rating uses stars plus a Send rating button (54789e5, 0154ac5).
 - Admin page full width on desktop (ea15ee5).
 - Menu rating boundary spacing (0154ac5).
 - Auth screens (sign-in, sign-up, recover, supplier sign-up) forced light with white inputs, so Android/incognito dark mode no longer inverts them (0154ac5).
-- Intro: logo card background removed; footer fits short screens (100dvh; checked at 390x844, 390x700, 360x640) (0154ac5, fd9a174).
+- Intro: logo card background removed; footer fits short screens (100dvh; checked at 390x844, 390x700, 360x640) (0154ac5, fd9a174). Intro words screen shows while loading; Skip only after loading settles; auto-advance skipped under reduced motion (172f529).
 - Intro CTA is green. Android force-dark was making it black (fd9a174).
 - Paired fields (name|phone, house|street, name|house number) align; checkbox rows centred (b6a3538).
 - Dark-mode primary button text contrast fixed with --wg-on-blue (faa3979). Public pages pass contrast in both themes.
@@ -27,24 +28,33 @@ Repo: mykevinzp/WaterGuy-2.0. Review based on the current `main` branch (HEAD `8
 - FAQ: "request" wording, PIN rule (5 tries then lock, no regeneration) (d1ae17c).
 - Admin: in-app confirm sheet replaces window.prompt/confirm.
 - Above-20 bag box can be cleared while typing (9f9d943).
-- Water tracker (yes, then count) on the home step: bottle that fills per drink, goal marked at 3, streak, days met this week, 7-day day tiles, goal-met celebration, "+1 drink" button (028233c, 85407e0, c0be73e).
-- Water tracker UI: button text readable in light mode (fallback colour on --wg-on-blue); day tiles use two-letter labels (Su, Mo, Tu...) (ac2039f).
-- Water tracker uses the request card's panel and primary button styles (ab733ca).
-- Depth on the bottle and day tiles; "Request water" title moved inside its card and centred (a15e86c).
+- Notification cards redesigned in the project palette (ed24c7e).
+- One signed-in loading splash for the whole app (BusyOverlay with a busy counter in lib/busy.ts). It shows only on signed-in paths and leaves when nothing is loading (3d6b46e, 172f529). Loading screens show plain "Loading…" text under it.
+- Soft refresh notice: when a background refresh fails, the screen keeps the last update and says "Can't refresh right now. Showing the last update." (172f529).
+- Supplier empty board says "You're online" and what will appear there (172f529).
+- Water tracker: prompt hides after Yes until the next reminder; "Not yet" hides it for 15 minutes; the card re-reads every minute and pauses while the tab is hidden (69d73a6).
+- Water card layout (a7585d7): "Drink water" title at the top, centred. "2/3 drinks today" count (no "goal" text, no "2/7" count). Every drink at or above the minimum shows a celebration (confetti); the first one that reaches the minimum gets the goal-met or streak message, later ones "N drinks today!".
+- Reminder tooltip stays inside the card and wraps its text (53edbee, bcdca73).
+- Request card (b2ba101): "Bags" label removed, price shown right-aligned. Custom box labelled "input number of bag here". It accepts any count from the 5-bag minimum up to the maximum (the 20-bag floor is gone).
+- Water card on phone (799c69c): "Set reminder:" label is 13px bold; the count stays on one line. An earlier attempt to keep desktop sizes on phone (61a8781) was reverted (21fb2dd) and not kept.
 - Water tracker shows only on the home step, not on "Where do we bring it?" or on the active-request screen (0a336cc).
 - "Where do we bring it?" title moved inside its card and centred (0a336cc).
-- The `/water` detail route is present in `web/app/water/page.tsx`; verify its longer-history data against the deployed schema before launch.
+- New /water page: today's count with "+1 drink", streak, days met this week and in the last 30 days, 7-day bar chart, target note. Linked from "Water details" under the tracker (0a336cc).
 
-- Account profile now shows the signed-in customer name and email in Account settings.\n- Added GitHub Actions checks for the web lint and production build.\n\n## Open UI items
-- Verify on a phone (logged-in screens cannot be rendered in the sandbox): water tracker on home (bottle and day-tile depth, button text, title), /water page (layout, bars, +1 drink), header icons, menu, history, alerts, ratings, reminder bubble, drop-pin and share-pin, taken-request cards, progress steps, bag chips and stepper depth, above-20 box, account address form alignment, admin confirm sheet, supplier sign-up in incognito.
-- Verify the customer screen for horizontal overflow on a phone after the latest profile/menu changes.
-- Dark-mode contrast on logged-in screens: only calculated for the supplier teal so far. Check the water tracker and /water page in dark mode.
+## Open UI items
+- Verify on a phone (logged-in screens cannot be rendered in the sandbox): water card on home (title at top, reminder on the count line, tooltip inside the card, count not wrapping, "Set reminder:" size), request card (no Bags label, input box label and minimum), /water page (layout, bars, +1 drink), header icons, menu, history, alerts, ratings, taken-request cards, progress steps, bag chips and stepper depth, account address form alignment, admin confirm sheet, supplier sign-up in incognito, the single loading splash.
+- Customer screen overflows sideways on a phone (earlier finding). Source not found in this repo; may be another build. Next step: Chrome console filter for elements wider than innerWidth, or confirm which branch the live site builds from.
+- Dark-mode contrast on logged-in screens: only calculated for the supplier teal so far. Check the water card and /water page in dark mode.
 - Admin still says "Orders" (kept by choice). Terms text still says "order" (legal review pending).
-- Offered, not answered: on the supplier acceptance card, show "Turn on location to see distance" when distance is missing.
+- Offered, not answered: on the supplier acceptance card, show "Turn on location to see distance" when distance is missing. (Copy exists in the code; confirm the card shows it.)
 - Offered, not answered: a longer water history (30-day chart, longest streak) on /water needs a new database function (backend).
+- Active-order status band ("what now" sticky band on the live-order screen): not started; needs a layout decision.
+- Header: the theme toggle is still in the header (alarm moved into the water card). Decide whether to cap the header at three icons.
+- Token cleanup and menu focus trap: not started.
+- Backend check: confirm the backend resets promptAnswered when a new reminder fires, otherwise the Yes prompt does not come back.
 
 ## Backend (tracked in the backend chat, not here)
-- Migrations through `0020` are present in the current repository. Confirm they are applied to the deployed Supabase project before relying on hydration data.
+- Migration 0020 (water intake log, streak and stats, hydration question, bag-based buy reminders) written; confirm it has been run in Supabase.
 - Supplier distance not showing on acceptance cards. Migration 0014 applied. Pending: supplier profile loc_at freshness and order lat/lng checks.
-- Migrations 0009 and 0015 are present in the repository; confirm they have been applied to the deployed Supabase project.
-- Firebase push delivery is implemented in the repository; verify production Firebase and Supabase credentials on the deployed app.
+- Migrations 0009 (clear read alerts) and 0015 (taken cards, drop-pin, share-pin) written; confirm they were run in Supabase.
+- Firebase push for closed-app alerts: approved, not built.

@@ -1,6 +1,6 @@
 # Water Guy: Product Requirements (PRD)
 
-Status: reviewed against the current `main` branch (HEAD `dcda36b`).
+Status: updated 2026-12-26 from the current build (WaterGuy-2.0, latest push 799c69c). Items marked **Confirm** need the owner's decision.
 
 ## 1. Summary
 Water Guy is a delivery app for bags of drinking water in Mairuwa, Onyemiri and Olomi (Lagos, Nigeria). It matches customers who need water with suppliers who deliver it, and records the handover with a PIN. Payment is cash to the supplier at handover. The app does not handle money.
@@ -23,7 +23,7 @@ Water Guy is a delivery app for bags of drinking water in Mairuwa, Onyemiri and 
 
 ## 5. Core flow
 1. Customer signs up (account, about you, terms). Account uses email and password. Email codes are off.
-2. Customer requests bags. Minimum 5 bags at ₦400 a bag. Quick picks 5, 10 and 20. A box above 20 takes any count up to the maximum. Adds landmark, access note and optionally drops a pin at the door. Can request for someone else with a saved address.
+2. Customer requests bags. Minimum 5 bags at ₦400 a bag. Quick picks 5, 10 and 20. A box labelled "input number of bag here" takes any count from 5 up to the maximum. Adds landmark, access note and optionally drops a pin at the door. Can request for someone else with a saved address.
 3. Request is listed to suppliers who are online.
 4. Supplier accepts → ACCEPTED. Customer is notified. Other suppliers see the request as taken for 10 minutes.
 5. Supplier starts the trip → EN_ROUTE. Customer is notified. Supplier can open the customer's location in Maps.
@@ -49,7 +49,7 @@ Water Guy is a delivery app for bags of drinking water in Mairuwa, Onyemiri and 
 - Customer can share their pin from the status screen.
 - Request history for customers, on its own page reached from the menu. Dashboard totals (bags, spend, deliveries, last 7 days) for customers and suppliers.
 - Empty dashboard states say what to do next (customers: link to request water; suppliers: accepted requests show up here).
-- On the request form, the section title ("Request water", then "Where do we bring it?") sits inside its card, centred.
+- On the request form, the card title "Request water" sits inside its card, centred. The "Bags" label is removed; the price per bag sits on the right.
 
 ### 6.3 Handover PIN
 - 6 digits, shown to the customer, entered by the supplier at delivery.
@@ -57,14 +57,14 @@ Water Guy is a delivery app for bags of drinking water in Mairuwa, Onyemiri and 
 - The customer cannot regenerate the PIN. The same PIN carries over to the request.
 
 ### 6.4 Alerts and reminders
-- In-app alerts with a bell and unread count (badge shows "9+" above 9). Opening the panel marks items read. Read alerts can be cleared.
+- In-app alerts with a bell and unread count (badge shows "9+" above 9). Opening the panel marks items read. Read alerts can be cleared. Alerts are shown as cards.
 - Alerts turn on when the app opens.
 - Alert kinds: ACCEPTED, EN_ROUTE, ARRIVED, DELIVERED, CANCELLED, RELISTED, REMINDER, HYDRATION.
 - Full-screen alerts page.
-- Drink-water reminders: alarm icon in the header with a dropdown. Default is the fixed daily schedule (recommended) at 07:00, 08:00, 10:00, 13:00, 15:30, 19:00 and 21:00 Lagos time. Customer can switch to every 2, 3, 4, 6 or 12 hours, or Off. A small tooltip note shows the choice on focus, hover or tap, and hides after 3 seconds. The prompt asks "Did you drink water?" and opens the tracker. Sent by a scheduled job every 15 minutes.
+- Drink-water reminders: the alarm icon sits in the water card, at the right of the count line. Default is the fixed daily schedule (recommended) at 07:00, 08:00, 10:00, 13:00, 15:30, 19:00 and 21:00 Lagos time. Customer can switch to every 2, 3, 4, 6 or 12 hours, or Off. A small tooltip note shows the choice on focus, hover or tap, stays inside the card, and hides after 3 seconds. The prompt asks "Did you drink water?" and opens the tracker. Sent by a scheduled job every 15 minutes.
 - Buy reminders are based on bags delivered (supply lasts about 0.8 days per bag). One prompt per Lagos day.
 - Browser notification while the app is open (if permitted).
-- Closed-app push alerts are implemented with Firebase Cloud Messaging; deployment still requires the project-specific Firebase and Supabase credentials.
+- **Not built yet:** alerts when the app is closed (see §8).
 
 ### 6.5 Supplier
 - Online/offline switch (sticky while scrolling).
@@ -72,6 +72,7 @@ Water Guy is a delivery app for bags of drinking water in Mairuwa, Onyemiri and 
 - Sees taken requests (accepted by another supplier) for 10 minutes.
 - Sees the active trip, with Open in Maps.
 - Sales dashboard, with today's total.
+- Empty board says "You're online" and that nearby requests will appear there.
 
 ### 6.6 Ratings
 - Each side rates the other after delivery. Window is 7 days.
@@ -80,11 +81,13 @@ Water Guy is a delivery app for bags of drinking water in Mairuwa, Onyemiri and 
 - Supplier's average is shown after 5 ratings.
 - Supplier rates customers on their home screen. Customer's rating is in the side menu. Customer rates supplier on the delivered screen.
 
-### 6.7 Install and display
+### 6.7 Install, loading and display
 - Installable web app (manifest, service worker, install button). iPhone uses Add to Home Screen.
 - Desktop shows the app in a phone-sized frame (390×844). Phones use the full screen. Admin uses full width on desktop.
-- Light and dark themes. Supplier pages use a teal palette.
-- Intro slides on first visit. The intro footer fits short screens (checked at 390×844, 390×700 and 360×640).
+- Light and dark themes. Customer pages use blue and white from the app icon. Supplier pages keep the teal palette.
+- Intro slides on first visit. The intro footer fits short screens (checked at 390×844, 390×700 and 360×640). While the intro is loading, its second screen (logo, "Feel the ease") shows with no controls.
+- Loading: one full-screen splash on signed-in pages (customer, supplier, history, alerts, water). It shows only while data is loading and leaves when nothing is loading. Reduced motion is respected.
+- Soft refresh: if a background refresh fails, the last update stays on screen with a note saying so.
 
 ### 6.8 Admin
 - Dashboard and request list. Cancel log for follow-up.
@@ -93,28 +96,32 @@ Water Guy is a delivery app for bags of drinking water in Mairuwa, Onyemiri and 
 ### 6.9 Visual design (luxury minimalist)
 Direction: calm, quiet, premium. The product is a practical service, so the interface should feel considered, not decorated.
 
-- **Colour:** warm stone background (`#f7f5f1`), white surfaces, near-black ink (`#1c1b19`). One accent: deep water blue (`#1d4f6e`), used only for primary actions and the current state. Hairline borders in warm grey (`#e7e2d9`). No gradients, no tinted header bands. Intro CTA is green (`#3fd68a` to `#1f9d5c`).
-- **Dark mode:** near-black warm background, soft white text, the same accent lifted for contrast. Primary button text uses `--wg-on-blue` (`#121110` customer, `#021714` supplier), with a white fallback in light mode. Contrast must meet WCAG AA.
-- **Supplier:** same structure, with the teal accent (`#0f5f5a`) in place of blue.
-- **Type:** one sans-serif family for the app, weights 400 and 600 only. Sentence case everywhere. No uppercase labels. Sizes: 14 (body and labels), 16 (inputs), 20 (section titles), 28 to 36 (screen titles). Line height 1.5 for body text.
+- **Colour (customer):** blue and white taken from the app icon. Ink `#0b1f3a`, blue `#1565d8`, water `#3aa8ef`, hairline `#d9e5f5`, muted text `#5a6b84`, background `#f5f9ff`, tint `#e6f0fe`. Dark mode: ink `#eaf3ff`, blue `#5ea9ff`, background `#06101e`, surface `#0d1a2e`. Primary button text uses `--wg-on-blue` (`#04101f` in dark mode), with a white fallback in light mode. No gradients, no tinted header bands.
+- **Colour (supplier):** same structure, with the teal accent (`#0f5f5a`) in place of blue.
+- **Intro:** CTA is green (`#3fd68a` to `#1f9d5c`). Intro logo has no card background.
+- **Contrast:** must meet WCAG AA in both themes.
+- **Type:** one sans-serif family for the app, weights 400 and 600 only. Sentence case everywhere. No uppercase labels. Sizes: 14 (body and labels), 16 (inputs), 20 (section titles), 28 to 36 (screen titles). Water card labels are smaller where space is tight (reminder label 13px bold). Line height 1.5 for body text.
 - **Space:** 8px grid. 24px screen gutter on phones. Sections separated by space and hairline dividers, not boxes. Paired fields sit side by side where they fit (name|phone, house|street).
 - **Shape:** one corner radius (14px) for inputs and buttons. Cards only where grouping is needed. Pills reserved for status.
 - **Depth:** soft layered shadows on cards, buttons, chips, steppers, the water bottle and the day tiles in both themes, with a press-down state on buttons. Alerts panel and menu drawer keep their shadows.
-- **Buttons:** one primary per screen, full width at the bottom. Secondary actions are text links. Cancel and destructive actions are quiet text, never a red primary.
+- **Buttons:** one primary per screen, full width at the bottom. Primary buttons are flat on working screens. Secondary actions are text links or outline buttons. Cancel and destructive actions are quiet text, never a red primary.
 - **Icons:** thin 1.5px stroke, 24px, one set throughout. Header icons are 44px tap targets on phones.
 - **Motion:** 200ms ease for panels and state changes. Only in response to a user action. Respect reduced motion. The goal-met celebration is the one exception and is skipped under reduced motion.
-- **Logo:** small, in the header and intro only. No logo in the content area. Intro logo has no card background.
+- **Logo:** small, in the header and intro only. No logo in the content area.
 - **Imagery:** none on working screens. The intro may use one soft water texture.
 - **Copy:** short, plain, and calm. One term per concept (request, supplier, history, drink).
 
 ### 6.10 Water tracker (customer)
 - Shown only on the customer home step ("Request water"). Not shown on "Where do we bring it?" or on the active-request screen.
-- Yes, then count: asks "Did you drink water today?" until the first drink, with Yes and No. After that, a bottle fills with each "+1 drink" tap. The goal line is at 3 drinks. The bottle keeps filling past 3.
-- Shows today's count, goal status, streak (consecutive days at 3 or more drinks), and days met this week. A 7-day row of day tiles shows met days.
-- Reaching the goal shows a short celebration. A streak milestone (3, 7, 14, 30, 60, 100 days) adds a longer message.
+- Card layout: "Drink water" title at the top, centred. Below it, the bottle (fills with each drink; goal line at 3), the count "N/3 drinks today" with the alarm reminder on the same line at the right, the streak, then the 7-day day tiles and "Water details".
+- Entry: a prompt asks "Did you drink water?" with Yes and Not yet. Yes adds a drink and hides the prompt until the next reminder. Not yet hides it for 15 minutes. The prompt shows again after that, or at the next reminder.
+- The home card has no "+1 drink" button. "+1 drink" is on the `/water` page.
+- Celebration: every drink at or above the minimum (3) shows a celebration with confetti. The first drink that reaches the minimum gets the goal-met message (or a streak message at a milestone). Later drinks show "N drinks today!".
+- Streak milestones (3, 7, 14, 30, 60, 100 days) add a longer message.
+- The card re-reads every minute while the tab is visible.
 - "Water details" opens the water tracker page (`/water`): today's count with "+1 drink", streak, days met this week and in the last 30 days, a 7-day bar chart, and a short note on the target rule.
 - Target is 3 drinks a day. A day at or above the target counts as met. The streak counts back from yesterday until today reaches the target.
-- The current repository does not contain the `/water` detail route or its longer-history database function.
+- **Not built yet:** a longer history (30-day chart, longest-ever streak) on `/water`. It needs a new database function (see §8).
 
 ## 7. Legal and content
 - Terms and FAQ are placeholders. Contact address is `support@waterguy.example` and must be replaced.
@@ -129,15 +136,16 @@ Direction: calm, quiet, premium. The product is a practical service, so the inte
 | Email codes and confirmation email | Off. Resend free tier only delivers to the owner's address | Owner: needs a verified domain and budget |
 | Real support address and FAQ/terms text | Placeholder | Owner |
 | Legal review of terms and privacy notice | Not started | Owner + lawyer |
-| Push alerts when the app is closed | Implemented with Firebase Cloud Messaging; production credentials/configuration still need verification | Backend/owner |
-| Water intake log, streak and hydration question | Home-screen tracker code exists, but migration 0020 is not present in this repository; verify the deployed database schema | Backend |
-| Longer water history on /water (30-day chart, longest streak) | `/water` route and database function are not present in the current repository | Backend |
+| Push alerts when the app is closed | Firebase Cloud Messaging (free tier). Setup approved; not yet built | Owner approved |
+| Water intake log, streak and hydration question | Migration 0020 written. Confirm it has been run in Supabase. Confirm the backend resets the prompt flag when a new reminder fires | Owner |
+| Longer water history on /water (30-day chart, longest streak) | Not built. Needs a new database function | Owner to approve |
 | Clear read alerts | Migration 0009 written. Confirm it has been run in Supabase | Owner |
 | Taken-request cards, drop-pin, share-pin | Migration 0015 written. Confirm it has been run in Supabase | Owner |
 | Supplier distance on acceptance cards | Migration 0014 applied. Freshness and request coordinate checks pending | Backend |
 | Restyle to §6.9 | Core restyle pushed. Phone check of logged-in screens pending | Owner |
-| Phone testing of logged-in screens | Not done: water tracker (home and /water), history, alerts, menu, progress steps, taken cards, drop-pin, ratings, reminder bubble, above-20 box, admin confirm sheet | Owner |
-| Dark-mode contrast of logged-in screens | Needs a phone/browser pass on customer and supplier screens | Owner |
+| Phone testing of logged-in screens | Not done: water card (layout, tooltip, count line), request card, /water, history, alerts, menu, progress steps, taken cards, drop-pin, ratings, above-20 box, admin confirm sheet, loading splash | Owner |
+| Active-order status band | Not started. Needs a layout decision | Owner |
+| Dark-mode contrast of logged-in screens | Only supplier teal calculated | Claude |
 | Admin dashboard at desktop width | Login screen checked. Signed-in dashboard not checked | Owner |
 | Older public repo security issues | Not yet addressed. Repo visibility change is a manual GitHub step | Owner |
 
@@ -154,9 +162,9 @@ Direction: calm, quiet, premium. The product is a practical service, so the inte
 1. Supplier cancel re-lists the request (status back to REQUESTED).
 2. PIN: 5 attempts then lock, admin can reset. Customer cannot regenerate; the PIN carries over.
 3. Admin can cancel, reassign and mark follow-up done on requests.
-4. Hydration reminders: default is the fixed daily schedule (recommended); customer may choose an interval or Off.
-5. Firebase push delivery is implemented; production Firebase/Supabase configuration still needs verification.
-6. Visual style: luxury minimalist (§6.9), with soft depth on cards and controls.
+4. Hydration reminders: default is the fixed daily schedule (recommended); customer may choose an interval or Off. The alarm sits in the water card.
+5. Firebase push setup for closed-app alerts is approved. Not yet built.
+6. Visual style: luxury minimalist (§6.9), with soft depth on cards and controls. Customer colours follow the app icon (blue and white).
 7. Cancel is a secondary text action and requires a reason (both sides).
 8. UI wording: request, supplier, history. Not "order".
-9. Water tracker: daily target of 3 drinks, yes-then-count entry, shown on the home step only. Detail page at `/water`.
+9. Water tracker: daily target of 3 drinks, Yes-then-count entry, shown on the home step only. Detail page at `/water`. Celebration on every drink at or above the target.

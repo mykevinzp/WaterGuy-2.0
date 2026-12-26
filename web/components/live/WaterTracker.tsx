@@ -70,11 +70,14 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
     }
     const fresh = await load();
     // Celebrate only on the drink that reaches the target, not on every extra drink after it.
-    if (fresh && r.data === fresh.target) {
+    // Every drink at or above the minimum celebrates; the first one that reaches it gets the goal message.
+    if (fresh && fresh.today >= fresh.target) {
       setCelebration(
-        STREAK_MILESTONES.includes(fresh.streak)
+        STREAK_MILESTONES.includes(fresh.streak) && fresh.today === fresh.target
           ? { title: `Goal met. ${fresh.streak}-day streak!`, body: "Congratulations. Keep the streak going tomorrow." }
-          : { title: "Goal met today!", body: "3 drinks logged. Well done, keep it up." }
+          : fresh.today === fresh.target
+            ? { title: "Goal met today!", body: `${fresh.target} drinks logged. Well done, keep it up.` }
+            : { title: `${fresh.today} drinks today!`, body: "Extra water is great. Keep it up." }
       );
     }
     setBusy(false);
@@ -97,7 +100,6 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
 
   return (
     <section className="wg-panel wg-water" aria-label="Water progress">
-      {reminderRow}
       <div className="wg-water-head">
         <h2 className="wg-water-head-title">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -105,7 +107,6 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
           </svg>
           Drink water
         </h2>
-        <span className="wg-water-head-count" aria-label={`${stats.metThisWeek} of 7 days met`}>{stats.metThisWeek}/7</span>
       </div>
       {!declined && (
         <div className="wg-alert wg-alert-new wg-water-prompt">
@@ -152,8 +153,9 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
           <line x1="6" x2="42" y1={goalY} y2={goalY} className="wg-bottle-goal" />
         </svg>
         <div className="wg-water-info">
-          <p className="wg-water-count">{stats.today} {stats.today === 1 ? "drink" : "drinks"} today{met ? " ✓ goal met" : ` · goal ${stats.target}`}</p>
+          <p className="wg-water-count">{stats.today}/{stats.target} drinks today{met ? " ✓" : ""}</p>
           <p className="wg-muted">Streak: {stats.streak} {stats.streak === 1 ? "day" : "days"}</p>
+          {reminderRow}
         </div>
       </div>
       {/* Last 7 Lagos days, oldest first, so the last entry is today. Met = check, partial = water level, today = count. */}

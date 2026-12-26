@@ -687,7 +687,7 @@ label.wg-row input[type="checkbox"] { margin: 0; }
 
 /* Water tracker (yes, then count) */
 .wg-water { margin-top: 12px; display: grid; gap: 12px; }
-.wg-water-reminder { display: flex; align-items: center; justify-content: flex-start; gap: 8px; }
+.wg-water-reminder { display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin-top: 6px; }
 .wg-water-head { flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; }
 .wg-water-title { font-size: 20px; font-weight: 600; margin: 0; }
 .wg-water-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

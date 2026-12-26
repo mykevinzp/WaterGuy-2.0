@@ -687,7 +687,7 @@ label.wg-row input[type="checkbox"] { margin: 0; }
 
 /* Water tracker (yes, then count) */
 .wg-water { margin-top: 12px; display: grid; gap: 12px; }
-.wg-water-topline { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.wg-water-topline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .wg-water-reminder { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-left: auto; white-space: nowrap; }
 .wg-water-head { flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; }
 .wg-water-title { font-size: 20px; font-weight: 600; margin: 0; }
@@ -695,7 +695,7 @@ label.wg-row input[type="checkbox"] { margin: 0; }
 .wg-water-primary { background: var(--wg-blue); color: var(--wg-on-blue, #fff); border: 0; border-radius: 14px; padding: 14px; font-size: 16px; font-weight: 600; cursor: pointer; }
 .wg-water-primary:disabled { opacity: 0.6; }
 .wg-water-row { display: flex; gap: 16px; align-items: center; }
-.wg-water-count { margin: 0; font-size: 16px; font-weight: 600; }
+.wg-water-count { margin: 0; font-size: 16px; font-weight: 600; white-space: nowrap; }
 .wg-water-week { display: flex; gap: 6px; }
 .wg-water-row svg { overflow: visible; filter: drop-shadow(0 4px 3px var(--wg-drop)); }
 .wg-bottle-body { fill: var(--wg-surface); stroke: var(--wg-line); stroke-width: 2; }
@@ -806,20 +806,7 @@ button, input, select, textarea { font-family: inherit; }
   .wg-steps li { padding-left: 38px; }
 }
 
-/* Hydration stays first, but is deliberately compact so the delivery card remains one thumb away. */
-.wg-water { gap: 6px; padding: 11px 12px; margin-top: 10px; box-shadow: none; }
-.wg-water-head-title { font-size: 15px; }
-.wg-water-head-count { font-size: 12px; }
-.wg-water-row { gap: 8px; }
-.wg-water-row > svg { width: 32px; height: 64px; flex: 0 0 32px; }
-.wg-water-count { font-size: 13px; line-height: 1.25; }
-.wg-water-info .wg-muted { font-size: 12px; line-height: 1.25; }
-.wg-water-week { gap: 3px; margin-top: 1px; }
-.wg-water .wg-tile { max-width: 30px; border-radius: 10px; }
-.wg-water .wg-tile-day { font-size: 9px; }
-.wg-water .wg-primary { min-height: 44px; margin-top: 3px; font-size: 14px; }
-.wg-water .wg-ghost { min-height: 32px; margin-top: 0; font-size: 13px; }
-.wg-water-celebrate { padding: 10px; }
+/* Water card uses the same sizes on phone as on desktop; the top line wraps instead of shrinking. */
 
 @media (prefers-reduced-motion: reduce) {
   .wg-primary:hover:not(:disabled) { filter: none; }

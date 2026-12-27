@@ -267,7 +267,7 @@ function OrderForm({
     return (
       <>
         <WaterTracker reminder={reminder} />
-        <section className="wg-panel wg-glass">
+        <section className="wg-panel wg-glass wg-request-card">
           <div className="wg-glass-inner">
           <h1 className="wg-card-title">Request water</h1>
           <div className="wg-row">

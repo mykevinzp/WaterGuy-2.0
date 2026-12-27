@@ -893,3 +893,15 @@ button, input, select, textarea { font-family: inherit; }
 .wg-water .wg-tile-wrap { gap: 4px; }
 .wg-water .wg-tile-day { font-size: 10px; }
 .wg-water .wg-linkbtn { margin: 0; justify-self: center; min-height: 28px; }
+
+/* Request card: tighter spacing so the card is shorter and the Next button sits higher. */
+.wg-request-card .wg-glass-inner { gap: 8px; padding: 12px; }
+.wg-request-card .wg-card-title { margin: 0; font-size: 20px; }
+.wg-request-card .wg-row { margin: 0; }
+.wg-request-card .wg-stepper { margin: 0; }
+.wg-request-card .wg-stepper-value { font-size: 36px; }
+.wg-request-card .wg-round { width: 48px; height: 48px; }
+.wg-request-card .wg-chips { margin: 0; }
+.wg-request-card .wg-more-row { margin: 0; }
+.wg-request-card .wg-muted { margin: 0; font-size: 13px; line-height: 1.35; }
+.wg-request-card .wg-request-next { margin-top: 0; }

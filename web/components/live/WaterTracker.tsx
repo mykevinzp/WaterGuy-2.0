@@ -155,7 +155,7 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
         </svg>
         <div className="wg-water-info">
           <div className="wg-water-topline">
-            <p className="wg-water-count">{stats.today}/{stats.target} drinks today{met ? " ✓" : ""}</p>
+            <p className="wg-water-count">{stats.today}/{BOTTLE_MAX} drinks today{met ? " ✓" : ""}</p>
             {reminderRow}
           </div>
           <p className="wg-muted">Streak: {stats.streak} {stats.streak === 1 ? "day" : "days"}</p>

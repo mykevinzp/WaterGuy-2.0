@@ -885,3 +885,11 @@ button, input, select, textarea { font-family: inherit; }
 
 /* Request button stays pinned at the bottom of the request card while the page scrolls. */
 .wg-request-next { position: sticky; bottom: 0; z-index: 3; margin-top: 4px; }
+
+/* Drink water card: tighter spacing so the card is shorter and the request card sits higher. */
+.wg-water .wg-glass-inner { gap: 6px; padding: 12px 12px 10px; }
+.wg-water .wg-water-row { gap: 12px; }
+.wg-water .wg-water-week { gap: 4px; }
+.wg-water .wg-tile-wrap { gap: 4px; }
+.wg-water .wg-tile-day { font-size: 10px; }
+.wg-water .wg-linkbtn { margin: 0; justify-self: center; min-height: 28px; }

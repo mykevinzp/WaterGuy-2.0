@@ -267,7 +267,8 @@ function OrderForm({
     return (
       <>
         <WaterTracker reminder={reminder} />
-        <section className="wg-panel">
+        <section className="wg-panel wg-glass">
+          <div className="wg-glass-inner">
           <h1 className="wg-card-title">Request water</h1>
           <div className="wg-row">
             <span className="wg-muted" style={{ marginLeft: "auto" }}>{fmtNaira(pricing.pricePerBag)} a bag</span>
@@ -307,10 +308,11 @@ function OrderForm({
             </div>
           )}
           <p className="wg-muted">Minimum {pricing.minBags} bags. Total {fmtNaira(bags * pricing.pricePerBag)}, paid in cash at handover.</p>
+          <button className="wg-primary" onClick={() => setStep(2)}>
+            Next · {bags} bags · {fmtNaira(bags * pricing.pricePerBag)}
+          </button>
+          </div>
         </section>
-        <button className="wg-primary" onClick={() => setStep(2)}>
-          Next · {bags} bags · {fmtNaira(bags * pricing.pricePerBag)}
-        </button>
       </>
     );
   }

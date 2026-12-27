@@ -308,7 +308,7 @@ function OrderForm({
             </div>
           )}
           <p className="wg-muted">Minimum {pricing.minBags} bags. Total {fmtNaira(bags * pricing.pricePerBag)}, paid in cash at handover.</p>
-          <button className="wg-primary" onClick={() => setStep(2)}>
+          <button className="wg-primary wg-request-next" onClick={() => setStep(2)}>
             Next · {bags} bags · {fmtNaira(bags * pricing.pricePerBag)}
           </button>
           </div>

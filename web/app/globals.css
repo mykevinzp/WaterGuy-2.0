@@ -882,3 +882,6 @@ button, input, select, textarea { font-family: inherit; }
     }
   }
 }
+
+/* Request button stays pinned at the bottom of the request card while the page scrolls. */
+.wg-request-next { position: sticky; bottom: 0; z-index: 3; margin-top: 4px; }

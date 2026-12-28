@@ -99,7 +99,7 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
   ) : null;
 
   return (
-    <section className="wg-panel wg-water" aria-label="Water progress">
+    <section className="wg-panel wg-glass wg-water" aria-label="Water progress">
       <div className="wg-glass-inner">
       <div className="wg-water-head">
         <h2 className="wg-water-head-title">

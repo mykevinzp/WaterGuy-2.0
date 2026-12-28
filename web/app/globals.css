@@ -26,9 +26,9 @@ button:disabled { opacity: .6; cursor: default; }
 .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 .seg button[aria-pressed="true"] { border-color: var(--b); background: var(--tint); color: var(--b2); }
 .badge { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--tint); color: var(--b2); margin: 2px 4px 2px 0; }
-.badge.flag { background: #fee2e2; color: #991b1b; }
+.badge.flag { background: var(--wg-danger-bg); color: var(--wg-danger); }
 .badge.done { background: #dcfce7; color: #166534; }
-.badge.bad { background: #fee2e2; color: #991b1b; }
+.badge.bad { background: var(--wg-danger-bg); color: var(--wg-danger); }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
 .metric { background: var(--wg-surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
 .metric b { display: block; font-size: 22px; }
@@ -49,7 +49,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-screen { max-width: 430px; margin: 0 auto; padding: 14px 18px 32px; }
 .wg-preview { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
 .wg-preview button { flex: 0 0 auto; min-height: 36px; padding: 6px 12px; border-radius: 99px; font-size: 13px; }
-.wg-preview button[aria-pressed="true"] { background: #0c2b4e; border-color: #0c2b4e; color: #fff; }
+.wg-preview button[aria-pressed="true"] { background: var(--wg-deep-blue); border-color: var(--wg-deep-blue); color: #fff; }
 .wg-brand { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--wg-blue); font-weight: 600; font-size: 18px; }
 .wg-title { font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; margin: 14px 0 6px; color: var(--wg-ink); }
 .wg-lede { margin: 0; color: var(--wg-mut); }
@@ -85,7 +85,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-contact a { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 14px; background: var(--wg-blue); color: #fff; font-weight: 700; text-decoration: none; }
 .wg-contact a + a { background: var(--wg-surface); color: var(--wg-blue); border: 1px solid var(--wg-blue); }
 .wg-pin { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 10px 0; }
-.wg-pin span { height: 60px; border-radius: 12px; background: #0c2b4e; color: #fff; display: grid; place-items: center; font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.wg-pin span { height: 60px; border-radius: 12px; background: var(--wg-deep-blue); color: #fff; display: grid; place-items: center; font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .wg-stars { display: flex; gap: 6px; margin-top: 8px; }
 .wg-stars button { width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--wg-line); background: var(--wg-surface); color: #c7d5de; font-size: 24px; padding: 0; }
 .wg-stars button[aria-pressed="true"] { color: var(--wg-sand); border-color: var(--wg-sand); background: var(--wg-sand-tint); }
@@ -129,7 +129,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-app .wg-panel form { margin: 0; }
 .wg-reorder { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .wg-reorder .wg-chip { width: auto; padding: 0 16px; min-height: 44px; }
-.wg-today { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #0c2b4e; border-color: #0c2b4e; }
+.wg-today { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--wg-deep-blue); border-color: var(--wg-deep-blue); }
 .wg-today .wg-muted, .wg-today .wg-strong, .wg-today .wg-h2 { color: #fff; }
 .wg-status { width: 100%; min-height: 52px; margin-top: 12px; border-radius: 16px; border: 1px solid var(--wg-line); background: var(--wg-surface); color: var(--wg-ink); font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; }
 .wg-status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #b8c4cc; }
@@ -216,7 +216,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 
 /* ---- Consistency pass: pills, contact buttons, empty/error states, admin ---- */
 .wg-preview button { background: transparent; border-color: transparent; color: var(--wg-mut); }
-.wg-preview button[aria-pressed="true"] { background: #0c2b4e; border-color: #0c2b4e; color: #fff; }
+.wg-preview button[aria-pressed="true"] { background: var(--wg-deep-blue); border-color: var(--wg-deep-blue); color: #fff; }
 .wg-contact { grid-template-columns: 1fr; }
 .wg-empty { background: var(--wg-foam); border-style: dashed; }
 .wg-notice { background: var(--wg-tint, #e4f5fc); color: var(--wg-ink); border-radius: 14px; padding: 12px 14px; font-size: 14px; margin: 0 0 12px; }
@@ -236,7 +236,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-history-more[open] summary::after { content: "Hide"; }
 .wg-status-pill { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; background: var(--wg-tint); color: var(--wg-blue); }
 .wg-status-pill.done { background: #dcf5e6; color: #166534; }
-.wg-status-pill.bad { background: #fde7e7; color: #991b1b; }
+.wg-status-pill.bad { background: #fde7e7; color: var(--wg-danger); }
 .wg-flag { display: inline-block; margin: 0 6px 6px 0; padding: 3px 9px; border-radius: 99px; font-size: 12px; font-weight: 700; background: #fff4d6; color: #7a4b00; }
 .wg-details { margin-top: 10px; }
 .wg-details summary { cursor: pointer; font-weight: 600; color: var(--wg-blue); }
@@ -288,7 +288,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 :root[data-theme="dark"] .wg-logo, :root[data-theme="dark"] .wg-band-logo { background: #ffffff; border-radius: 16px; padding: 6px 10px; box-sizing: content-box; }
 
 /* Theme toggle and header actions */
-.wg-theme { width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; border: 0; background: none; color: var(--wg-ink, #0c2b4e); }
+.wg-theme { width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; border: 0; background: none; color: var(--wg-ink, var(--wg-deep-blue)); }
 .wg-intro .wg-theme { color: #ffffff; }
 .wg-band .wg-theme { position: absolute; top: 14px; right: 14px; }
 .wg-head-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
@@ -556,10 +556,10 @@ label.wg-row input[type="checkbox"], label.check input[type="checkbox"] { width:
 
 /* Sign-in, sign-up and recovery: original blue (teal for supplier) with a glassy gloss. Forced light. */
 :root .wg-app.wg-auth {
-  --wg-ink: #0c2b4e; --wg-blue: #0c5d8c; --wg-water: #2aa7d9; --wg-foam: #eaf6fb;
+  --wg-ink: var(--wg-deep-blue); --wg-blue: #0c5d8c; --wg-water: #2aa7d9; --wg-foam: #eaf6fb;
   --wg-line: #cfe3ee; --wg-mut: #4d6578; --wg-bg: #f5fafd; --wg-tint: #e4f5fc;
   --wg-band-top: #cdeaf8; --wg-band-bottom: #e9f6fc; --wg-surface: #ffffff;
-  --b: #0c5d8c; --b2: #0c2b4e; --bg: #f5fafd; --ink: #0c2b4e; --line: #cfe3ee; --tint: #e4f5fc;
+  --b: #0c5d8c; --b2: var(--wg-deep-blue); --bg: #f5fafd; --ink: var(--wg-deep-blue); --line: #cfe3ee; --tint: #e4f5fc;
   background: var(--wg-bg);
 }
 :root .wg-app.wg-auth.wg-supplier {
@@ -600,7 +600,7 @@ label.wg-row input[type="checkbox"], label.check input[type="checkbox"] { width:
 
 /* Auth screens are always light: reset surface tokens and form control scheme (fixes dark inputs in private/dark-system sessions). */
 :root .wg-app.wg-auth, :root .wg-app.wg-auth.wg-supplier { color-scheme: light; --wg-surface: #ffffff; --wg-error-bg: #faf3f3; --wg-sand-tint: #f7f0e3; }
-:root .wg-app.wg-auth input, :root .wg-app.wg-auth select, :root .wg-app.wg-auth textarea { background: #ffffff; color: #0c2b4e; }
+:root .wg-app.wg-auth input, :root .wg-app.wg-auth select, :root .wg-app.wg-auth textarea { background: #ffffff; color: var(--wg-deep-blue); }
 :root .wg-app.wg-auth.wg-supplier input, :root .wg-app.wg-auth.wg-supplier select, :root .wg-app.wg-auth.wg-supplier textarea { color: #123c3a; }
 
 /* Intro: logo sits directly on the blue, no white card. */

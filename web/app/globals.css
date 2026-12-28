@@ -120,14 +120,14 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-steps li.now { color: var(--wg-ink); border-color: var(--wg-blue); box-shadow: inset 0 0 0 1px var(--wg-blue); }
 .wg-steps li.now::before { background: var(--wg-blue); color: #fff; }
 .wg-linkbtn { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 12px; }
-.wg-option { display: grid; gap: 4px; background: var(--wg-surface); border: 1px solid var(--wg-line); border-radius: 18px; padding: 18px; margin-top: 12px; color: var(--wg-ink); text-decoration: none; border-left: 5px solid var(--wg-water); }
+.wg-option { display: grid; gap: 4px; background: var(--wg-surface); border: 1px solid var(--wg-line); border-radius: 18px; padding: 18px; margin-top: 12px; color: var(--wg-ink); text-decoration: none; }
 .wg-option:hover, .wg-option:focus-visible { border-color: var(--wg-blue); }
 .wg-foot { margin-top: 18px; }
 .wg-app label.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; margin: 14px 0 0; color: var(--wg-ink); font-size: 14px; }
 .wg-app label.check input { width: auto; min-height: 0; margin-top: 3px; }
 .wg-err { color: #a33a00; font-size: 14px; font-weight: 600; margin: 10px 0 0; }
 .wg-app .wg-panel form { margin: 0; }
-.wg-reorder { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-left: 5px solid var(--wg-sand); }
+.wg-reorder { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .wg-reorder .wg-chip { width: auto; padding: 0 16px; min-height: 44px; }
 .wg-today { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #0c2b4e; border-color: #0c2b4e; }
 .wg-today .wg-muted, .wg-today .wg-strong, .wg-today .wg-h2 { color: #fff; }
@@ -511,8 +511,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 /* Alert cards: surface, hairline and depth from the project tokens. Unread cards get a blue edge. */
 .wg-alerts-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
 .wg-alert { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; padding: 14px 16px 14px 18px; overflow: hidden; background: var(--wg-surface); border: 1px solid var(--wg-line); border-radius: 14px; box-shadow: inset 0 1px 0 var(--wg-hi), 0 3px 0 -1px var(--wg-lip), 0 8px 14px -10px var(--wg-drop); }
-.wg-alert::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--wg-line); }
-.wg-alert-new::before { background: var(--wg-blue); }
+.wg-alert-new { border-color: var(--wg-blue); }
 .wg-alert-icon { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--wg-tint); color: var(--wg-blue); }
 .wg-alert-body { min-width: 0; }
 .wg-alert-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -735,6 +734,13 @@ label.wg-row input[type="checkbox"] { margin: 0; }
   --wg-screen-gutter: 18px;
   --wg-shadow-soft: 0 18px 36px -24px rgba(28, 27, 25, .42);
   --wg-shadow-lift: 0 10px 22px -16px rgba(28, 27, 25, .38);
+  --wg-on-surface: #ffffff;
+  --wg-deep-blue: #0c2b4e;
+  --wg-danger: #991b1b;
+  --wg-danger-bg: #fee2e2;
+  --wg-disabled-bg: #e7e2d9;
+  --wg-disabled-ink: #6b6457;
+  --wg-disabled-border: #c9c3b8;
 }
 
 body { font-family: "Archivo Variable", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); }
@@ -832,6 +838,51 @@ button, input, select, textarea { font-family: inherit; }
 @media (min-width: 600px) and (pointer: fine) {
   body { background: var(--frame); }
 }
+
+/* Impeccable audit corrections: explicit overflow, contrast, states, and stable motion. */
+html, body { overflow-x: clip; }
+h1, h2, h3, .wg-title, .wg-card-title, .wg-h2, .wg-section { text-wrap: balance; }
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 1;
+  background: var(--wg-disabled-bg);
+  color: var(--wg-disabled-ink);
+  border-color: var(--wg-disabled-border);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.wg-primary:disabled,
+.wg-water-primary:disabled {
+  background: var(--wg-disabled-bg);
+  color: var(--wg-disabled-ink);
+  border-color: var(--wg-disabled-border);
+}
+
+.wg-danger {
+  border-color: var(--wg-danger);
+  color: var(--wg-danger);
+}
+
+.wg-option,
+.wg-reorder {
+  border-left: 1px solid var(--wg-line);
+  background: color-mix(in srgb, var(--wg-surface) 94%, var(--wg-water));
+}
+
+.wg-intro-logo-card {
+  background: var(--wg-surface) !important;
+  box-shadow: var(--wg-shadow-soft) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.wg-level i,
+.wg-tile-fill { transition: none; }
+.wg-dots span { transition: background-color .35s ease, opacity .35s ease; }
 
 /* Drink water prompt: floats over the card so the card and Request water keep their size */
 .wg-water { position: relative; }

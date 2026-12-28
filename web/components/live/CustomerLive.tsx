@@ -266,7 +266,6 @@ function OrderForm({
   if (step === 1) {
     return (
       <>
-        <WaterTracker reminder={reminder} />
         <section className="wg-panel wg-glass wg-request-card">
           <div className="wg-glass-inner">
           <h1 className="wg-card-title">Request water</h1>
@@ -313,6 +312,7 @@ function OrderForm({
           </button>
           </div>
         </section>
+        <WaterTracker reminder={reminder} />
       </>
     );
   }

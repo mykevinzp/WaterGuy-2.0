@@ -79,7 +79,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-ghost { width: 100%; min-height: 50px; border-radius: 16px; border: 1px solid var(--wg-line); background: var(--wg-surface); color: var(--wg-ink); font-weight: 700; margin-top: 10px; }
 .wg-cta .wg-ghost { margin-top: 0; }
 .wg-level { position: relative; flex: 0 0 74px; height: 150px; border: 3px solid var(--wg-ink); border-radius: 16px 16px 30px 30px; overflow: hidden; background: var(--wg-surface); }
-.wg-level i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--wg-water); transition: height 0.8s cubic-bezier(.2,.7,.2,1); }
+.wg-level i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--wg-water); }
 @media (prefers-reduced-motion: reduce) { .wg-level i { transition: none; } }
 .wg-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .wg-contact a { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 14px; background: var(--wg-blue); color: #fff; font-weight: 700; text-decoration: none; }
@@ -180,7 +180,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-intro-head { margin: 0; font-size: 56px; line-height: .95; font-weight: 900; letter-spacing: -0.035em; text-align: center; color: var(--ink-lime); }
 .wg-intro-foot { display: grid; gap: 12px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
 .wg-dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 8px; }
-.wg-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .4); transition: width .35s ease, background-color .35s ease; }
+.wg-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .4); transition: background-color .3s ease; }
 .wg-dots .on { width: 24px; border-radius: 6px; background: var(--ink-lime); }
 .wg-intro-cta { display: flex; align-items: center; justify-content: center; min-height: 56px; border: 0; border-radius: 16px; background: var(--ink-lime); color: var(--lime); font-size: 17px; font-weight: 700; text-decoration: none; }
 .wg-intro-link { display: flex; align-items: center; justify-content: center; min-height: 52px; color: var(--ink-lime); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
@@ -222,7 +222,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-notice { background: var(--wg-tint, #e4f5fc); color: var(--wg-ink); border-radius: 14px; padding: 12px 14px; font-size: 14px; margin: 0 0 12px; }
 .wg-error-panel { border-color: #f1c4c4; background: var(--wg-error-bg); }
 .wg-ok { color: var(--ok); font-weight: 600; margin: 10px 0 0; }
-.wg-danger { min-height: 50px; border-radius: 14px; border: 2px solid #b91c1c; background: var(--wg-surface); color: #b91c1c; font-weight: 700; }
+.wg-danger { min-height: 50px; border-radius: 14px; border: 2px solid var(--bad); background: var(--wg-surface); color: var(--bad); font-weight: 700; }
 .wg-wide { max-width: 760px; }
 .wg-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
 .wg-metric { background: var(--wg-surface); border: 1px solid var(--wg-line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 4px; }
@@ -719,7 +719,7 @@ label.wg-row input[type="checkbox"] { margin: 0; }
 .wg-water-head-count { color: var(--wg-mut); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .wg-tile-wrap { flex: 1; min-width: 0; display: grid; justify-items: center; gap: 6px; }
 .wg-tile { position: relative; width: 100%; max-width: 44px; aspect-ratio: 1; border-radius: 12px; border: 2px solid var(--wg-line); background: var(--wg-surface); color: var(--wg-ink); display: grid; place-items: center; overflow: hidden; box-shadow: inset 0 1px 0 var(--wg-hi); }
-.wg-tile-fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--wg-water); opacity: .85; transition: height .6s cubic-bezier(.2,.7,.2,1); }
+.wg-tile-fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--wg-water); opacity: .85; }
 .wg-tile-met { background: var(--wg-blue); border-color: var(--wg-blue); color: var(--wg-on-blue, #fff); }
 .wg-tile-met .wg-tile-fill { opacity: 1; }
 .wg-tile svg, .wg-tile-num { position: relative; z-index: 1; }

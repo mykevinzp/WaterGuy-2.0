@@ -1,6 +1,6 @@
 # Water Guy: Product Requirements (PRD)
 
-Status: updated 2026-12-26 from the current build (WaterGuy-2.0, latest push 799c69c). Items marked **Confirm** need the owner's decision.
+Status: updated 2026-12-28 from the current build (WaterGuy-2.0, latest push c8cbc63). Items marked **Confirm** need the owner's decision.
 
 ## 1. Summary
 Water Guy is a delivery app for bags of drinking water in Mairuwa, Onyemiri and Olomi (Lagos, Nigeria). It matches customers who need water with suppliers who deliver it, and records the handover with a PIN. Payment is cash to the supplier at handover. The app does not handle money.
@@ -114,7 +114,7 @@ Direction: calm, quiet, premium. The product is a practical service, so the inte
 
 ### 6.10 Water tracker (customer)
 - Shown only on the customer home step, above the "Request water" card. It is an add-on that encourages regular use; request water is the main product. Not shown on "Where do we bring it?" or on the active-request screen.
-- Card layout: "Drink water" title at the top, centred. Below it, the bottle (fills with each drink; goal line at 3), the count "N/3 drinks today" with the alarm reminder on the same line at the right, the streak, then the 7-day day tiles and "Water details".
+- Card layout: "Drink water" title at the top, centred. Below it, the bottle (fills with each drink; goal line at 3), the count "N/8 drinks today" (bottle holds 8 drinks; goal stays at 3) with the alarm reminder on the same line at the right, the streak, then the 7-day day tiles and "Water details".
 - Entry: a prompt asks "Did you drink water?" with Yes and Not yet. Yes adds a drink and hides the prompt until the next reminder. Not yet hides it for 15 minutes. The prompt shows again after that, or at the next reminder.
 - The home card has no "+1 drink" button. "+1 drink" is on the `/water` page.
 - Celebration: every drink at or above the minimum (3) shows a celebration with confetti. The first drink that reaches the minimum gets the goal-met message (or a streak message at a milestone). Later drinks show "N drinks today!".

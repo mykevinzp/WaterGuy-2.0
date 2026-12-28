@@ -42,7 +42,7 @@ Repo: mykevinzp/WaterGuy-2.0 (origin is https://github.com/mykevinzp/WaterGuy-2.
 - New /water page: today's count with "+1 drink", streak, days met this week and in the last 30 days, 7-day bar chart, target note. Linked from "Water details" under the tracker (0a336cc).
 
 ## Open UI items
-- Verify on a phone (logged-in screens cannot be rendered in the sandbox): water card on home (title at top, reminder on the count line, tooltip inside the card, count not wrapping, "Set reminder:" size), request card (no Bags label, input box label and minimum), /water page (layout, bars, +1 drink), header icons, menu, history, alerts, ratings, taken-request cards, progress steps, bag chips and stepper depth, account address form alignment, admin confirm sheet, supplier sign-up in incognito, the single loading splash.
+- Phone check (done 2026-12-28): water card, request card, glass frames on all cards and the menu drawer, /water page, and the other logged-in screens were confirmed good by the owner. Logged-in screens cannot be rendered in the sandbox, so any new visual change still needs a phone check.
 - Customer screen overflows sideways on a phone (earlier finding). Source not found in this repo; may be another build. Next step: Chrome console filter for elements wider than innerWidth, or confirm which branch the live site builds from.
 - Dark-mode contrast on logged-in screens: only calculated for the supplier teal so far. Check the water card and /water page in dark mode.
 - Admin still says "Orders" (kept by choice). Terms text still says "order" (legal review pending).

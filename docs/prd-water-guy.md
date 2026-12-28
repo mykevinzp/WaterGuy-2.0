@@ -113,7 +113,7 @@ Direction: calm, quiet, premium. The product is a practical service, so the inte
 - **Copy:** short, plain, and calm. One term per concept (request, supplier, history, drink).
 
 ### 6.10 Water tracker (customer)
-- Shown only on the customer home step, below the "Request water" card. Request water is the main product; the water tracker is an add-on that encourages regular use. Not shown on "Where do we bring it?" or on the active-request screen.
+- Shown only on the customer home step ("Request water"). Not shown on "Where do we bring it?" or on the active-request screen.
 - Card layout: "Drink water" title at the top, centred. Below it, the bottle (fills with each drink; goal line at 3), the count "N/3 drinks today" with the alarm reminder on the same line at the right, the streak, then the 7-day day tiles and "Water details".
 - Entry: a prompt asks "Did you drink water?" with Yes and Not yet. Yes adds a drink and hides the prompt until the next reminder. Not yet hides it for 15 minutes. The prompt shows again after that, or at the next reminder.
 - The home card has no "+1 drink" button. "+1 drink" is on the `/water` page.

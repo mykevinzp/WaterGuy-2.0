@@ -1019,3 +1019,9 @@ textarea:disabled {
     }
   }
 }
+
+/* Danger button in dark mode: use the light danger token so the text meets contrast on dark surfaces. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .wg-danger { border-color: var(--bad); color: var(--bad); }
+}
+:root[data-theme="dark"] .wg-danger { border-color: var(--bad); color: var(--bad); }

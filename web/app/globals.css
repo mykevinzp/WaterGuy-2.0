@@ -1025,3 +1025,7 @@ textarea:disabled {
   :root:not([data-theme="light"]) .wg-danger { border-color: var(--bad); color: var(--bad); }
 }
 :root[data-theme="dark"] .wg-danger { border-color: var(--bad); color: var(--bad); }
+
+/* Explicit text colour on panels, error panels and text areas, so dark surfaces never inherit an unreadable colour. */
+.wg-panel, .wg-glass-inner, .wg-error-panel, .card { color: var(--wg-ink, var(--ink)); }
+.wg-app textarea, textarea { color: var(--wg-ink, var(--ink)); }

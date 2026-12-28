@@ -1,4 +1,7 @@
 :root {
+  --wg-c-021714: #021714; --wg-c-04101b: #04101b; --wg-c-04101f: #04101f; --wg-c-06101e: #06101e; --wg-c-0a1f1d: #0a1f1d; --wg-c-0a211f: #0a211f; --wg-c-0b1f3a: #0b1f3a; --wg-c-0c2b4e: #0c2b4e; --wg-c-0c5d8c: #0c5d8c; --wg-c-0d1a2e: #0d1a2e; --wg-c-0d9488: #0d9488; --wg-c-0f2e2b: #0f2e2b; --wg-c-0f5f5a: #0f5f5a; --wg-c-0f766e: #0f766e; --wg-c-112b28: #112b28; --wg-c-121110: #121110; --wg-c-12233d: #12233d; --wg-c-12302d: #12302d; --wg-c-123f3a: #123f3a; --wg-c-14302e: #14302e; --wg-c-14b8a6: #14b8a6; --wg-c-1565d8: #1565d8; --wg-c-1a1816: #1a1816; --wg-c-1c1b19: #1c1b19; --wg-c-1d3252: #1d3252; --wg-c-1d4f6e: #1d4f6e; --wg-c-1f1d1a: #1f1d1a; --wg-c-1f6b4a: #1f6b4a; --wg-c-23201b: #23201b; --wg-c-23514c: #23514c; --wg-c-2aa7d9: #2aa7d9; --wg-c-2dd4bf: #2dd4bf; --wg-c-2e2718: #2e2718; --wg-c-2e2b27: #2e2b27; --wg-c-3a1d1d: #3a1d1d; --wg-c-3aa8ef: #3aa8ef; --wg-c-3b8f88: #3b8f88; --wg-c-4a6b67: #4a6b67; --wg-c-4d6578: #4d6578; --wg-c-5a6b84: #5a6b84; --wg-c-5b8fa8: #5b8fa8; --wg-c-5ea9ff: #5ea9ff; --wg-c-5eead4: #5eead4; --wg-c-5f7470: #5f7470; --wg-c-6b6457: #6b6457; --wg-c-7a7468: #7a7468; --wg-c-7cc4ff: #7cc4ff; --wg-c-7fd1a6: #7fd1a6; --wg-c-93a8c6: #93a8c6; --wg-c-991b1b: #991b1b; --wg-c-9fc7c0: #9fc7c0; --wg-c-a32020: #a32020; --wg-c-bfe9e2: #bfe9e2; --wg-c-c6e4df: #c6e4df; --wg-c-c7d5de: #c7d5de; --wg-c-c9a86a: #c9a86a; --wg-c-c9c3b8: #c9c3b8; --wg-c-cdeaf8: #cdeaf8; --wg-c-cfe3ee: #cfe3ee; --wg-c-d6f0eb: #d6f0eb; --wg-c-d7f5ef: #d7f5ef; --wg-c-d9e3e0: #d9e3e0; --wg-c-d9e5f5: #d9e5f5; --wg-c-d9e7ef: #d9e7ef; --wg-c-d9f1fa: #d9f1fa; --wg-c-e4f5fc: #e4f5fc; --wg-c-e6eeeb: #e6eeeb; --wg-c-e6f0fe: #e6f0fe; --wg-c-e6f6f3: #e6f6f3; --wg-c-e7e2d9: #e7e2d9; --wg-c-e9e3d8: #e9e3d8; --wg-c-e9f6fc: #e9f6fc; --wg-c-eaf3ff: #eaf3ff; --wg-c-eaf6fb: #eaf6fb; --wg-c-eef4f2: #eef4f2; --wg-c-eef9f6: #eef9f6; --wg-c-f1c4c4: #f1c4c4; --wg-c-f3efe8: #f3efe8; --wg-c-f3fbf9: #f3fbf9; --wg-c-f5f9ff: #f5f9ff; --wg-c-f5fafd: #f5fafd; --wg-c-f6f8f7: #f6f8f7; --wg-c-f7f0e3: #f7f0e3; --wg-c-f7f5f1: #f7f5f1; --wg-c-faf3f3: #faf3f3; --wg-c-fde7e7: #fde7e7; --wg-c-fee2e2: #fee2e2; --wg-c-ff9a9a: #ff9a9a;
+}
+:root {
   /* Palette registry: literal colours moved to named tokens with identical values. */
   --wg-c-10161f: #10161f;
   --wg-c-123c3a: #123c3a;
@@ -20,8 +23,8 @@
   --wg-c-ffffff: #ffffff;
 }
 :root {
-  --ink: #1c1b19; --mut: #7a7468; --bg: #f7f5f1; --b: #1d4f6e; --b2: #1c1b19;
-  --line: #e7e2d9; --ok: #1f6b4a; --bad: #a32020; --tint: #f3efe8;
+  --ink: var(--wg-c-1c1b19); --mut: var(--wg-c-7a7468); --bg: var(--wg-c-f7f5f1); --b: var(--wg-c-1d4f6e); --b2: var(--wg-c-1c1b19);
+  --line: var(--wg-c-e7e2d9); --ok: var(--wg-c-1f6b4a); --bad: var(--wg-c-a32020); --tint: var(--wg-c-f3efe8);
 }
 * { box-sizing: border-box; }
 body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
@@ -58,12 +61,12 @@ details summary { cursor: pointer; color: var(--mut); font-size: 13px; margin-to
 details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--mut); }
 
 /* Customer app: blue and white taken from the app icon. Supplier (.wg-supplier) keeps its teal. */
-.wg-app:not(.wg-supplier) { --wg-ink: #0b1f3a; --wg-blue: #1565d8; --wg-water: #3aa8ef; --wg-foam: #eaf3ff; --wg-line: #d9e5f5; --wg-mut: #5a6b84; --wg-bg: #f5f9ff; --wg-tint: #e6f0fe; }
+.wg-app:not(.wg-supplier) { --wg-ink: var(--wg-c-0b1f3a); --wg-blue: var(--wg-c-1565d8); --wg-water: var(--wg-c-3aa8ef); --wg-foam: var(--wg-c-eaf3ff); --wg-line: var(--wg-c-d9e5f5); --wg-mut: var(--wg-c-5a6b84); --wg-bg: var(--wg-c-f5f9ff); --wg-tint: var(--wg-c-e6f0fe); }
 
 /* ---- Customer demo (step 1, sample data) ---- */
 .wg-app {
-  --wg-ink: #1c1b19; --wg-blue: #1d4f6e; --wg-water: #5b8fa8; --wg-foam: #f3efe8;
-  --wg-sand: #c9a86a; --wg-line: #e7e2d9; --wg-mut: #6b6457; --wg-bg: #f7f5f1;
+  --wg-ink: var(--wg-c-1c1b19); --wg-blue: var(--wg-c-1d4f6e); --wg-water: var(--wg-c-5b8fa8); --wg-foam: var(--wg-c-f3efe8);
+  --wg-sand: var(--wg-c-c9a86a); --wg-line: var(--wg-c-e7e2d9); --wg-mut: var(--wg-c-6b6457); --wg-bg: var(--wg-c-f7f5f1);
   min-height: 100vh; background: var(--wg-bg); color: var(--wg-ink);
   font-size: 16px; line-height: 1.45;
 }
@@ -108,7 +111,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-pin { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 10px 0; }
 .wg-pin span { height: 60px; border-radius: 12px; background: var(--wg-deep-blue); color: var(--wg-c-fff); display: grid; place-items: center; font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .wg-stars { display: flex; gap: 6px; margin-top: 8px; }
-.wg-stars button { width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--wg-line); background: var(--wg-surface); color: #c7d5de; font-size: 24px; padding: 0; }
+.wg-stars button { width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--wg-line); background: var(--wg-surface); color: var(--wg-c-c7d5de); font-size: 24px; padding: 0; }
 .wg-stars button[aria-pressed="true"] { color: var(--wg-sand); border-color: var(--wg-sand); background: var(--wg-sand-tint); }
 
 /* Sign-up role chooser: two stacked options, one job each. */
@@ -155,7 +158,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-status { width: 100%; min-height: 52px; margin-top: 12px; border-radius: 16px; border: 1px solid var(--wg-line); background: var(--wg-surface); color: var(--wg-ink); font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; }
 .wg-status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--wg-c-b8c4cc); }
 .wg-status-on { border-color: var(--wg-water); }
-.wg-status-on::before { background: var(--wg-water); box-shadow: 0 0 0 4px #d9f1fa; }
+.wg-status-on::before { background: var(--wg-water); box-shadow: 0 0 0 4px var(--wg-c-d9f1fa); }
 .wg-panel .wg-primary { margin-top: 18px; }
 .wg-panel .wg-ghost { margin-top: 10px; }
 
@@ -193,7 +196,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 @media (prefers-reduced-motion: reduce) { .wg-drop-water { transition: none; } }
 
 /* ---- Intro: two opening screens in brand blue ---- */
-.wg-intro { --lime: #0c5d8c; --ink-lime: var(--wg-c-ffffff); min-height: 100vh; min-height: 100svh; max-width: 430px; margin: 0 auto; display: flex; flex-direction: column; padding: 0 20px 28px; background: var(--lime); color: var(--ink-lime); }
+.wg-intro { --lime: var(--wg-c-0c5d8c); --ink-lime: var(--wg-c-ffffff); min-height: 100vh; min-height: 100svh; max-width: 430px; margin: 0 auto; display: flex; flex-direction: column; padding: 0 20px 28px; background: var(--lime); color: var(--ink-lime); }
 .wg-intro-top { height: 56px; display: flex; justify-content: flex-end; align-items: center; }
 .wg-intro-skip { background: none; border: 0; min-height: 44px; padding: 0 4px; font-size: 16px; font-weight: 700; color: var(--ink-lime); }
 .wg-intro-slide { flex: 1; display: grid; place-items: center; }
@@ -240,8 +243,8 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-preview button[aria-pressed="true"] { background: var(--wg-deep-blue); border-color: var(--wg-deep-blue); color: var(--wg-c-fff); }
 .wg-contact { grid-template-columns: 1fr; }
 .wg-empty { background: var(--wg-foam); border-style: dashed; }
-.wg-notice { background: var(--wg-tint, #e4f5fc); color: var(--wg-ink); border-radius: 14px; padding: 12px 14px; font-size: 14px; margin: 0 0 12px; }
-.wg-error-panel { border-color: #f1c4c4; background: var(--wg-error-bg); }
+.wg-notice { background: var(--wg-tint, var(--wg-c-e4f5fc)); color: var(--wg-ink); border-radius: 14px; padding: 12px 14px; font-size: 14px; margin: 0 0 12px; }
+.wg-error-panel { border-color: var(--wg-c-f1c4c4); background: var(--wg-error-bg); }
 .wg-ok { color: var(--ok); font-weight: 600; margin: 10px 0 0; }
 .wg-danger { min-height: 50px; border-radius: 14px; border: 2px solid var(--bad); background: var(--wg-surface); color: var(--bad); font-weight: 700; }
 .wg-wide { max-width: 760px; }
@@ -257,7 +260,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-history-more[open] summary::after { content: "Hide"; }
 .wg-status-pill { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; background: var(--wg-tint); color: var(--wg-blue); }
 .wg-status-pill.done { background: var(--wg-c-dcf5e6); color: var(--wg-c-166534); }
-.wg-status-pill.bad { background: #fde7e7; color: var(--wg-danger); }
+.wg-status-pill.bad { background: var(--wg-c-fde7e7); color: var(--wg-danger); }
 .wg-flag { display: inline-block; margin: 0 6px 6px 0; padding: 3px 9px; border-radius: 99px; font-size: 12px; font-weight: 700; background: var(--wg-c-fff4d6); color: var(--wg-c-7a4b00); }
 .wg-details { margin-top: 10px; }
 .wg-details summary { cursor: pointer; font-weight: 600; color: var(--wg-blue); }
@@ -291,19 +294,19 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-panel select { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--wg-line); padding: 0 12px; background: var(--wg-surface); font-size: 16px; margin: 6px 0 12px; }
 
 /* ---- Theme tokens (light defaults) ---- */
-:root { --wg-surface: var(--wg-c-ffffff); --wg-error-bg: #faf3f3; --wg-sand-tint: #f7f0e3; --wg-tint: #f3efe8; --wg-foam: #f3efe8; --wg-band-top: #f7f5f1; --wg-band-bottom: #f7f5f1; }
+:root { --wg-surface: var(--wg-c-ffffff); --wg-error-bg: var(--wg-c-faf3f3); --wg-sand-tint: var(--wg-c-f7f0e3); --wg-tint: var(--wg-c-f3efe8); --wg-foam: var(--wg-c-f3efe8); --wg-band-top: var(--wg-c-f7f5f1); --wg-band-bottom: var(--wg-c-f7f5f1); }
 .wg-band { position: relative; }
 
 /* ---- Dark theme. Used when the visitor picks Dark, or when the phone is in dark mode and no choice is saved. ---- */
 @media (prefers-color-scheme: dark) {
-:root:not([data-theme="light"]) { color-scheme: dark; --bg: #121110; --b2: #e9e3d8; --ink: #f3efe8; --line: #2e2b27; --tint: #23201b; --ok: #7fd1a6; --bad: #ff9a9a; --wg-surface: #1a1816; --wg-error-bg: #3a1d1d; --wg-sand-tint: #2e2718; --wg-tint: #23201b; --wg-foam: #1f1d1a; --wg-band-top: #121110; --wg-band-bottom: #121110; }
-:root:not([data-theme="light"]) .wg-app { --wg-ink: #eaf3ff; --wg-blue: #5ea9ff; --wg-on-blue: #04101f; --wg-water: #7cc4ff; --wg-line: #1d3252; --wg-mut: #93a8c6; --wg-bg: #06101e; --wg-surface: #0d1a2e; --wg-tint: #12233d; }
+:root:not([data-theme="light"]) { color-scheme: dark; --bg: var(--wg-c-121110); --b2: var(--wg-c-e9e3d8); --ink: var(--wg-c-f3efe8); --line: var(--wg-c-2e2b27); --tint: var(--wg-c-23201b); --ok: var(--wg-c-7fd1a6); --bad: var(--wg-c-ff9a9a); --wg-surface: var(--wg-c-1a1816); --wg-error-bg: var(--wg-c-3a1d1d); --wg-sand-tint: var(--wg-c-2e2718); --wg-tint: var(--wg-c-23201b); --wg-foam: var(--wg-c-1f1d1a); --wg-band-top: var(--wg-c-121110); --wg-band-bottom: var(--wg-c-121110); }
+:root:not([data-theme="light"]) .wg-app { --wg-ink: var(--wg-c-eaf3ff); --wg-blue: var(--wg-c-5ea9ff); --wg-on-blue: var(--wg-c-04101f); --wg-water: var(--wg-c-7cc4ff); --wg-line: var(--wg-c-1d3252); --wg-mut: var(--wg-c-93a8c6); --wg-bg: var(--wg-c-06101e); --wg-surface: var(--wg-c-0d1a2e); --wg-tint: var(--wg-c-12233d); }
 
 :root:not([data-theme="light"]) .wg-err, :root:not([data-theme="light"]) .err { color: var(--wg-c-ffb4a0); }
 :root:not([data-theme="light"]) .wg-logo, :root:not([data-theme="light"]) .wg-band-logo { background: var(--wg-c-ffffff); border-radius: 16px; padding: 6px 10px; box-sizing: content-box; }
 }
-:root[data-theme="dark"] { color-scheme: dark; --bg: #121110; --b2: #e9e3d8; --ink: #f3efe8; --line: #2e2b27; --tint: #23201b; --ok: #7fd1a6; --bad: #ff9a9a; --wg-surface: #1a1816; --wg-error-bg: #3a1d1d; --wg-sand-tint: #2e2718; --wg-tint: #23201b; --wg-foam: #1f1d1a; --wg-band-top: #121110; --wg-band-bottom: #121110; }
-:root[data-theme="dark"] .wg-app { --wg-ink: #eaf3ff; --wg-blue: #5ea9ff; --wg-on-blue: #04101f; --wg-water: #7cc4ff; --wg-line: #1d3252; --wg-mut: #93a8c6; --wg-bg: #06101e; --wg-surface: #0d1a2e; --wg-tint: #12233d; }
+:root[data-theme="dark"] { color-scheme: dark; --bg: var(--wg-c-121110); --b2: var(--wg-c-e9e3d8); --ink: var(--wg-c-f3efe8); --line: var(--wg-c-2e2b27); --tint: var(--wg-c-23201b); --ok: var(--wg-c-7fd1a6); --bad: var(--wg-c-ff9a9a); --wg-surface: var(--wg-c-1a1816); --wg-error-bg: var(--wg-c-3a1d1d); --wg-sand-tint: var(--wg-c-2e2718); --wg-tint: var(--wg-c-23201b); --wg-foam: var(--wg-c-1f1d1a); --wg-band-top: var(--wg-c-121110); --wg-band-bottom: var(--wg-c-121110); }
+:root[data-theme="dark"] .wg-app { --wg-ink: var(--wg-c-eaf3ff); --wg-blue: var(--wg-c-5ea9ff); --wg-on-blue: var(--wg-c-04101f); --wg-water: var(--wg-c-7cc4ff); --wg-line: var(--wg-c-1d3252); --wg-mut: var(--wg-c-93a8c6); --wg-bg: var(--wg-c-06101e); --wg-surface: var(--wg-c-0d1a2e); --wg-tint: var(--wg-c-12233d); }
 
 :root[data-theme="dark"] .wg-err, :root[data-theme="dark"] .err { color: var(--wg-c-ffb4a0); }
 :root[data-theme="dark"] .wg-logo, :root[data-theme="dark"] .wg-band-logo { background: var(--wg-c-ffffff); border-radius: 16px; padding: 6px 10px; box-sizing: content-box; }
@@ -324,20 +327,20 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 
 /* Supplier colour scheme: teal instead of the customer blue. Light and dark. */
 .wg-app.wg-supplier {
-  --wg-blue: #0f5f5a; --wg-water: #3b8f88; --wg-ink: #14302e; --wg-foam: #eef4f2;
-  --wg-line: #d9e3e0; --wg-mut: #5f7470; --wg-bg: #f6f8f7; --wg-tint: #e6eeeb;
-  --b: #0f5f5a; --b2: #0f5f5a;
-  --wg-band-top: #f6f8f7; --wg-band-bottom: #f6f8f7;
+  --wg-blue: var(--wg-c-0f5f5a); --wg-water: var(--wg-c-3b8f88); --wg-ink: var(--wg-c-14302e); --wg-foam: var(--wg-c-eef4f2);
+  --wg-line: var(--wg-c-d9e3e0); --wg-mut: var(--wg-c-5f7470); --wg-bg: var(--wg-c-f6f8f7); --wg-tint: var(--wg-c-e6eeeb);
+  --b: var(--wg-c-0f5f5a); --b2: var(--wg-c-0f5f5a);
+  --wg-band-top: var(--wg-c-f6f8f7); --wg-band-bottom: var(--wg-c-f6f8f7);
 }
 @media (prefers-color-scheme: dark) {
-:root:not([data-theme="light"]) .wg-app.wg-supplier { --wg-blue: #0d9488; --wg-on-blue: #021714; --wg-water: #2dd4bf; --wg-ink: #d7f5ef; --wg-foam: #0f2e2b; --wg-line: #23514c; --wg-mut: #9fc7c0; --wg-bg: #0a1f1d; --wg-surface: #112b28; --wg-tint: #123f3a; --b: #5eead4; --b2: #5eead4; --wg-band-top: #12302d; --wg-band-bottom: #0a211f; }
+:root:not([data-theme="light"]) .wg-app.wg-supplier { --wg-blue: var(--wg-c-0d9488); --wg-on-blue: var(--wg-c-021714); --wg-water: var(--wg-c-2dd4bf); --wg-ink: var(--wg-c-d7f5ef); --wg-foam: var(--wg-c-0f2e2b); --wg-line: var(--wg-c-23514c); --wg-mut: var(--wg-c-9fc7c0); --wg-bg: var(--wg-c-0a1f1d); --wg-surface: var(--wg-c-112b28); --wg-tint: var(--wg-c-123f3a); --b: var(--wg-c-5eead4); --b2: var(--wg-c-5eead4); --wg-band-top: var(--wg-c-12302d); --wg-band-bottom: var(--wg-c-0a211f); }
 }
-:root[data-theme="dark"] .wg-app.wg-supplier { --wg-blue: #0d9488; --wg-on-blue: #021714; --wg-water: #2dd4bf; --wg-ink: #d7f5ef; --wg-foam: #0f2e2b; --wg-line: #23514c; --wg-mut: #9fc7c0; --wg-bg: #0a1f1d; --wg-surface: #112b28; --wg-tint: #123f3a; --b: #5eead4; --b2: #5eead4; --wg-band-top: #12302d; --wg-band-bottom: #0a211f; }
+:root[data-theme="dark"] .wg-app.wg-supplier { --wg-blue: var(--wg-c-0d9488); --wg-on-blue: var(--wg-c-021714); --wg-water: var(--wg-c-2dd4bf); --wg-ink: var(--wg-c-d7f5ef); --wg-foam: var(--wg-c-0f2e2b); --wg-line: var(--wg-c-23514c); --wg-mut: var(--wg-c-9fc7c0); --wg-bg: var(--wg-c-0a1f1d); --wg-surface: var(--wg-c-112b28); --wg-tint: var(--wg-c-123f3a); --b: var(--wg-c-5eead4); --b2: var(--wg-c-5eead4); --wg-band-top: var(--wg-c-12302d); --wg-band-bottom: var(--wg-c-0a211f); }
 
 /* Desktop and laptop: show the app as a phone-sized card on a darker surround. Phones are unchanged. */
-:root { --frame: #d9e7ef; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --frame: #04101b; } }
-:root[data-theme="dark"] { --frame: #04101b; }
+:root { --frame: var(--wg-c-d9e7ef); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --frame: var(--wg-c-04101b); } }
+:root[data-theme="dark"] { --frame: var(--wg-c-04101b); }
 
 @media (min-width: 600px) and (pointer: fine) {
   body { background: var(--frame); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
@@ -577,17 +580,17 @@ label.wg-row input[type="checkbox"], label.check input[type="checkbox"] { width:
 
 /* Sign-in, sign-up and recovery: original blue (teal for supplier) with a glassy gloss. Forced light. */
 :root .wg-app.wg-auth {
-  --wg-ink: var(--wg-deep-blue); --wg-blue: #0c5d8c; --wg-water: #2aa7d9; --wg-foam: #eaf6fb;
-  --wg-line: #cfe3ee; --wg-mut: #4d6578; --wg-bg: #f5fafd; --wg-tint: #e4f5fc;
-  --wg-band-top: #cdeaf8; --wg-band-bottom: #e9f6fc; --wg-surface: var(--wg-c-ffffff);
-  --b: #0c5d8c; --b2: var(--wg-deep-blue); --bg: #f5fafd; --ink: var(--wg-deep-blue); --line: #cfe3ee; --tint: #e4f5fc;
+  --wg-ink: var(--wg-deep-blue); --wg-blue: var(--wg-c-0c5d8c); --wg-water: var(--wg-c-2aa7d9); --wg-foam: var(--wg-c-eaf6fb);
+  --wg-line: var(--wg-c-cfe3ee); --wg-mut: var(--wg-c-4d6578); --wg-bg: var(--wg-c-f5fafd); --wg-tint: var(--wg-c-e4f5fc);
+  --wg-band-top: var(--wg-c-cdeaf8); --wg-band-bottom: var(--wg-c-e9f6fc); --wg-surface: var(--wg-c-ffffff);
+  --b: var(--wg-c-0c5d8c); --b2: var(--wg-deep-blue); --bg: var(--wg-c-f5fafd); --ink: var(--wg-deep-blue); --line: var(--wg-c-cfe3ee); --tint: var(--wg-c-e4f5fc);
   background: var(--wg-bg);
 }
 :root .wg-app.wg-auth.wg-supplier {
-  --wg-blue: #0f766e; --wg-water: #14b8a6; --wg-ink: var(--wg-c-123c3a); --wg-foam: #e6f6f3;
-  --wg-line: #c6e4df; --wg-mut: #4a6b67; --wg-bg: #f3fbf9; --wg-tint: #d6f0eb;
-  --wg-band-top: #bfe9e2; --wg-band-bottom: #eef9f6;
-  --b: #0f766e; --b2: #0f766e; --ink: var(--wg-c-123c3a); --bg: #f3fbf9; --line: #c6e4df; --tint: #d6f0eb;
+  --wg-blue: var(--wg-c-0f766e); --wg-water: var(--wg-c-14b8a6); --wg-ink: var(--wg-c-123c3a); --wg-foam: var(--wg-c-e6f6f3);
+  --wg-line: var(--wg-c-c6e4df); --wg-mut: var(--wg-c-4a6b67); --wg-bg: var(--wg-c-f3fbf9); --wg-tint: var(--wg-c-d6f0eb);
+  --wg-band-top: var(--wg-c-bfe9e2); --wg-band-bottom: var(--wg-c-eef9f6);
+  --b: var(--wg-c-0f766e); --b2: var(--wg-c-0f766e); --ink: var(--wg-c-123c3a); --bg: var(--wg-c-f3fbf9); --line: var(--wg-c-c6e4df); --tint: var(--wg-c-d6f0eb);
 }
 .wg-app.wg-auth .wg-band {
   background: radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 62%), linear-gradient(180deg, var(--wg-band-top), var(--wg-band-bottom));
@@ -620,7 +623,7 @@ label.wg-row input[type="checkbox"], label.check input[type="checkbox"] { width:
 .wg-menu-rating .wg-panel { margin: 0; }
 
 /* Auth screens are always light: reset surface tokens and form control scheme (fixes dark inputs in private/dark-system sessions). */
-:root .wg-app.wg-auth, :root .wg-app.wg-auth.wg-supplier { color-scheme: light; --wg-surface: var(--wg-c-ffffff); --wg-error-bg: #faf3f3; --wg-sand-tint: #f7f0e3; }
+:root .wg-app.wg-auth, :root .wg-app.wg-auth.wg-supplier { color-scheme: light; --wg-surface: var(--wg-c-ffffff); --wg-error-bg: var(--wg-c-faf3f3); --wg-sand-tint: var(--wg-c-f7f0e3); }
 :root .wg-app.wg-auth input, :root .wg-app.wg-auth select, :root .wg-app.wg-auth textarea { background: var(--wg-c-ffffff); color: var(--wg-deep-blue); }
 :root .wg-app.wg-auth.wg-supplier input, :root .wg-app.wg-auth.wg-supplier select, :root .wg-app.wg-auth.wg-supplier textarea { color: var(--wg-c-123c3a); }
 
@@ -756,17 +759,17 @@ label.wg-row input[type="checkbox"] { margin: 0; }
   --wg-shadow-soft: 0 18px 36px -24px rgba(28, 27, 25, .42);
   --wg-shadow-lift: 0 10px 22px -16px rgba(28, 27, 25, .38);
   --wg-on-surface: var(--wg-c-ffffff);
-  --wg-deep-blue: #0c2b4e;
-  --wg-danger: #991b1b;
-  --wg-danger-bg: #fee2e2;
-  --wg-disabled-bg: #e7e2d9;
-  --wg-disabled-ink: #6b6457;
-  --wg-disabled-border: #c9c3b8;
+  --wg-deep-blue: var(--wg-c-0c2b4e);
+  --wg-danger: var(--wg-c-991b1b);
+  --wg-danger-bg: var(--wg-c-fee2e2);
+  --wg-disabled-bg: var(--wg-c-e7e2d9);
+  --wg-disabled-ink: var(--wg-c-6b6457);
+  --wg-disabled-border: var(--wg-c-c9c3b8);
 }
 
 body { font-family: "Archivo Variable", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); }
 button, input, select, textarea { font-family: inherit; }
-::selection { background: var(--wg-blue, #1d4f6e); color: var(--wg-c-fff); }
+::selection { background: var(--wg-blue, var(--wg-c-1d4f6e)); color: var(--wg-c-fff); }
 
 .wg-app {
   letter-spacing: -0.005em;

@@ -10,7 +10,7 @@ Water Guy is a mobile-first operating utility. The visual world is quiet confide
 
 **THESIS:** A delivery request should read like a calm handoff, not a checkout funnel. The interface keeps the next useful action in reach and lets status carry the story.
 
-**OWN-WORLD:** Paper-white surfaces, hairline rules (cool blue for customer, warm grey for supplier), deep water blue for customer action and teal for supplier action. One radius family, crisp line icons, soft offset elevation. Working screens use flat surfaces. Floating surfaces (the menu drawer and the drink water card) may use light frosted glass: a translucent frame with a solid inner panel for text and controls.
+**OWN-WORLD:** Paper-white surfaces, hairline rules (cool blue for customer, warm grey for supplier), deep water blue for customer action and teal for supplier action. One radius family, crisp line icons, soft offset elevation. Cards and the menu drawer use light frosted glass: a translucent frame with a solid inner panel for text and controls. Buttons, inputs and chips stay flat and solid.
 
 **STORY:** The customer sees what to do now, how many bags they are requesting, and where the request stands. The supplier sees whether they are available, what is nearby, and the next handover step. Every state ends with a clear recovery or continuation.
 
@@ -32,7 +32,7 @@ Water Guy is a mobile-first operating utility. The visual world is quiet confide
 - Surface: `#ffffff` (dark mode `#0d1a2e`)
 - Ink: `#1c1b19` (supplier and shared)
 - Hairline (supplier): `#e7e2d9`
-- Glass frame (light): blue-tinted translucent white, border `rgba(21, 101, 216, .42)`
+- Glass frame (light): blue-tinted translucent white, border `rgba(21, 101, 216, .42)`; inner panel is the solid surface
 - Glass frame (dark): white at 4–14%, border `rgba(255, 255, 255, .18)`
 - Radius: `14px`
 - Screen gutter: `24px` on phones (PRD §6.9)

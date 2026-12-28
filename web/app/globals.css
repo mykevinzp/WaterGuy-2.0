@@ -533,7 +533,7 @@ details ol { padding-left: 18px; margin: 6px 0 0; font-size: 13px; color: var(--
 .wg-alerts-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
 .wg-alert { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; padding: 14px 16px 14px 18px; overflow: hidden; background: var(--wg-surface); border: 1px solid var(--wg-line); border-radius: 14px; box-shadow: inset 0 1px 0 var(--wg-hi), 0 3px 0 -1px var(--wg-lip), 0 8px 14px -10px var(--wg-drop); }
 .wg-alert-new { border-color: var(--wg-blue); }
-.wg-alert-icon { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--wg-tint); color: var(--wg-blue); }
+.wg-alert-icon { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: none; color: var(--wg-blue); }
 .wg-alert-body { min-width: 0; }
 .wg-alert-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .wg-alert-title { margin: 0; font-size: 15px; font-weight: 600; color: var(--wg-ink); line-height: 1.35; }
@@ -595,8 +595,8 @@ label.wg-row input[type="checkbox"], label.check input[type="checkbox"] { width:
 .wg-app.wg-auth .wg-sheet {
   background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .78));
   backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3);
-  border-top: 1px solid rgba(255, 255, 255, .9);
-  box-shadow: 0 -10px 30px rgba(12, 45, 78, .08), inset 0 1px 0 rgba(255, 255, 255, .9);
+  border-top: 0;
+  box-shadow: none;
 }
 .wg-app.wg-auth .wg-panel {
   background: linear-gradient(160deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .65));

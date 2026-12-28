@@ -1,8 +1,12 @@
 # Handover: UI and UX work (WaterGuy)
 
-Repo: mykevinzp/WaterGuy-2.0 (origin is https://github.com/mykevinzp/WaterGuy-2.0.git; the old waterguy-2.0 address redirects). Local clone: /home/claude/wg2-work (web app in web/). Latest commit on origin/main: 799c69c (updated 2026-12-26).
+Repo: mykevinzp/WaterGuy-2.0 (origin is https://github.com/mykevinzp/WaterGuy-2.0.git; the old waterguy-2.0 address redirects). Local clone: /home/claude/wg2-work (web app in web/). Latest commit on origin/main: c8cbc63 (updated 2026-12-28).
 
 ## Done and pushed
+- Audit fixes (2026-12-28): danger button contrast in dark mode (aaba6de); layout transitions removed (9fb91f5); colours moved to tokens (b2c9033, c50144c, aa6d7dc); explicit disabled colours instead of opacity (7a800b0); no circle behind alert icons and no border or wide shadow on the auth sheet (f4c2fa4); explicit text colour on panels (fa14d99); spacing on a 4px grid and radius 14px for controls (c8cbc63).
+- Glass frame with a solid inner panel on all cards, the drink water card (single frame, 309c181) and the menu drawer (a2896d8, 1fc3185, 0df48ef).
+- Request card: Next button pinned to the bottom of its card while scrolling (a71357d); request card shortened (6c694f7).
+- Home order: drink water card above the request card, which is the main product (reverted 6c1bd32 by 60509cb, kept as is).
 - Header icons (menu, alerts, theme): circles removed, icons thicker (ad8eaba).
 - Menu close and back buttons: circles removed, glyph bolder (f9322f7).
 - Supplier rating panel styled like customer rating; comment box removed (6149aca, 9c329e3).

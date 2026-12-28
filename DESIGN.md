@@ -14,7 +14,7 @@ Water Guy is a mobile-first operating utility. The visual world is quiet confide
 
 **STORY:** The customer sees what to do now, how many bags they are requesting, and where the request stands. The supplier sees whether they are available, what is nearby, and the next handover step. Every state ends with a clear recovery or continuation.
 
-**FIRST VIEWPORT:** A compact header anchors navigation, alerts and the reminder. On the customer home screen the drink water card comes first, then the request card. The request card's Next button is pinned to the bottom of its card while scrolling, so the primary action stays reachable. Open decision: whether the request card should lead instead. Supplier: online status and live work come first. Supporting metrics stay secondary and do not compete with the primary action.
+**FIRST VIEWPORT:** A compact header anchors navigation, alerts and the reminder. On the customer home screen the drink water card comes first, then the request card. The request card's Next button is pinned to the bottom of its card while scrolling, so the primary action stays reachable. The request card stays below the drink water card by decision: request water is the main product, and the drink water card is an add-on that encourages regular opening. Supplier: online status and live work come first. Supporting metrics stay secondary and do not compete with the primary action.
 
 **FORM:** Operate, code-first, preserving the existing routes and data-driven components. Refine the incumbent structure rather than introducing a new product metaphor.
 
@@ -34,5 +34,8 @@ Water Guy is a mobile-first operating utility. The visual world is quiet confide
 - Hairline (supplier): `#e7e2d9`
 - Glass frame (light): blue-tinted translucent white, border `rgba(21, 101, 216, .42)`; inner panel is the solid surface
 - Glass frame (dark): white at 4–14%, border `rgba(255, 255, 255, .18)`
-- Radius: `14px`
+- Radius: `14px` for controls (buttons, inputs, chips, steppers); `16px` for cards
+- Spacing: 4px grid
 - Screen gutter: `24px` on phones (PRD §6.9)
+- Disabled controls: explicit grey background, ink and border (`--wg-disabled-*`), not opacity
+- Alert icons: no background circle

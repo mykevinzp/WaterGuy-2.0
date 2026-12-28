@@ -101,8 +101,8 @@ Direction: calm, quiet, premium. The product is a practical service, so the inte
 - **Intro:** CTA is green (`#3fd68a` to `#1f9d5c`). Intro logo has no card background.
 - **Contrast:** must meet WCAG AA in both themes.
 - **Type:** one sans-serif family for the app, weights 400 and 600 only. Sentence case everywhere. No uppercase labels. Sizes: 14 (body and labels), 16 (inputs), 20 (section titles), 28 to 36 (screen titles). Water card labels are smaller where space is tight (reminder label 13px bold). Line height 1.5 for body text.
-- **Space:** 8px grid. 24px screen gutter on phones. Sections separated by space and hairline dividers, not boxes. Paired fields sit side by side where they fit (name|phone, house|street).
-- **Shape:** one corner radius (14px) for inputs and buttons. Cards only where grouping is needed. Pills reserved for status.
+- **Space:** 4px grid. 24px screen gutter on phones. Sections separated by space and hairline dividers, not boxes. Paired fields sit side by side where they fit (name|phone, house|street).
+- **Shape:** corner radius 14px for controls (inputs, buttons, chips, steppers); 16px for cards. Cards only where grouping is needed. Pills reserved for status.
 - **Depth:** soft layered shadows on cards, buttons, chips, steppers, the water bottle and the day tiles in both themes, with a press-down state on buttons. Alerts panel and menu drawer keep their shadows.
 - **Glass (cards and drawer):** cards and the menu drawer use a light frosted glass frame (translucent, with backdrop blur) around a solid inner panel that holds the content. Solid surface is the fallback, used when the device or the user's settings (reduced transparency) ask for it. Buttons, inputs and chips stay solid.
 - **Buttons:** one primary per screen, full width at the bottom. Primary buttons are flat on working screens. Secondary actions are text links or outline buttons. Cancel and destructive actions are quiet text, never a red primary.
@@ -113,7 +113,7 @@ Direction: calm, quiet, premium. The product is a practical service, so the inte
 - **Copy:** short, plain, and calm. One term per concept (request, supplier, history, drink).
 
 ### 6.10 Water tracker (customer)
-- Shown only on the customer home step ("Request water"). Not shown on "Where do we bring it?" or on the active-request screen.
+- Shown only on the customer home step, above the "Request water" card. It is an add-on that encourages regular use; request water is the main product. Not shown on "Where do we bring it?" or on the active-request screen.
 - Card layout: "Drink water" title at the top, centred. Below it, the bottle (fills with each drink; goal line at 3), the count "N/3 drinks today" with the alarm reminder on the same line at the right, the streak, then the 7-day day tiles and "Water details".
 - Entry: a prompt asks "Did you drink water?" with Yes and Not yet. Yes adds a drink and hides the prompt until the next reminder. Not yet hides it for 15 minutes. The prompt shows again after that, or at the next reminder.
 - The home card has no "+1 drink" button. "+1 drink" is on the `/water` page.

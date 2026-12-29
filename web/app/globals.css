@@ -1063,3 +1063,11 @@ textarea:disabled {
 .wg-switch-knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .2s ease; }
 .wg-switch-track[data-on="true"] .wg-switch-knob { transform: translateX(20px); }
 @media (prefers-reduced-motion: reduce) { .wg-switch-track, .wg-switch-knob { transition: none; } }
+
+/* Disabled text buttons and stars stay unboxed. Customer screens use blue-grey disabled tokens. */
+.wg-ghost:disabled, .wg-signout:disabled, .wg-bell-clear:disabled, .wg-star:disabled { background: none; border-color: transparent; }
+.wg-app:not(.wg-supplier) { --wg-disabled-bg: #e6edf6; --wg-disabled-ink: #5a6b84; --wg-disabled-border: #c9d6ea; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .wg-app:not(.wg-supplier):not(.wg-auth) { --wg-disabled-bg: #16263f; --wg-disabled-ink: #8fa3c2; --wg-disabled-border: #253a5c; }
+}
+:root[data-theme="dark"] .wg-app:not(.wg-supplier):not(.wg-auth) { --wg-disabled-bg: #16263f; --wg-disabled-ink: #8fa3c2; --wg-disabled-border: #253a5c; }

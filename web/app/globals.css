@@ -1001,7 +1001,7 @@ textarea:disabled {
   .wg-primary:active:not(:disabled), .wg-intro-cta:active, .wg-water-yes:active:not(:disabled) { transform: none; }
 }
 /* Bottom sheet built on the native dialog. */
-.wg-sheet-dialog { position: fixed; left: 0; right: 0; bottom: 0; top: auto; margin: 0 auto; width: 100%; max-width: 520px; box-sizing: border-box; max-height: 85dvh; padding: 0; border: 0; background: transparent; color: var(--wg-ink); }
+.wg-sheet-dialog { position: fixed; left: 0; right: 0; bottom: 0; top: auto; margin: 0 auto; width: 100%; max-width: 520px; box-sizing: border-box; max-height: 70dvh; padding: 0; border: 0; background: transparent; color: var(--wg-ink); }
 .wg-sheet-dialog::backdrop { background: rgba(12, 43, 78, .35); }
 .wg-sheet-dialog[open] { animation: wg-sheet-up .28s cubic-bezier(.2, .8, .2, 1); }
 .wg-sheet-dialog[open]::backdrop { animation: wg-fade-in .25s ease-out; }
@@ -1014,7 +1014,7 @@ textarea:disabled {
 .wg-sheet-handle { touch-action: none; cursor: grab; }
 .wg-sheet-option { min-width: 0; max-width: 100%; white-space: normal; }
 .wg-sheet-option > span:first-child { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
-.wg-sheet-body { width: 100%; min-width: 0; box-sizing: border-box; overscroll-behavior: contain; background: var(--wg-surface); border-radius: 20px 20px 0 0; padding: 8px 20px max(20px, env(safe-area-inset-bottom)); max-height: 85dvh; overflow-y: auto; box-shadow: 0 -8px 30px rgba(12, 43, 78, .18); }
+.wg-sheet-body { width: 100%; min-width: 0; box-sizing: border-box; overscroll-behavior: contain; background: var(--wg-surface); border-radius: 20px 20px 0 0; padding: 8px 20px max(20px, env(safe-area-inset-bottom)); max-height: 70dvh; overflow-y: auto; box-shadow: 0 -8px 30px rgba(12, 43, 78, .18); }
 .wg-sheet-grip { width: 40px; height: 4px; border-radius: 2px; background: var(--wg-line); margin: 4px auto 12px; }
 .wg-sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
 .wg-sheet-title { margin: 0; font-size: 18px; font-weight: 600; }

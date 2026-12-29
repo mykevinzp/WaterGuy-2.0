@@ -294,7 +294,7 @@ function OrderForm({
                 type="text"
                 inputMode="numeric"
                 pattern="[0-9]*"
-                placeholder="e.g. 25"
+                maxLength={4}                placeholder="e.g. 25"
                 value={moreBags}
                 onChange={(e) => {
                   const digits = e.target.value.replace(/\D/g, "").slice(0, 4);
@@ -348,21 +348,21 @@ function OrderForm({
             <div className="wg-pair">
               <div>
                 <label htmlFor="recipient-name">Recipient&apos;s name</label>
-                <input id="recipient-name" value={recipientName} onChange={(e) => setRecipientName(e.target.value)} placeholder="Who the supplier should ask for" />
+                <input id="recipient-name" value={recipientName} maxLength={120} onChange={(e) => setRecipientName(e.target.value)} placeholder="Who the supplier should ask for" />
               </div>
               <div>
                 <label htmlFor="recipient-phone">Recipient&apos;s phone</label>
-                <input id="recipient-phone" value={recipientPhone} onChange={(e) => setRecipientPhone(e.target.value)} placeholder="0809 000 0000" inputMode="tel" />
+                <input id="recipient-phone" value={recipientPhone} maxLength={20} onChange={(e) => setRecipientPhone(e.target.value)} placeholder="0809 000 0000" inputMode="tel" />
               </div>
             </div>
             <div className="wg-pair">
               <div>
                 <label htmlFor="recipient-house">Recipient&apos;s house number</label>
-                <input id="recipient-house" value={recipientHouse} onChange={(e) => setRecipientHouse(e.target.value)} placeholder="e.g. 14" />
+                <input id="recipient-house" value={recipientHouse} maxLength={30} onChange={(e) => setRecipientHouse(e.target.value)} placeholder="e.g. 14" />
               </div>
               <div>
                 <label htmlFor="recipient-street">Recipient&apos;s street and area</label>
-                <input id="recipient-street" value={recipientStreet} onChange={(e) => setRecipientStreet(e.target.value)} placeholder="e.g. Bode Thomas Street, Surulere" />
+                <input id="recipient-street" value={recipientStreet} maxLength={160} onChange={(e) => setRecipientStreet(e.target.value)} placeholder="e.g. Bode Thomas Street, Surulere" />
               </div>
             </div>
             <p className="wg-muted">You get the PIN and updates. Pass the PIN to the recipient at handover.</p>
@@ -382,11 +382,11 @@ function OrderForm({
           </>
         )}
         <label htmlFor="landmark">Nearest landmark</label>
-        <input id="landmark" value={landmark} onChange={(e) => setLandmark(e.target.value)} placeholder="e.g. opposite the blue gate" />
+        <input id="landmark" value={landmark} maxLength={160} onChange={(e) => setLandmark(e.target.value)} placeholder="e.g. opposite the blue gate" />
         <label htmlFor="access">Access note (optional)</label>
-        <input id="access" value={accessNote} onChange={(e) => setAccessNote(e.target.value)} placeholder="e.g. call when you reach the gate" />
+        <input id="access" value={accessNote} maxLength={200} onChange={(e) => setAccessNote(e.target.value)} placeholder="e.g. call when you reach the gate" />
       </section>
-      {localError && <p className="wg-err">{localError}</p>}
+      {localError && <p role="alert" className="wg-err">{localError}</p>}
       {error}
       <button className="wg-primary" disabled={busy} onClick={submit}>
         {busy ? "Sending…" : `Request ${bags} bags`}

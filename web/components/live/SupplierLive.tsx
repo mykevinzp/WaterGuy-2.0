@@ -1,5 +1,6 @@
 "use client";
 import ThemeToggle from "@/components/ThemeToggle";
+import { feedback } from "@/lib/feedback";
 import { useCallback, useEffect, useState } from "react";
 import { ErrorPanel } from "@/components/Brand";
 import { Countdown, Keypad, useNow } from "@/components/live/common";
@@ -71,6 +72,7 @@ export default function SupplierLive({ onSignOut }: { onSignOut: () => void }) {
     const r = await action();
     setBusy(false);
     if (!r.ok) setActionError(r.error);
+    else feedback();
     await load();
     return r.ok;
   }

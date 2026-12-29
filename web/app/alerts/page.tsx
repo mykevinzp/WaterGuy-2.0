@@ -21,7 +21,7 @@ export function timeAgo(epochSeconds: number, now = Date.now()): string {
 
 // Full-screen alerts. Opening the page marks everything read; Clear removes read alerts.
 // One simple line icon per alert kind, drawn in the app's accent colour.
-const ALERT_ICON: Record<string, string> = {
+export const ALERT_ICON: Record<string, string> = {
   ACCEPTED: "M5 12l4 4 10-10",
   DELIVERED: "M5 12l4 4 10-10",
   CANCELLED: "M6 6l12 12M18 6L6 18",

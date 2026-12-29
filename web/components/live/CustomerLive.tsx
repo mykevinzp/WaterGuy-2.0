@@ -1,5 +1,6 @@
 "use client";
 import PushPrompt from "@/components/live/PushPrompt";
+import { feedback } from "@/lib/feedback";
 import NotificationBell from "@/components/live/NotificationBell";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useCallback, useEffect, useState } from "react";
@@ -53,6 +54,7 @@ export default function CustomerLive({ address, onSignOut, hydrationHours, hydra
     const r = await action();
     setBusy(false);
     if (!r.ok) setActionError(r.error);
+    else feedback();
     await load();
     return r.ok;
   }
@@ -267,7 +269,7 @@ function OrderForm({
     return (
       <>
         <WaterTracker reminder={reminder} />
-        <section className="wg-panel wg-glass wg-request-card">
+        <section className="wg-panel wg-request-card">
           <div className="wg-glass-inner">
           <h1 className="wg-card-title">Request water</h1>
           <div className="wg-row">

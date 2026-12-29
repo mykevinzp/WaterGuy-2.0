@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { feedback } from "@/lib/feedback";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { api, type WaterStats } from "@/lib/api";
 import { useAccount } from "@/lib/useAccount";
@@ -81,6 +82,7 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
       );
     }
     setBusy(false);
+    feedback();
     return true;
   }
 

@@ -981,6 +981,37 @@ textarea:disabled {
 .wg-request-card .wg-muted { margin: 0; font-size: 13px; line-height: 1.35; }
 .wg-request-card .wg-request-next { margin-top: 0; }
 
+/* Compact home cards: thin glass frame with concentric corners (inner radius = frame radius - border - gap),
+   and a half-height drink water card. minmax(0, 1fr) stops one-line text pushing the inner card past the frame. */
+.wg-panel.wg-water, .wg-panel.wg-request-card { display: grid; grid-template-columns: minmax(0, 1fr); padding: 5px; border-radius: 20px; }
+.wg-water .wg-glass-inner, .wg-request-card .wg-glass-inner { min-width: 0; grid-template-columns: minmax(0, 1fr); border-radius: 14px; }
+.wg-water .wg-glass-inner { gap: 4px; padding: 6px 10px; }
+.wg-water .wg-water-head { flex-direction: row; justify-content: space-between; align-items: center; gap: 8px; text-align: left; }
+.wg-water .wg-water-head-title { gap: 4px; font-size: 14px; white-space: nowrap; }
+.wg-water .wg-water-head .wg-muted { margin: 0; font-size: 11px; white-space: nowrap; }
+.wg-water .wg-water-head .wg-linkbtn { position: relative; min-height: 20px; margin: 0; padding: 0; font-size: 12px; white-space: nowrap; }
+.wg-water .wg-water-row { gap: 8px; }
+.wg-water .wg-water-row > svg { width: 16px; height: 32px; flex: 0 0 16px; }
+.wg-water .wg-water-info { flex: 1; min-width: 0; }
+.wg-water .wg-water-topline { flex-wrap: wrap; gap: 0 8px; }
+.wg-water .wg-water-reminder { gap: 4px; }
+.wg-water .wg-water-reminder .wg-strong { font-size: 12px; }
+.wg-water .wg-alarm, .wg-water .wg-alarm-btn { width: 32px; height: 32px; min-height: 32px; }
+.wg-water .wg-alarm-btn svg { width: 20px; height: 20px; }
+.wg-water .wg-water-head .wg-linkbtn::after, .wg-water .wg-alarm-btn::after { content: ""; position: absolute; inset: -6px; }
+.wg-water .wg-tile-wrap { gap: 2px; }
+.wg-water .wg-tile { max-width: 22px; border-radius: 7px; }
+.wg-water .wg-tile svg { width: 13px; height: 13px; }
+.wg-water .wg-tile-num { font-size: 12px; }
+.wg-water .wg-tile-today { outline-offset: 1px; }
+.wg-water .wg-tile-day { font-size: 9px; line-height: 1.1; }
+/* The drink prompt has to fit inside the shorter card. */
+.wg-water .wg-water-prompt { display: block; top: 6px; left: 6px; right: 6px; padding: 6px 10px; }
+.wg-water-prompt .wg-alert-icon { display: none; }
+.wg-water-prompt .wg-alert-title, .wg-water-prompt .wg-alert-text { margin: 0; font-size: 13px; line-height: 1.3; }
+.wg-water-prompt .wg-water-actions { margin-top: 6px; gap: 8px; }
+.wg-water-prompt .wg-water-yes, .wg-water-prompt .wg-btn-outline { min-height: 36px; margin: 0; padding: 4px 8px; font-size: 14px; }
+
 /* Danger button in dark mode: use the light danger token so the text meets contrast on dark surfaces. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .wg-danger { border-color: var(--bad); color: var(--bad); }

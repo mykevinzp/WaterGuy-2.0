@@ -110,6 +110,8 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
           </svg>
           Drink water
         </h2>
+        <p className="wg-muted">Streak: {stats.streak} {stats.streak === 1 ? "day" : "days"}</p>
+        <Link href="/water" className="wg-ghost wg-linkbtn">Water details</Link>
       </div>
       {!declined && (
         <div className="wg-alert wg-alert-new wg-water-prompt">
@@ -160,7 +162,6 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
             <p className="wg-water-count">{stats.today}/{BOTTLE_MAX} drinks today{met ? " ✓" : ""}</p>
             {reminderRow}
           </div>
-          <p className="wg-muted">Streak: {stats.streak} {stats.streak === 1 ? "day" : "days"}</p>
         </div>
       </div>
       {/* Last 7 Lagos days, oldest first, so the last entry is today. Met = check, partial = water level, today = count. */}
@@ -190,7 +191,6 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
           );
         })}
       </div>
-      <Link href="/water" className="wg-ghost wg-linkbtn">Water details</Link>
       {error && <p role="alert" className="wg-muted">{error}</p>}
       </div>
     </section>

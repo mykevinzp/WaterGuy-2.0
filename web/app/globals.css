@@ -623,7 +623,7 @@ label.wg-row input[type="checkbox"], label.check input[type="checkbox"] { width:
 .wg-menu-rating .wg-panel { margin: 0; }
 
 /* Auth screens are always light: reset surface tokens and form control scheme (fixes dark inputs in private/dark-system sessions). */
-:root .wg-app.wg-auth, :root .wg-app.wg-auth.wg-supplier { color-scheme: light; --wg-surface: var(--wg-c-ffffff); --wg-error-bg: var(--wg-c-faf3f3); --wg-sand-tint: var(--wg-c-f7f0e3); }
+:root .wg-app.wg-auth, :root .wg-app.wg-auth.wg-supplier { color-scheme: light; --wg-surface: var(--wg-c-ffffff); --wg-on-blue: var(--wg-c-fff); --wg-error-bg: var(--wg-c-faf3f3); --wg-sand-tint: var(--wg-c-f7f0e3); }
 :root .wg-app.wg-auth input, :root .wg-app.wg-auth select, :root .wg-app.wg-auth textarea { background: var(--wg-c-ffffff); color: var(--wg-deep-blue); }
 :root .wg-app.wg-auth.wg-supplier input, :root .wg-app.wg-auth.wg-supplier select, :root .wg-app.wg-auth.wg-supplier textarea { color: var(--wg-c-123c3a); }
 

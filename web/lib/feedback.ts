@@ -4,6 +4,32 @@
 // and sound can be turned off by setting localStorage "wg-sound" to "off".
 let ctx: AudioContext | null = null;
 
+// Preferences are stored on this device: "wg-sound" and "wg-haptic" are "off" when switched off.
+export function feedbackOn(kind: "sound" | "haptic"): boolean {
+  try {
+    return localStorage.getItem(kind === "sound" ? "wg-sound" : "wg-haptic") !== "off";
+  } catch {
+    return true;
+  }
+}
+
+export function setFeedbackOn(kind: "sound" | "haptic", on: boolean) {
+  try {
+    localStorage.setItem(kind === "sound" ? "wg-sound" : "wg-haptic", on ? "on" : "off");
+  } catch { /* storage unavailable: the choice lasts for this visit only */ }
+  window.dispatchEvent(new Event("wg-feedback"));
+}
+
+// Calls back whenever a feedback setting changes, in this tab or another one.
+export function onFeedbackChange(callback: () => void): () => void {
+  window.addEventListener("wg-feedback", callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener("wg-feedback", callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
 function ensureContext(): AudioContext | null {
   if (ctx) return ctx;
   const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -20,10 +46,10 @@ if (typeof window !== "undefined") {
 export function feedback() {
   if (typeof window === "undefined") return;
   try {
-    if ("vibrate" in navigator) navigator.vibrate([12, 40, 18]);
+    if (feedbackOn("haptic") && "vibrate" in navigator) navigator.vibrate([12, 40, 18]);
   } catch { /* unsupported */ }
   try {
-    if (localStorage.getItem("wg-sound") === "off") return;
+    if (!feedbackOn("sound")) return;
     const audio = ensureContext();
     if (!audio) return;
     if (audio.state === "suspended") void audio.resume();

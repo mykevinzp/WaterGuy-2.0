@@ -1,7 +1,8 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { feedbackOn, onFeedbackChange, setFeedbackOn } from "@/lib/feedback";
 import AccountPanel from "@/components/live/AccountPanel";
 import CustomerRating from "@/components/live/CustomerRating";
 import Terms from "@/components/Terms";
@@ -110,6 +111,11 @@ export default function AppMenu({ onSignOut, role, profile }: { onSignOut: () =>
                   <Icon name="logout" />Sign out
                 </button>
               </nav>
+              <div className="wg-menu-settings" aria-label="Feedback settings">
+                <p className="wg-menu-settings-title">Sound and haptics</p>
+                <FeedbackSwitch kind="sound" label="Sound" />
+                <FeedbackSwitch kind="haptic" label="Haptic (vibration)" />
+              </div>
               <p className="wg-menu-version">V 1.0.0</p>
             </>
           )}
@@ -119,5 +125,23 @@ export default function AppMenu({ onSignOut, role, profile }: { onSignOut: () =>
               </div>
       </aside>
     </>
+  );
+}
+
+// On/off switch for one feedback kind. The choice is kept on this device.
+function FeedbackSwitch({ kind, label }: { kind: "sound" | "haptic"; label: string }) {
+  // Server and first render show "on"; the stored value is read after hydration.
+  const on = useSyncExternalStore(onFeedbackChange, () => feedbackOn(kind), () => true);
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      className="wg-menu-switch"
+      onClick={() => setFeedbackOn(kind, !on)}
+    >
+      <span>{label}</span>
+      <span className="wg-switch-track" data-on={on} aria-hidden="true"><span className="wg-switch-knob" /></span>
+    </button>
   );
 }

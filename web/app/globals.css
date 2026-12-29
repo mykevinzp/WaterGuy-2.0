@@ -1013,3 +1013,13 @@ textarea:disabled {
 .wg-sheet-option[aria-pressed="true"] { color: var(--wg-blue); }
 .wg-sheet-hint { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--wg-mut); }
 @media (prefers-reduced-motion: reduce) { .wg-sheet-dialog[open] { animation: none; } }
+
+/* Feedback settings in the menu: sound and haptic switches. */
+.wg-menu-settings { margin-top: 24px; border-top: 1px solid var(--wg-line); padding-top: 12px; }
+.wg-menu-settings-title { margin: 0 0 4px; font-size: 13px; color: var(--wg-mut); }
+.wg-menu-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; background: none; border: 0; border-bottom: 1px solid var(--wg-line); color: var(--wg-ink); font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
+.wg-switch-track { position: relative; flex: 0 0 48px; height: 28px; border-radius: 14px; background: var(--wg-line); transition: background-color .2s ease; }
+.wg-switch-track[data-on="true"] { background: var(--wg-blue); }
+.wg-switch-knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .2s ease; }
+.wg-switch-track[data-on="true"] .wg-switch-knob { transform: translateX(20px); }
+@media (prefers-reduced-motion: reduce) { .wg-switch-track, .wg-switch-knob { transition: none; } }

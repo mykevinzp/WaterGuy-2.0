@@ -1003,8 +1003,16 @@ textarea:disabled {
 /* Bottom sheet built on the native dialog. */
 .wg-sheet-dialog { position: fixed; inset: auto 0 0 0; margin: 0 auto; width: 100%; max-width: 520px; max-height: 85dvh; padding: 0; border: 0; background: transparent; color: var(--wg-ink); }
 .wg-sheet-dialog::backdrop { background: rgba(12, 43, 78, .35); }
-.wg-sheet-dialog[open] { animation: wg-sheet-up .22s ease-out; }
-@keyframes wg-sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.wg-sheet-dialog[open] { animation: wg-sheet-up .28s cubic-bezier(.2, .8, .2, 1); }
+.wg-sheet-dialog[open]::backdrop { animation: wg-fade-in .25s ease-out; }
+.wg-sheet-dialog.wg-sheet-closing { animation: wg-sheet-down .2s ease-in forwards; }
+.wg-sheet-dialog.wg-sheet-closing::backdrop { animation: wg-fade-out .2s ease-in forwards; }
+@keyframes wg-sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes wg-sheet-down { to { transform: translateY(100%); } }
+@keyframes wg-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wg-fade-out { to { opacity: 0; } }
+.wg-sheet-handle { touch-action: none; cursor: grab; }
+.wg-sheet-option > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .wg-sheet-body { background: var(--wg-surface); border-radius: 20px 20px 0 0; padding: 8px 20px max(20px, env(safe-area-inset-bottom)); max-height: 85dvh; overflow-y: auto; box-shadow: 0 -8px 30px rgba(12, 43, 78, .18); }
 .wg-sheet-grip { width: 40px; height: 4px; border-radius: 2px; background: var(--wg-line); margin: 4px auto 12px; }
 .wg-sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
@@ -1012,7 +1020,7 @@ textarea:disabled {
 .wg-sheet-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 8px 4px; background: none; border: 0; border-bottom: 1px solid var(--wg-line); color: var(--wg-ink); font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
 .wg-sheet-option[aria-pressed="true"] { color: var(--wg-blue); }
 .wg-sheet-hint { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--wg-mut); }
-@media (prefers-reduced-motion: reduce) { .wg-sheet-dialog[open] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .wg-sheet-dialog[open], .wg-sheet-dialog.wg-sheet-closing, .wg-sheet-dialog[open]::backdrop, .wg-sheet-dialog.wg-sheet-closing::backdrop { animation: none; } }
 
 /* Feedback settings in the menu: sound and haptic switches. */
 .wg-menu-settings { margin-top: 24px; border-top: 1px solid var(--wg-line); padding-top: 12px; }

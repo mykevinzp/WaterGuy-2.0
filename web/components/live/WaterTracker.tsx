@@ -19,7 +19,13 @@ type Celebration = { title: string; body: string };
 // Yes, then count: asks "Did you drink water today?" until the first drink, then shows a bottle that fills
 // with each +1 tap. The target of 3 drinks is there to encourage regular drinking. Reaching it celebrates,
 // and a streak milestone adds a longer congratulation.
-export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
+export default function WaterTracker({
+  reminder,
+  onStats,
+}: {
+  reminder?: ReactNode;
+  onStats?: (s: WaterStats) => void;
+}) {
   const { sb } = useAccount();
   const [stats, setStats] = useState<WaterStats | null>(null);
   const [busy, setBusy] = useState(false);
@@ -31,13 +37,14 @@ export default function WaterTracker({ reminder }: { reminder?: ReactNode }) {
     const r = await api.waterStats(sb);
     if (r.ok) {
       setStats(r.data);
+      onStats?.(r.data);
       // A running "Not yet" snooze, or a "Yes" since the last prompt, keeps the prompt hidden on any device.
       setDeclined(Boolean(r.data.promptAnswered || (r.data.snoozedUntil && Date.parse(r.data.snoozedUntil) > Date.now())));
       return r.data;
     }
     setError(r.error);
     return null;
-  }, [sb]);
+  }, [sb, onStats]);
 
   // Re-reads every minute while visible, so the prompt returns when the next reminder resets it.
   usePoll(async () => {

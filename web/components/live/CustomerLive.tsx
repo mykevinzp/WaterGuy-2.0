@@ -4,6 +4,8 @@ import { feedback } from "@/lib/feedback";
 import NotificationBell from "@/components/live/NotificationBell";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useCallback, useEffect, useState } from "react";
+import ReminderCountdown from "@/components/live/ReminderCountdown";
+import type { WaterStats } from "@/lib/api";
 import { ErrorPanel, WaterLevel } from "@/components/Brand";
 import { BagStepper, Countdown, PinTiles, useNow } from "@/components/live/common";
 import { api, type CustomerOrder, type CustomerStatus, type Result, type SavedAddress } from "@/lib/api";
@@ -214,6 +216,7 @@ function OrderForm({
   const pricing = usePricing();
   const [bags, setBags] = useState(10);
   const [moreBags, setMoreBags] = useState("");
+  const [waterStats, setWaterStats] = useState<WaterStats | null>(null);
   const chooseBags = (n: number) => { setBags(n); setMoreBags(n > 20 ? String(n) : ""); };
   const [landmark, setLandmark] = useState("");
   const [accessNote, setAccessNote] = useState("");
@@ -268,7 +271,8 @@ function OrderForm({
   if (step === 1) {
     return (
       <>
-        <WaterTracker reminder={reminder} />
+        <WaterTracker reminder={reminder} onStats={setWaterStats} />
+        <ReminderCountdown next={waterStats?.nextReminder} />
         <section className="wg-panel wg-request-card">
           <div className="wg-glass-inner">
           <h1 className="wg-card-title">Request water</h1>

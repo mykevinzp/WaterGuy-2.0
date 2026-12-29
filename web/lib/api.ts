@@ -13,7 +13,11 @@ export type WaterStats = {
   metThisMonth: number;
   snoozedUntil?: string | null;
   promptAnswered?: boolean;
+  nextReminder?: NextReminder | null;
 };
+
+// The next buy-water reminder, as sent by send_reminders() (08:00 UTC run).
+export type NextReminder = { at: string; kind: "running_low" | "buy" };
 
 async function call<T>(
   sb: SupabaseClient,

@@ -1071,3 +1071,8 @@ textarea:disabled {
   :root:not([data-theme="light"]) .wg-app:not(.wg-supplier):not(.wg-auth) { --wg-disabled-bg: #16263f; --wg-disabled-ink: #8fa3c2; --wg-disabled-border: #253a5c; }
 }
 :root[data-theme="dark"] .wg-app:not(.wg-supplier):not(.wg-auth) { --wg-disabled-bg: #16263f; --wg-disabled-ink: #8fa3c2; --wg-disabled-border: #253a5c; }
+
+/* Countdown to the next buy-water reminder, between the drink water card and Request water. */
+.wg-countdown { padding: 12px 16px; margin-top: 12px; text-align: center; }
+.wg-countdown-title { margin: 0; font-weight: 600; }
+.wg-countdown-time { margin: 2px 0; font-size: 18px; font-weight: 700; color: var(--wg-blue); }

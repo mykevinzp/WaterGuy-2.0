@@ -82,11 +82,9 @@ export default function NotificationBell() {
         </svg>
         {unread > 0 && <span className="wg-bell-dot">{unread > 9 ? "9+" : unread}</span>}
       </button>
-      <Sheet open={open} title="Notifications" hideClose onClose={() => setOpen(false)}>
-        <div className="wg-sheet-top">
-          <span className="wg-muted">{items.length === 0 ? "No notifications yet." : ""}</span>
-          <button type="button" className="wg-bell-clear" onClick={clearRead} disabled={!items.some((n) => n.read)}>Clear read</button>
-        </div>
+      <Sheet open={open} title="Notifications" hideClose onClose={() => setOpen(false)}
+        action={<button type="button" className="wg-bell-clear" onClick={clearRead} disabled={!items.some((n) => n.read)}>Clear read</button>}>
+        {items.length === 0 && <p className="wg-muted">No notifications yet.</p>}
         {sheetError && <p className="wg-err">{sheetError}</p>}
         <ul className="wg-alerts-list">
           {items.map((n) => (

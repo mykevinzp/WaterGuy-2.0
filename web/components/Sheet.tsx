@@ -5,7 +5,7 @@ const CLOSE_MS = 200;
 
 // Bottom sheet on the native dialog: focus is trapped, Escape and a tap outside close it, and the
 // handle can be dragged down with a thumb. Opening and closing both animate.
-export default function Sheet({ open, title, onClose, hideClose, children }: { open: boolean; title: string; onClose: () => void; hideClose?: boolean; children: ReactNode }) {
+export default function Sheet({ open, title, onClose, hideClose, action, children }: { open: boolean; title: string; onClose: () => void; hideClose?: boolean; action?: ReactNode; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ y: number; t: number; dy: number } | null>(null);
@@ -29,6 +29,8 @@ export default function Sheet({ open, title, onClose, hideClose, children }: { o
   }, [open, close]);
 
   function onPointerDown(e: PointerEvent<HTMLDivElement>) {
+    // Capturing the pointer would steal the tap from a button in the header.
+    if ((e.target as Element).closest("button")) return;
     drag.current = { y: e.clientY, t: performance.now(), dy: 0 };
     e.currentTarget.setPointerCapture(e.pointerId);
     if (bodyRef.current) bodyRef.current.style.transition = "none";
@@ -84,6 +86,7 @@ export default function Sheet({ open, title, onClose, hideClose, children }: { o
           <div className="wg-sheet-grip" aria-hidden="true" />
           <div className="wg-sheet-top">
             <h2 className="wg-sheet-title">{title}</h2>
+            {action}
             <button type="button" className={hideClose ? "wg-visually-hidden" : "wg-bell-close"} onClick={close} aria-label="Close">×</button>
           </div>
         </div>
